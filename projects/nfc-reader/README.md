@@ -4,6 +4,20 @@ The primary build pairs an **ESP32-C3** with a **PN532 V3** on a dedicated I²C 
 
 The [Manta tag-to-sound concepts](audio-concept.md) compare four ways to connect and power the reader, phone and speaker.
 
+## Tag types and scan modes
+
+**WhizTags Topaz 512 works with the current USB sound app.** The app uses the tag's existing identifier (UID) to look up a sound stored on the phone. Assigning a sound requires no writing to the tag.
+
+| Tag | PN532 scan mode | Current USB phone support |
+| --- | --- | --- |
+| WhizTags Topaz 512 (Jewel, NFC Forum Type 1) | Jewel/Topaz | Confirmed on the reader and phone. Arrival and removal events carry a 4-byte UID (8 hex digits). |
+| NTAG215 sticker (NFC Forum Type 2) | ISO 14443 Type A | Requires Type A polling in the phone firmware and support for the full 7-byte factory UID (14 hex digits) in both the USB events and the app. [NXP NTAG215 datasheet](https://www.nxp.com/docs/en/data-sheet/NTAG213_215_216.pdf) |
+| Kit S50 card (MIFARE Classic 1K) | ISO 14443 Type A | Used for the earlier Type A bench comparison. The current phone profile skips Type A polling. |
+
+The scan mode is a **firmware build setting**. The `esp32c3_phone` profile requires **Jewel only** and polls back-to-back. The diagnostic firmware also offers **Type A only** (one Type A poll per cycle) and **mixed** (poll Type A first, then Jewel if Type A returned a valid empty result). Mixed polling can add wait time between checks of the same tag family. The latency difference on this reader is unmeasured.
+
+A first valid read reports arrival immediately. The **250 ms debounce applies to removal**: a later empty scan confirms the tag has left, so tapping it again can replay its sound. [Device behavior](spec.md#tag-and-display-behavior) · [USB event format](https://github.com/ESP32Home/nfc-reader/blob/HEAD/specification/reader.md#c3-phone-usb-profile)
+
 ## Board top views
 
 | ESP32-C3 with 0.42-inch OLED | PN532 NFC Module V3 |
