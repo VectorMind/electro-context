@@ -1,5 +1,7 @@
 # Manta tag-to-sound concepts
 
+The [direct USB prototype plan](../../plans/2026-11/29/nfc-reader-usb-audio/plan.md) develops setup 1 with a serial protocol, a native Android player and a minimal SDK installation.
+
 The Manta detects a tag and sends its ID to a phone. In these four proposed setups, the phone selects and plays the sound. The wired options assume a USB-C Android phone with USB host support.
 
 | Setup | Tag connection | Audio output | Power |
