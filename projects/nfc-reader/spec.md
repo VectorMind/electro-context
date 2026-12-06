@@ -37,6 +37,7 @@ See the [USB and BLE integration plan](../../plans/2026-12/06/nfc-reader-ble/pla
 - The workbench controls all assignments. With no applied revision, Android records scans without assigned playback. Clearing an assignment takes effect with the next successful sync. A failed transfer leaves the prior complete revision active.
 - The phone checks when it opens or returns to the foreground, every 15 seconds while it is open, and on **Sync playback now**. It downloads individual files from `silent` and verifies them against one playback revision before activation. It reuses matching local media, preserves library-relative paths, and retains the last complete revision for offline playback. The workbench and phone show the same revision prefix and UTC publication time.
 - The reader screen shows the synced tag label above its UID. A separate card reports the actual starting, playing, or last played track with its artwork when available. Catalog artwork is hashed and cached with the assigned audio. Automatic sync leaves the manual controls in place and updates the last-check timestamp in details.
+- The melody catalog groups short instrumental versions by tune. A group has a browsing default. Tag assignments and offline sync still reference the individual version’s stable clip ID. The [melody context folder](melodies/README.md) records the current versions and their source material.
 
 See the [SQLite and file-by-file deployment record](../../plans/2026-12/06/nfc-reader-library-files/implementation.md) for verified results and physical checks that remain open.
 

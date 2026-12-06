@@ -4,6 +4,8 @@ The primary build pairs an **ESP32-C3** with a **PN532 V3** on a dedicated I²C 
 
 The [Manta tag-to-sound concepts](audio-concept.md) compare four ways to connect and power the reader, phone and speaker.
 
+The [Manta melody library](melodies/README.md) records the instrumental versions, source scores and how to revise an arrangement.
+
 ## Tag types and scan modes
 
 **WhizTags Topaz 512 works with the current USB sound app.** The app uses the tag's existing identifier (UID) to look up a sound stored on the phone. Assigning a sound requires no writing to the tag.

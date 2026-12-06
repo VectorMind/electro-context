@@ -1,0 +1,344 @@
+--- a/src/audio_context/library.py
++++ b/src/audio_context/library.py
+@@ -13,8 +13,8 @@
+ 
+ REQUIRED_FIELDS = ("id", "label", "kind", "locale", "tags", "path", "source", "license")
+ FIELDS = REQUIRED_FIELDS + ("description",)
+-KINDS = ("word", "phrase", "effect", "song")
+-CATEGORY = {"word": "words", "phrase": "phrases", "effect": "effects", "song": "songs"}
++KINDS = ("word", "phrase", "effect", "melody", "song")
++CATEGORY = {"word": "words", "phrase": "phrases", "effect": "effects", "melody": "melodies", "song": "songs"}
+ MIME_TYPES = {
+     ".wav": "audio/wav",
+     ".mp3": "audio/mpeg",
+--- a/webapp/astro.config.mjs
++++ b/webapp/astro.config.mjs
+@@ -1,9 +1,13 @@
+ import node from '@astrojs/node';
+ import { defineConfig } from 'astro/config';
++
++const allowedDomains = [{ hostname: '127.0.0.1' }];
++const lanHost = process.env.AUDIO_CONTEXT_LAN_HOST;
++if (lanHost) allowedDomains.push({ hostname: lanHost });
+ 
+ export default defineConfig({
+   output: 'server',
+   adapter: node({ mode: 'standalone' }),
+   server: { host: '127.0.0.1', port: 4322 },
+-  security: { allowedDomains: [{ hostname: '127.0.0.1' }] },
++  security: { allowedDomains },
+ });
+--- a/webapp/src/server/audio.ts
++++ b/webapp/src/server/audio.ts
+@@ -4,7 +4,7 @@
+ export interface Clip {
+   id: string;
+   label: string;
+-  kind: 'word' | 'phrase' | 'effect' | 'song';
++  kind: 'word' | 'phrase' | 'effect' | 'melody' | 'song';
+   locale: string;
+   tags: string;
+   path: string;
+--- /dev/null
++++ b/webapp/src/server/melody-versions.ts
+@@ -0,0 +1,41 @@
++import type { Clip } from './audio';
++
++const tags = (clip: Clip) => clip.tags.split(',').map((tag) => tag.trim()).filter(Boolean);
++
++export const searchText = (clip: Clip) => [clip.label, clip.tags, clip.description, clip.id, clip.locale].join(' ');
++export const visibleTags = (clip: Clip) => tags(clip)
++  .filter((tag) => !tag.startsWith('tune:') && tag !== 'default version')
++  .join(', ');
++export const isArchivedMelody = (clip: Clip) => clip.kind === 'melody' && tags(clip).includes('archived audition');
++
++type ClipEntry = { clip: Clip };
++type MelodyEntry = { title: string; preferred: Clip; playback: Clip; versions: Clip[] };
++
++export function catalogEntries(clips: Clip[]): (ClipEntry | MelodyEntry)[] {
++  type Entry = { clip: Clip } | { versions: Clip[] };
++  const entries: Entry[] = [];
++  const groups = new Map<string, Clip[]>();
++  for (const clip of clips) {
++    if (isArchivedMelody(clip)) continue;
++    const key = clip.kind === 'melody' && tags(clip).find((tag) => /^tune:[a-z0-9-]+$/.test(tag));
++    if (!key) {
++      entries.push({ clip });
++      continue;
++    }
++    let versions = groups.get(key);
++    if (!versions) {
++      versions = [];
++      groups.set(key, versions);
++      entries.push({ versions });
++    }
++    versions.push(clip);
++  }
++  return entries.map((entry) => {
++    if ('clip' in entry) return entry;
++    const { versions } = entry;
++    const preferred = versions.find((clip) => tags(clip).includes('default version')) ?? versions[0];
++    const playback = preferred.available ? preferred : versions.find((clip) => clip.available) ?? preferred;
++    return { title: preferred.label.split(' - ')[0], preferred, playback,
++      versions: [preferred, ...versions.filter((clip) => clip !== preferred)] };
++  });
++}
+--- /dev/null
++++ b/webapp/src/components/ClipRow.astro
+@@ -0,0 +1,58 @@
++---
++import type { Clip } from '../server/audio';
++import type { listTagAssignments } from '../server/tag-assignments';
++import { searchText, visibleTags } from '../server/melody-versions';
++
++interface Props {
++  clip: Clip;
++  assignments: Awaited<ReturnType<typeof listTagAssignments>>;
++  hidden?: boolean;
++  variant?: string;
++  isDefault?: boolean;
++}
++const { clip, assignments, hidden, variant, isDefault } = Astro.props;
++const titles = { word: 'Word', phrase: 'Phrase', effect: 'Sound effect', melody: 'Melody', song: 'Song' };
++const barWidth = (seconds: number) => 10 + 90 * Math.log(Math.min(300, Math.max(1, seconds))) / Math.log(300);
++const formatDuration = (seconds: number) => seconds < 60
++  ? seconds.toFixed(1) + ' s'
++  : Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
++---
++<li id={`clip-${clip.id}`} data-id={clip.id} data-kind={clip.kind} data-locale={clip.locale}
++    data-cover={clip.has_cover ? '/api/cover/' + encodeURIComponent(clip.id) : undefined}
++    hidden={hidden}
++    data-search={searchText(clip)}>
++  <div class="track-heading">
++    <div class="clip-icon" data-type={clip.kind} aria-hidden="true">
++      {clip.has_cover ? <img src={'/api/cover/' + encodeURIComponent(clip.id)} width="46" height="46" loading="lazy" alt="" /> : ['effect', 'melody', 'song'].includes(clip.kind) ? '♪' : 'Aa'}
++    </div>
++    <div class="clip-text">
++      <div class="clip-name">{variant ?? clip.label}{isDefault && <span class="version-default">Default</span>}</div>
++      {clip.description && <p class="clip-description">{clip.description}</p>}
++      <div class="clip-meta">{[titles[clip.kind], clip.locale, visibleTags(clip), clip.available ? '' : 'File missing'].filter(Boolean).join(' · ')}</div>
++    </div>
++    <div class="track-actions">
++      {clip.available && <button type="button" class="tag-assign-link" data-assign-clip={clip.id} data-label={clip.label} aria-label={`Assign tag to ${clip.label}`}>Assign tag</button>}
++      <button type="button" class="listen" aria-label={`Play ${clip.label}`} data-preview={clip.id} data-label={clip.label} disabled={!clip.available}>▶</button>
++      {clip.preview && <span class="track-duration">{formatDuration(clip.preview.seconds)}</span>}
++      <label class="pick">
++        <input type="checkbox" value={clip.id} data-label={clip.label} disabled={!clip.available} />
++        <span class="visually-hidden">Add {clip.label} to pack</span>
++      </label>
++    </div>
++  </div>
++  <ul class="clip-assigned-tags" aria-label="Assigned tags" data-assigned-to={clip.id}
++    hidden={!assignments.some(tag => tag.clip_id === clip.id)}>
++    {assignments.filter(tag => tag.clip_id === clip.id).map(tag => (
++      <li><strong>{tag.label || 'Unnamed tag'}</strong><code>{tag.uid}</code></li>
++    ))}
++  </ul>
++  {clip.preview && (
++    <div class="track-summary">
++      <div class="track-image" style={`width: ${barWidth(clip.preview.seconds)}%`}>
++        <img src={'/api/preview/' + encodeURIComponent(clip.id) + '/track'} alt="" loading="lazy" width="640" height="26" />
++        <span class="track-cursor" aria-hidden="true"></span>
++        <input type="range" min="0" max={clip.preview.seconds} step="any" value="0" data-seek={clip.id} data-label={clip.label} aria-label={`Seek in ${clip.label}`} />
++      </div>
++    </div>
++  )}
++</li>
+--- a/webapp/src/pages/index.astro
++++ b/webapp/src/pages/index.astro
+@@ -1,29 +1,29 @@
+ ---
+ import { basename, dirname } from 'node:path';
++import ClipRow from '../components/ClipRow.astro';
+ import WorkbenchHeader from '../components/WorkbenchHeader.astro';
+ import { listTagAssignments } from '../server/tag-assignments';
+ import { audioCommand, type Clip } from '../server/audio';
++import { catalogEntries, searchText } from '../server/melody-versions';
+ import '../styles/workbench.css';
+ 
+ let clips: Clip[] = [];
+ let problem = '';
+ try {
+   clips = await audioCommand<Clip[]>(['catalog']);
++  const pinned = (clip: Clip) => clip.tags.split(',').some((tag) => tag.trim() === 'pinned');
++  clips.sort((first, second) => Number(pinned(second)) - Number(pinned(first)));
+ } catch (error) {
+   problem = error instanceof Error ? error.message : 'The catalog could not be opened.';
+ }
+ const project = process.env.AUDIO_CONTEXT_PROJECT;
+ const packName = project ? basename(dirname(project)).toLowerCase().replace(/[^a-z0-9_-]+/g, '-') : 'manta-starter';
+-const titles = { word: 'Word', phrase: 'Phrase', effect: 'Sound effect', song: 'Song' };
+-const filterChoices = [['effect', 'Effects'], ['word', 'Words'], ['phrase', 'Phrases'], ['song', 'Songs'], ['all', 'All clips']];
++const filterChoices = [['effect', 'Effects'], ['word', 'Words'], ['phrase', 'Phrases'], ['melody', 'Melodies'], ['song', 'Songs'], ['all', 'All clips']];
+ const requestedKind = Astro.url.searchParams.get('kind');
+ const initialKind = filterChoices.some(([kind]) => kind === requestedKind) ? requestedKind : 'effect';
+ const assignments = await listTagAssignments().catch(() => []);
+-const barWidth = (seconds: number) => 10 + 90 * Math.log(Math.min(300, Math.max(1, seconds))) / Math.log(300);
+-const formatDuration = (seconds: number) => seconds < 60
+-  ? seconds.toFixed(1) + ' s'
+-  : Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
+ const locales = Array.from(new Set(clips.flatMap(({ locale }) => locale ? [locale] : []))).sort();
++const entries = catalogEntries(clips);
+ ---
+ <!doctype html>
+ <html lang="en">
+@@ -38,7 +38,7 @@
+     <div class="intro">
+       <div>
+         <h1>Media Library</h1>
+-        <p>Browse and listen to words, phrases, effects, and songs.</p>
++        <p>Browse and listen to words, phrases, effects, melodies, and songs.</p>
+       </div>
+       <div class="intro-actions"><a class="button secondary" id="refresh-catalog" href={Astro.url.pathname + Astro.url.search}>Refresh catalog</a><button type="button" class="button primary" id="open-import" disabled={Boolean(problem)}>Import audio</button></div>
+     </div>
+@@ -66,7 +66,7 @@
+               <button type="button" class="chip" data-kind={kind} aria-pressed={kind === initialKind}>{label}</button>
+             ))}
+           </div>
+-          <span id="results" class="count" aria-live="polite">{clips.length} {clips.length === 1 ? 'clip' : 'clips'}</span>
++          <span id="results" class="count" aria-live="polite"></span>
+         </div>
+         {problem ? (
+           <div class="placeholder problem" role="alert">
+@@ -74,45 +74,25 @@
+           </div>
+         ) : clips.length ? (
+           <ul id="clips" class="clips">
+-            {clips.map((clip) => (
+-              <li id={`clip-${clip.id}`} data-id={clip.id} data-kind={clip.kind} data-locale={clip.locale}
+-                  data-cover={clip.has_cover ? '/api/cover/' + encodeURIComponent(clip.id) : undefined}
+-                  hidden={initialKind !== 'all' && clip.kind !== initialKind}
+-                  data-search={`${clip.label} ${clip.tags} ${clip.description} ${clip.id} ${clip.locale}`}>
+-                                <div class="track-heading">
+-                  <div class="clip-icon" data-type={clip.kind} aria-hidden="true">
+-                    {clip.has_cover ? <img src={'/api/cover/' + encodeURIComponent(clip.id)} width="46" height="46" loading="lazy" alt="" /> : clip.kind === 'effect' || clip.kind === 'song' ? '♪' : 'Aa'}
+-                  </div>
+-                  <div class="clip-text">
+-                    <div class="clip-name">{clip.label}</div>
+-                    {clip.description && <p class="clip-description">{clip.description}</p>}
+-                    <div class="clip-meta">{[titles[clip.kind], clip.locale, clip.tags, clip.available ? '' : 'File missing'].filter(Boolean).join(' · ')}</div>
+-                  </div>
+-                  <div class="track-actions">
+-                    {clip.available && <button type="button" class="tag-assign-link" data-assign-clip={clip.id} data-label={clip.label} aria-label={`Assign tag to ${clip.label}`}>Assign tag</button>}
+-                    <button type="button" class="listen" aria-label={`Play ${clip.label}`} data-preview={clip.id} data-label={clip.label} disabled={!clip.available}>▶</button>
+-                    {clip.preview && <span class="track-duration">{formatDuration(clip.preview.seconds)}</span>}
+-                    <label class="pick">
+-                      <input type="checkbox" value={clip.id} data-label={clip.label} disabled={!clip.available} />
+-                      <span class="visually-hidden">Add {clip.label} to pack</span>
+-                    </label>
+-                  </div>
+-                </div>
+-                <ul class="clip-assigned-tags" aria-label="Assigned tags" data-assigned-to={clip.id}
+-                  hidden={!assignments.some(tag => tag.clip_id === clip.id)}>
+-                  {assignments.filter(tag => tag.clip_id === clip.id).map(tag => (
+-                    <li><strong>{tag.label || 'Unnamed tag'}</strong><code>{tag.uid}</code></li>
+-                  ))}
+-                </ul>
+-                {clip.preview && (
+-                  <div class="track-summary">
+-                    <div class="track-image" style={`width: ${barWidth(clip.preview.seconds)}%`}>
+-                      <img src={'/api/preview/' + encodeURIComponent(clip.id) + '/track'} alt="" loading="lazy" width="640" height="26" />
+-                      <span class="track-cursor" aria-hidden="true"></span>
+-                      <input type="range" min="0" max={clip.preview.seconds} step="any" value="0" data-seek={clip.id} data-label={clip.label} aria-label={`Seek in ${clip.label}`} />
+-                    </div>
+-                  </div>
+-                )}
++            {entries.map((entry) => 'clip' in entry ? (
++              <ClipRow clip={entry.clip} assignments={assignments} hidden={initialKind !== 'all' && entry.clip.kind !== initialKind} />
++            ) : (
++              <li class="melody-group" data-kind="melody" data-locales={entry.versions.map((clip) => clip.locale).join(',')}
++                  data-search={entry.versions.map(searchText).join(' ')} hidden={initialKind !== 'all' && initialKind !== 'melody'}>
++                <details>
++                  <summary>
++                    <strong>{entry.title}</strong>
++                    <span>{entry.versions.length} {entry.versions.length === 1 ? 'version' : 'versions'}</span>
++                  </summary>
++                  <ul class="melody-versions" aria-label={`${entry.title} versions`}>
++                    {entry.versions.map((clip) => (
++                      <ClipRow clip={clip} assignments={assignments} isDefault={clip === entry.preferred}
++                               variant={clip.label.startsWith(entry.title + ' - ') ? clip.label.slice(entry.title.length + 3) : clip.label} />
++                    ))}
++                  </ul>
++                </details>
++                <button class="listen melody-play" type="button" data-preview={entry.playback.id}
++                        data-label={entry.playback.label} aria-label={`Play ${entry.playback.label}`} disabled={!entry.playback.available}>▶</button>
+               </li>
+             ))}
+           </ul>
+@@ -173,7 +153,7 @@
+       <label>Description<input name="description" maxlength="400" placeholder="Two short croaks, followed by a pause" /></label>
+       <div class="form-pair">
+         <label>Clip ID<input name="id" required maxlength="80" pattern="[a-z0-9][a-z0-9_\-]{0,79}" placeholder="frog-croaks" /></label>
+-        <label>Type<select name="kind"><option value="word">Word</option><option value="phrase">Phrase</option><option value="effect">Sound effect</option><option value="song">Song</option></select></label>
++        <label>Type<select name="kind"><option value="word">Word</option><option value="phrase">Phrase</option><option value="effect">Sound effect</option><option value="melody">Melody</option><option value="song">Song</option></select></label>
+       </div>
+       <div class="form-pair">
+         <label>Locale<input name="locale" maxlength="35" placeholder="en-GB" /></label>
+@@ -238,12 +218,13 @@
+       let count = 0;
+       for (const row of rows) {
+         const matches = (kind === 'all' || row.dataset.kind === kind) &&
+-          (!locale.value || row.dataset.locale === locale.value) &&
++          (!locale.value || (row.dataset.locales ?? row.dataset.locale ?? '').split(',').includes(locale.value)) &&
+           terms.every((term) => normalize(row.dataset.search ?? '').includes(term));
+         row.hidden = !matches;
+         if (matches) count++;
+       }
+-      document.querySelector('#results')!.textContent = `${count} ${count === 1 ? 'clip' : 'clips'}`;
++      const noun = kind === 'melody' ? 'melody' : 'result';
++      document.querySelector('#results')!.textContent = `${count} ${count === 1 ? noun : kind === 'melody' ? 'melodies' : 'results'}`;
+       document.querySelector<HTMLElement>('#no-results')!.hidden = count > 0 || !rows.length;
+     }
+ 
+--- a/webapp/src/pages/tags.astro
++++ b/webapp/src/pages/tags.astro
+@@ -1,6 +1,7 @@
+ ---
+ import { audioCommand, type Clip } from '../server/audio';
+ import WorkbenchHeader from '../components/WorkbenchHeader.astro';
++import { isArchivedMelody } from '../server/melody-versions';
+ import '../styles/workbench.css';
+ 
+ interface Metadata {
+@@ -41,11 +42,13 @@
+ ]);
+ const playbackTime = playback.published?.published_at.replace('T', ' ').replace('Z', ' UTC');
+ const clips = new Map(catalog.map(clip => [clip.id, clip]));
++const assignedIds = new Set(register.tags.map(tag => tag.metadata.clip_id));
+ const assignedClip = (tag: Tag) => clips.get(tag.metadata.clip_id);
+ const clipGroups = [
+   { kind: 'effect', name: 'Effects' },
+   { kind: 'word', name: 'Words' },
+   { kind: 'phrase', name: 'Phrases' },
++  { kind: 'melody', name: 'Melodies' },
+   { kind: 'song', name: 'Songs' },
+ ];
+ const formatTime = (time: string) => new Date(time).toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+@@ -169,7 +172,8 @@
+       <label>Assigned clip<select name="clip_id">
+         <option value="">Unassigned</option>
+         {clipGroups.map(({kind, name}) => {
+-          const choices = catalog.filter(clip => clip.kind === kind && clip.available);
++          const choices = catalog.filter(clip => clip.kind === kind && clip.available &&
++            (!isArchivedMelody(clip) || assignedIds.has(clip.id)));
+           return choices.length > 0 && <optgroup label={name}>
+             {choices.map(clip => <option value={clip.id}>{clip.label}</option>)}
+           </optgroup>;
+--- a/webapp/src/styles/workbench.css
++++ b/webapp/src/styles/workbench.css
+@@ -157,7 +157,14 @@
+ .browse-layout:not(.selecting) .pick { display: none; }
+ .export-tools { display: flex; justify-content: flex-end; }
+ .browse-layout .pack { width: min(100%, 440px); justify-self: end; }
+-.clip-icon[data-type=song] { background: #e7edf1; color: #355668; font-size: 21px; }
++.clip-icon[data-type=song], .clip-icon[data-type=melody] { background: #e7edf1; color: #355668; font-size: 21px; }
++.clips > .melody-group { position: relative; display: block; }
++.melody-group summary { cursor: pointer; min-height: 36px; line-height: 36px; padding-right: 50px; }
++.melody-group summary span { color: var(--muted); font-size: 13px; white-space: nowrap; margin-left: 8px; }
++.melody-play { position: absolute; right: 20px; top: 13px; }
++.melody-versions { list-style: none; padding: 0; margin: 10px 0 0; border-top: 1px solid var(--border); }
++.clips .melody-versions > li { padding-inline: 8px; }
++.version-default { margin-left: 8px; color: var(--accent); font-size: 12px; font-weight: 650; }
+ 
+ .tag-assign-link { color: var(--accent); text-decoration: none; font-size: 13px; font-weight: 650; white-space: nowrap; padding: 5px 8px; border-radius: 6px; }
+ .tag-assign-link:hover { background: var(--soft); }

@@ -2,6 +2,7 @@
 
 | Packet | Owner | Next action |
 | --- | --- | --- |
+| [NFC figurine test prints](2026-12/06/nfc-frog-test-print/plan.md) | NFC reader CAD model project | Print the Treefrog and owl on their flat disks and verify tag fit and scans |
 | [NFC reader library files](2026-12/06/nfc-reader-library-files/plan.md) | Audio Context and Android | Tap an assigned tag on the A13 while offline and verify a new physical scan uploads after reconnect |
 | [NFC reader USB and BLE](2026-12/06/nfc-reader-ble/plan.md) | Firmware and Android | Build both transports and verify locked-screen scans and failover on the A13 |
 | [NFC reader tag library](2026-12/05/nfc-reader-tag-library/plan.md) | Android and Audio Context | Verify a new physical scan in the Tags view using the named phone sync |
