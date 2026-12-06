@@ -22,6 +22,22 @@ Use separate 3.3 V-compatible pull-ups on the PN532 bus. Establish the reader su
 - A valid empty scan starts the **250 ms removal debounce**. Confirm removal on a later valid empty scan at or after the threshold and rearm the same ID. A valid tag read or transport error clears the pending removal. An I²C error does not count as an empty field.
 - Firmware also offers Type A and mixed scan modes through its built-in settings. Jewel only is the selected device default.
 
+## Reader connectivity
+
+- The `esp32c3_ble` firmware exposes the same PN532 detection state through USB CDC and Bluetooth LE. It advertises a dedicated Manta GATT service for discovery. An indicated, readable presence snapshot contains both the Type A and Jewel slots and a revision that advances on each change.
+- The Android foreground reader service owns polling for USB, listening to BLE indications, recording scans and starting playback. It prefers an open USB reader and connects to the nearby Manta over BLE when allowed. The first implementation assumes one Manta within range of the phone.
+- On BLE setup or handoff, the app reads the current presence. A UID held through a handoff should retain its on-screen state without a second scan or playback. The firmware does not store a durable history of taps during an outage.
+
+See the [USB and BLE integration plan](../../plans/2026-12/06/nfc-reader-ble/plan.md) for the packet format and physical checks.
+
+## Tag assignment and playback sync
+
+- The Media Library workbench is the editor for tag labels, collections, page or track designations, and clip assignments. The shared Drive library stores the authoritative mapping in `sync/manta/tag-metadata.json`, keyed by reader UID. Assignments reference stable clip IDs in that library.
+- Android writes its scan observations to its own Drive snapshot. The workbench publishes `sync/manta/playback.zip`, and the phone keeps a read grant to that document. Android validates the revision data and audio bytes and keeps the last complete revision locally for offline playback.
+- The workbench controls all assignments. With no applied revision, Android records scans without assigned playback. Clearing an assignment takes effect with the next successful sync. A failed transfer leaves the prior complete revision active.
+- The phone checks when it opens or returns to the foreground, every 15 seconds while it is open, and on **Sync playback now**. The workbench and phone show the same SHA-256 prefix and UTC publication time. Details include the full revision, assignment and per-clip file hashes. Drive propagation determines when a change is available for the phone to apply.
+- The reader screen shows the synced tag label above its UID. A separate card reports the actual starting, playing, or last played track with its artwork when available. Catalog artwork is hashed and cached with the assigned audio. Automatic sync leaves the manual controls in place and updates the last-check timestamp in details.
+
 ## Enclosure and harness concept
 
 In the Lagoon manta, place both boards face up with USB-C at the nose, the PN532 behind the ESP32, and their left PCB edges aligned. Turn the PN532 wired pads toward the ESP32. Center the engraved Little Ray on the outer shell and keep its entire outline over the reader footprint. Solder the harness with both boards out of the enclosure. Keep power and signal leads identifiable at both ends. Leave a small service loop and strain-relieve the wires to the base.
