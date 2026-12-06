@@ -32,11 +32,13 @@ See the [USB and BLE integration plan](../../plans/2026-12/06/nfc-reader-ble/pla
 
 ## Tag assignment and playback sync
 
-- The Media Library workbench is the editor for tag labels, collections, page or track designations, and clip assignments. The shared Drive library stores the authoritative mapping in `sync/manta/tag-metadata.json`, keyed by reader UID. Assignments reference stable clip IDs in that library.
-- Android writes its scan observations to its own Drive snapshot. The workbench publishes `sync/manta/playback.zip`, and the phone keeps a read grant to that document. Android validates the revision data and audio bytes and keeps the last complete revision locally for offline playback.
+- The Media Library workbench on `silent` edits the SQLite catalog and tag assignments. Assignments are keyed by reader UID and reference stable clip IDs. The server exports `catalog.json` and `tag-metadata.json` at the Drive library root. Store media under `audio/` with same-basename artwork beside the audio.
+- Android records scans in its local SQLite database. It uploads observations to `silent` on reconnect. The server merges scan times and publishes one root observation file per named phone, such as `seen-a13.json`. Saved assignments remain visible independently of scan uploads.
 - The workbench controls all assignments. With no applied revision, Android records scans without assigned playback. Clearing an assignment takes effect with the next successful sync. A failed transfer leaves the prior complete revision active.
-- The phone checks when it opens or returns to the foreground, every 15 seconds while it is open, and on **Sync playback now**. The workbench and phone show the same SHA-256 prefix and UTC publication time. Details include the full revision, assignment and per-clip file hashes. Drive propagation determines when a change is available for the phone to apply.
+- The phone checks when it opens or returns to the foreground, every 15 seconds while it is open, and on **Sync playback now**. It downloads individual files from `silent` and verifies them against one playback revision before activation. It reuses matching local media, preserves library-relative paths, and retains the last complete revision for offline playback. The workbench and phone show the same revision prefix and UTC publication time.
 - The reader screen shows the synced tag label above its UID. A separate card reports the actual starting, playing, or last played track with its artwork when available. Catalog artwork is hashed and cached with the assigned audio. Automatic sync leaves the manual controls in place and updates the last-check timestamp in details.
+
+See the [SQLite and file-by-file deployment record](../../plans/2026-12/06/nfc-reader-library-files/implementation.md) for verified results and physical checks that remain open.
 
 ## Enclosure and harness concept
 
