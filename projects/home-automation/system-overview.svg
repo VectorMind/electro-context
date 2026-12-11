@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="246" viewBox="0 0 840 246" role="img" aria-labelledby="title description">
+  <title id="title">Home automation at a glance</title>
+  <desc id="description">Home Console and the browser exchange readings and commands with Silent. Silent integrates the home devices and manages rules and state.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto-start-reverse" viewBox="0 0 6 6">
+      <path d="M1 1L5 3L1 5" fill="none" stroke="#718178" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="244" rx="18" fill="#f3f5ef" stroke="#d7dfd7"/>
+  <g stroke="#718178" stroke-width="1.6" marker-start="url(#arrow)" marker-end="url(#arrow)">
+    <path d="M253 125H302"/>
+    <path d="M538 125H587"/>
+  </g>
+  <g stroke-width="1">
+    <rect x="24" y="39" width="224" height="169" rx="13" fill="#ffffff" stroke="#d7dfd7"/>
+    <rect x="308" y="30" width="224" height="187" rx="13" fill="#e1ebe0" stroke="#b6cbb9"/>
+    <rect x="592" y="39" width="224" height="169" rx="13" fill="#ffffff" stroke="#d7dfd7"/>
+  </g>
+  <g fill="none" stroke="#31594a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="45" y="66" width="18" height="28" rx="3"/><path d="M52 89h4 M69 69h17v18H69 M72 92h11"/>
+    <rect x="331" y="65" width="31" height="12" rx="3"/><rect x="331" y="82" width="31" height="12" rx="3"/><path d="M337 71h2 M337 88h2 M345 71h11 M345 88h11"/>
+    <path d="M615 78l15-12 15 12m-26-2v18h22V76m-15 18V83h8v11"/>
+  </g>
+  <g font-family="system-ui, 'Segoe UI', sans-serif" fill="#182c23">
+    <g font-size="21" font-weight="650">
+      <text x="44" y="125">Home controls</text>
+      <text x="330" y="125">Silent</text>
+      <text x="613" y="125">Home devices</text>
+    </g>
+    <g font-size="15" fill="#405b4c">
+      <text x="44" y="151">Home Console · Android</text>
+      <text x="44" y="174">Home Control · Browser</text>
+      <text x="330" y="151">Shared API and dashboard</text>
+      <text x="330" y="174">Automation and device state</text>
+      <text x="613" y="151">Radiators, room sensors</text>
+      <text x="613" y="174">Lights, windows and outlets</text>
+    </g>
+  </g>
+</svg>

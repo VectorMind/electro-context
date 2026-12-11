@@ -2,6 +2,10 @@
 
 | Packet | Owner | Next action |
 | --- | --- | --- |
+| [Battery inventory and Home Console views](2026-12/11/battery-inventory-and-views/plan.md) | Home Automation and Home Console | Confirm ambiguous cells and finalize the read API and Table view |
+| [Socket power statistics](2026-12/10/socket-power-stats/plan.md) | Home Automation and Home Console | Add coverage-aware averages and peaks to the working history endpoint |
+| [Silent USB radio names and Bathroom Thread](2026-12/10/silent-thread-radio/plan.md) | Home Automation | Confirm each service opens its stable alias at its next scheduled start |
+| [Heating panel and Eurotronic recovery](2026-12/10/heating-panel-and-recovery/plan.md) | Home Automation and Home Console | Verify the tablet and capture a configure acknowledgement followed by a spontaneous demand report during the next reporting incident |
 | [NFC figurine test prints](2026-12/06/nfc-frog-test-print/plan.md) | NFC reader CAD model project | Print the Treefrog and owl on their flat disks and verify tag fit and scans |
 | [NFC reader library files](2026-12/06/nfc-reader-library-files/plan.md) | Audio Context and Android | Tap an assigned tag on the A13 while offline and verify a new physical scan uploads after reconnect |
 | [NFC reader USB and BLE](2026-12/06/nfc-reader-ble/plan.md) | Firmware and Android | Build both transports and verify locked-screen scans and failover on the A13 |

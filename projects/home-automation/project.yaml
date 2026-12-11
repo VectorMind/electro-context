@@ -1,0 +1,20 @@
+id: home-automation
+drive_home: {root: drive_projects, path: home-automation}
+cache: {root: project, path: .cache}
+android:
+  root: dev
+  path: HomeSmartMesh/home-console
+  clone_url: https://github.com/HomeSmartMesh/home-console.git
+backend:
+  root: dev
+  path: HomeSmartMesh/home-automation
+  clone_url: https://github.com/HomeSmartMesh/home-automation.git
+  host: silent
+web:
+  root: dev
+  path: MicroWebStacks/astro-home-control
+  clone_url: https://github.com/MicroWebStacks/astro-home-control.git
+media:
+  root: dev
+  path: VectorMind/audio-context
+  clone_url: https://github.com/VectorMind/audio-context.git

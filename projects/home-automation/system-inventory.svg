@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="462" viewBox="0 0 840 462" role="img" aria-labelledby="title description">
+  <title id="title">Home automation component inventory</title>
+  <desc id="description">Components grouped into controls, Silent services, device networks, and diagnostics and media.</desc>
+  <rect x="1" y="1" width="838" height="460" rx="18" fill="#f3f5ef" stroke="#d7dfd7"/>
+  <g fill="#ffffff" stroke="#d7dfd7">
+    <rect x="22" y="23" width="387" height="198" rx="13"/>
+    <rect x="431" y="23" width="387" height="198" rx="13"/>
+    <rect x="22" y="242" width="387" height="198" rx="13"/>
+    <rect x="431" y="242" width="387" height="198" rx="13"/>
+  </g>
+  <g fill="#e1ebe0">
+    <circle cx="53" cy="57" r="15"/><circle cx="462" cy="57" r="15"/>
+    <circle cx="53" cy="276" r="15"/><circle cx="462" cy="276" r="15"/>
+  </g>
+  <g fill="none" stroke="#31594a" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="49" y="49" width="8" height="16" rx="2"/><path d="M52 62h2"/>
+    <rect x="455" y="50" width="14" height="6" rx="1"/><rect x="455" y="58" width="14" height="6" rx="1"/>
+    <path d="M46 281l7-10 7 10z M53 271v-3 M46 281l-2 2 M60 281l2 2"/>
+    <path d="M454 282v-12m0 12h16m-13-4 4-4 4 2 4-5"/>
+  </g>
+  <g font-family="system-ui, 'Segoe UI', sans-serif">
+    <g font-size="20" font-weight="650" fill="#182c23">
+      <text x="76" y="64">Controls</text><text x="486" y="64">Silent services</text>
+      <text x="76" y="283">Device networks</text><text x="486" y="283">Diagnostics and media</text>
+    </g>
+    <g stroke="#e0e7e0"><path d="M42 84H389 M451 84H798 M42 303H389 M451 303H798"/></g>
+    <g font-size="15" fill="#345144">
+      <text x="43" y="108">Home Console Android app</text>
+      <text x="43" y="137">Astro Home Control browser panels</text>
+      <text x="43" y="166">Silent dashboard and service links</text>
+      <text x="43" y="195">Heating, lighting and socket views</text>
+      <text x="451" y="108">Caddy HTTPS and shared Home API</text>
+      <text x="451" y="137">SQLite state and command outcomes</text>
+      <text x="451" y="166">Mosquitto and heating window interlock</text>
+      <text x="451" y="195">Python Hue worker and switch rules</text>
+      <text x="43" y="327">Zigbee2MQTT and Zigbee coordinator</text>
+      <text x="43" y="356">Zigbee valves, contacts, sensors and plugs</text>
+      <text x="43" y="385">Thread and bathroom ambient sensor</text>
+      <text x="43" y="414">Hue Bridge and lights</text>
+      <text x="451" y="327">Grafana, InfluxDB and log collection</text>
+      <text x="451" y="356">Watchbots availability and battery alerts</text>
+      <text x="451" y="385">Media Library and Audio Context</text>
+      <text x="451" y="414">NFC reader and tag workflows</text>
+    </g>
+  </g>
+</svg>

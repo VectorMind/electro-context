@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="418" viewBox="0 0 780 418" role="img" aria-labelledby="title description">
+  <title id="title">Four humidity icon sets with dry-air symbols</title>
+  <desc id="description">Dry dunes, bright sun, cracked ground, and dry breeze each progress to a full droplet at high humidity.</desc>
+  <defs>
+    <path id="drop" d="M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0c0-5-5-9-7-13Z"/>
+    <clipPath id="drop-clip"><use href="#drop"/></clipPath>
+    <path id="leaf" d="M21 4c-9 0-15 3-15 10a5 5 0 0 0 5 5c7 0 10-7 10-15ZM3 21l10-10"/>
+  </defs>
+  <rect x="1" y="1" width="778" height="416" rx="18" fill="#f3f5ef" stroke="#d7dfd7"/>
+  <g fill="#fff" stroke="#d7dfd7">
+    <rect x="22" y="62" width="736" height="72" rx="12"/>
+    <rect x="22" y="146" width="736" height="72" rx="12"/>
+    <rect x="22" y="230" width="736" height="72" rx="12"/>
+    <rect x="22" y="314" width="736" height="72" rx="12"/>
+  </g>
+  <g font-family="system-ui, 'Segoe UI', sans-serif" fill="#182c23">
+    <g font-size="16" font-weight="600" text-anchor="middle" fill="#405b4c">
+      <text x="314" y="42">Low</text><text x="476" y="42">Medium</text><text x="638" y="42">High</text>
+    </g>
+    <g font-size="18" font-weight="650">
+      <text x="46" y="104">D · Desert to rain</text>
+      <text x="46" y="188">E · Sun and water</text>
+      <text x="46" y="272">F · Dry soil to leaf</text>
+      <text x="46" y="356">G · Breeze to droplets</text>
+    </g>
+  </g>
+  <g stroke="#975831" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(296 80) scale(1.5)">
+      <circle cx="17.5" cy="6" r="2.6"/><path d="M2 17c3-4 6-7 9-5s5 5 11 4M2 21c4-3 8-3 12-1 2 1 5 1 8 0"/>
+    </g>
+    <g transform="translate(296 164) scale(1.5)">
+      <circle cx="12" cy="12" r="4.3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2m10-10 2-2"/>
+    </g>
+    <g transform="translate(296 248) scale(1.5)">
+      <path d="M2 9h20M2 20h20M8 9l2 4-5 7m5-7 5 1 3-5m-3 5 3 6M2 15l4 4"/>
+    </g>
+    <g transform="translate(296 332) scale(1.5)">
+      <path d="M2 8h13a2.8 2.8 0 1 0-2.6-3.8M2 12h18a2.5 2.5 0 1 1-2.4 3.2M2 17h8a2 2 0 1 1-2 2"/>
+    </g>
+  </g>
+  <g stroke="#27618a" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(458 80) scale(1.5)">
+      <path d="M7 15H6a4 4 0 0 1-.7-8A5.2 5.2 0 0 1 15 6a4.5 4.5 0 1 1 2.2 9H16"/>
+      <path d="M12 14c-1 2-2.2 3.3-2.2 4.6a2.2 2.2 0 1 0 4.4 0c0-1.3-1.2-2.6-2.2-4.6Z" fill="#27618a"/>
+    </g>
+    <g transform="translate(458 164) scale(1.5)">
+      <path d="M6 4v2m-4 2h2m4 0h2M6 10v2" stroke="#975831"/>
+      <use href="#drop" transform="translate(4 1) scale(.91)"/>
+      <path d="M11 15c2-1 4 1 7 0"/>
+    </g>
+    <g transform="translate(458 248) scale(1.5)">
+      <use href="#leaf" stroke="#327250"/>
+      <path d="M18 14c-1.3 2-2.4 3.3-2.4 4.6a2.4 2.4 0 0 0 4.8 0c0-1.3-1.1-2.6-2.4-4.6Z" fill="#27618a" stroke="#fff"/>
+    </g>
+    <g transform="translate(458 332) scale(1.5)">
+      <path d="M2 8h7M2 12h6"/>
+      <use href="#drop" transform="translate(6 0) scale(.81)"/>
+    </g>
+  </g>
+  <g fill="#27618a">
+    <use href="#drop" transform="translate(620 80) scale(1.5)"/>
+    <use href="#drop" transform="translate(620 164) scale(1.5)"/>
+    <use href="#drop" transform="translate(620 248) scale(1.5)"/>
+    <use href="#drop" transform="translate(622 332) scale(1.4)"/>
+    <use href="#drop" transform="translate(643 340) scale(.55)"/>
+  </g>
+  <g stroke="#baddf5" stroke-width="1.5" fill="none" stroke-linecap="round">
+    <path d="M629 184c0-3 1-5 3-7M629 269c0-3 1-5 3-7"/>
+  </g>
+</svg>
