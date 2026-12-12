@@ -2,6 +2,11 @@
 
 | Packet | Result |
 | --- | --- |
+| [Rooms home panel](2026-12/12/rooms-home-panel/plan.md) | [Deployed and verified](2026-12/12/rooms-home-panel/implementation.md) on Silent and Galaxy S24+. Home opens first with live climate and outdoor weather. |
+| [Battery change history and freshness](2026-12/12/battery-change-history/plan.md) | [Deployed](2026-12/12/battery-change-history/implementation.md) on Silent and Galaxy S24+. Manual replacement history, presets, freshness and scheduled voltage detection are live. |
+| [Battery inventory and Home Console views](2026-12/11/battery-inventory-and-views/plan.md) | The read API and three views are deployed. [Battery change history and freshness](2026-12/12/battery-change-history/plan.md) supersedes this packet and carries forward verification. |
+| [Bathroom Zigbee cutover and Thread retirement](2026-12/12/thread-dormancy/plan.md) | [Verified](2026-12/12/thread-dormancy/implementation.md) fresh readings on both Heat endpoints, fan humidity and removal of the Thread stack from Silent. |
+| [Silent USB radio names and Bathroom Thread](2026-12/10/silent-thread-radio/plan.md) | Stable aliases and Bathroom reports were verified on December 10. The [Thread retirement packet](2026-12/12/thread-dormancy/plan.md) supersedes the pending restart check. |
 | [Compact socket rows, relay controls, and power history](2026-12/11/socket-controls-and-history/plan.md) | [Deployed and verified](2026-12/11/socket-controls-and-history/implementation.md) on Silent and Galaxy S24+. |
 | [Sockets panel](2026-12/11/sockets-panel/plan.md) | [Implemented and checked](2026-12/11/sockets-panel/implementation.md) in Home Console at phone and tablet emulator widths. |
 | [NFC reader melody library rollout](2026-12/06/nfc-reader-melody-rollout/plan.md) | [Deployed](2026-12/06/nfc-reader-melody-rollout/implementation.md) eight melody groups with sixteen tracks and archived the score and MIDI sources in private Drive. |

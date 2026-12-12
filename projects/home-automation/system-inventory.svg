@@ -35,7 +35,7 @@
       <text x="451" y="195">Python Hue worker and switch rules</text>
       <text x="43" y="327">Zigbee2MQTT and Zigbee coordinator</text>
       <text x="43" y="356">Zigbee valves, contacts, sensors and plugs</text>
-      <text x="43" y="385">Thread and bathroom ambient sensor</text>
+      <text x="43" y="385">Zigbee bathroom weather and fan</text>
       <text x="43" y="414">Hue Bridge and lights</text>
       <text x="451" y="327">Grafana, InfluxDB and log collection</text>
       <text x="451" y="356">Watchbots availability and battery alerts</text>

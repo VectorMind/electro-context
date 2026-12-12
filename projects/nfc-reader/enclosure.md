@@ -220,3 +220,11 @@ With the lid open, place a hex nut in each blind 5.65 mm across-flats pocket. Lo
 | Nut keeper, print two | [STEP](.cache/cad-context/projects/nfc-reader/cad/lagoon-seam-keeper/lagoon-seam-keeper.step) | [STL](.cache/cad-context/projects/nfc-reader/cad/lagoon-seam-keeper/lagoon-seam-keeper.stl) |
 
 All three generators passed eight CAD checks each. The reported screw and nut envelopes fit, and the keeper clears the track at five positions. A PrusaSlicer 2.9.7 trial using a 0.4 mm nozzle, 0.2 mm layers and supports disabled flagged long bridges in both halves, floating features in the belly, and loose extrusions in the lid. Inspect internal supports for the reader posts and cavity roofs before printing. The rims themselves sit directly on the bed.
+
+### ESP32 rear stop
+
+The owner's assembly photo and report on 2026-12-12 show the white belly and wired boards. The ESP32 moved toward the PN532 during USB-C insertion. The seam-down belly generator now preserves a 2 mm-deep stop at the rear PCB edge up to the mating plane. The original wire channel stays open to the side of the stop. Use the existing blue lid.
+
+The revised belly passed all eight `cadcon verify lagoon-seam-belly` checks. The STEP fit check found no overlap with the original lid or nominal PCB. The rear stop engages after the modeled 0.35 mm travel, and a 4 mm-wide test envelope passed through the side channel. PrusaSlicer exported a trial at 0.2 mm layers with a 0.4 mm nozzle and supports enabled. Check actual harness bend clearance, lid closure and USB seating on the next print.
+
+[Revised STL](.cache/rear-stop/cad/projects/nfc-reader/cad/lagoon-seam-belly/lagoon-seam-belly.stl) · [Revised STEP](.cache/rear-stop/cad/projects/nfc-reader/cad/lagoon-seam-belly/lagoon-seam-belly.step)

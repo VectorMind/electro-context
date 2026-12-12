@@ -14,6 +14,10 @@ web:
   root: dev
   path: MicroWebStacks/astro-home-control
   clone_url: https://github.com/MicroWebStacks/astro-home-control.git
+home_3d:
+  root: dev
+  path: HomeSmartMesh/smart_home_3d_webapp
+  clone_url: https://github.com/HomeSmartMesh/smart_home_3d_webapp.git
 media:
   root: dev
   path: VectorMind/audio-context

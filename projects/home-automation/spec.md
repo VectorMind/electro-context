@@ -2,13 +2,31 @@
 
 This project indexes the home automation system across its Android, web, server, and device owners. Start with the [system overview](README.md).
 
-The [battery inventory](battery-inventory.md) records device types, replacement cells and the reporting snapshot. The [Batteries packet](../../plans/2026-12/11/battery-inventory-and-views/plan.md) tracks the metadata and proposed app views.
+The [battery inventory](battery-inventory.md) records device types, fixed cell formats and counts. Home Automation owns durable battery replacement events and reusable presets in the Home API SQLite database. InfluxDB supplies telemetry for replacement detection. Home Console displays replacement age and provenance independently of device contact and battery reading ages. High-confidence detections may create estimated replacements. User records and confirmations take precedence for the same change. The [battery change history and freshness packet](../../plans/2026-12/12/battery-change-history/plan.md) tracks implementation and verification.
 
 The [Home Console product spec](https://github.com/HomeSmartMesh/home-console/blob/main/specification/spec.md) owns client behavior and shared interface expectations. The [Home Automation API](https://github.com/HomeSmartMesh/home-automation/tree/main/home-api) owns observation provenance, server state, and command confirmation. [Astro Home Control](https://github.com/MicroWebStacks/astro-home-control) owns browser presentation and documents its migration from direct MQTT to the shared API.
 
 The [heating panel and thermostat recovery packet](../../plans/2026-12/10/heating-panel-and-recovery/plan.md) tracks the integration work and links the owner handoff.
 
-Silent's Zigbee and Thread radio naming rules match each adapter by USB serial. The [Silent radio and Bathroom Thread packet](../../plans/2026-12/10/silent-thread-radio/plan.md) tracks activation and verification of the room sensor feed.
+## Window contacts and emergency setback
+
+Silent records Zigbee window and door `contact` as a Boolean InfluxDB field under `mqtt` → `network`, tagged by device `name`. `true` means closed and `false` means open. The field records the contact state in live reports, so repeated values can appear.
+
+Home uses one indicator for each monitored room's outside apertures. Living room includes the balcony door and both balcony windows. Office, Bedroom, and Kitchen use their heat-cut window contacts. The Balcony climate lane and the Hallway entrance door are outside this display. The Home API reports the current contact readings in `roomApertures`. The [Home aperture indicators packet](../../plans/2026-12/12/home-apertures/plan.md) records verification and rollout status.
+
+The emergency heating setback will use a validated window-side temperature drop and a fresh outdoor reading. Its target is the outdoor-equivalent temperature with a minimum of 5 °C. The thermostat stays in a heating-capable mode and keeps the reduced target on window closure. Monitoring will expose a warning with the observed drop and command result. The [window protection packet](../../plans/2026-12/12/window-heating-protection/plan.md) tracks calibration and activation.
+
+## Rooms home panel
+
+Home Console opens Home first and shows the seven configured climate locations. The Home API exposes one ambient temperature and relative-humidity observation per room. Hallway uses `lzig/weather squared display`. Balcony uses `lzig/balcony weather`. The outdoor strip uses Open-Meteo for weather and the U.S. Naval Observatory for daily civil twilight and lunar illumination at the configured town centre. The weather icon stays separate from the daylight, twilight and moon indicators. The two quick actions reuse the existing heating and lighting commands. The [Rooms packet](../../plans/2026-12/12/rooms-home-panel/plan.md) records verification and rollout status.
+
+## Bathroom weather and Thread dormancy
+
+The Bathroom Heat card reads ambient temperature and relative humidity from `lzig/bathroom weather`. The SONOFF SNZB-02B is registered as `0xa4c1382264e4ffff`. The bathroom fan uses humidity from the same feed. The valve continues to report its own temperature and target independently. Silent's Zigbee coordinator uses the serial-matched `/dev/silent-zigbee` alias.
+
+Thread is dormant. Remove both Thingy:53 devices and all four custom SensorTags from active inventories and retire the UDP-to-MQTT bridge and OpenThread Border Router on Silent. The weather sensor selection prioritizes replaceable rechargeable cylindrical cells and dependable reporting. The custom Thread tags fell short of the expected battery life. Plugging in the larger units warmed the sensors, new devices required unreliable CLI commissioning, and the Nordic USB co-processor sometimes needed a physical reconnect. Zigbee already covers the room measurements.
+
+Reactivation is opt-in. Use the [prior radio and recovery record](../../plans/2026-12/10/silent-thread-radio/implementation.md) and the [pinned pre-retirement device map](https://github.com/HomeSmartMesh/home-automation/blob/8c834c7/devices.yaml) to identify the Nordic radio and the six former nodes. Keep the saved Thread dataset in the private host backup and restore it only when rejoining the old network is intentional. Reinstall OTBR and its Thread-only radio rule and units, restore only the desired node aliases and bridge subscriptions, and confirm fresh MQTT readings through a USB reconnect and a server restart. Leave the Bathroom Zigbee feed selected unless a later cutover explicitly changes it. Verify commissioning and measure battery life and unplugged temperature accuracy before putting a Thread sensor back into room service. The [retirement packet](../../plans/2026-12/12/thread-dormancy/plan.md) tracks deployment evidence.
 
 The [socket inventory](socket-inventory.md) records each room's Zigbee and Shelly Wi-Fi meters, hardware identifiers, and dated reporting checks. The [Sockets panel packet](../../plans/2026-12/11/sockets-panel/plan.md) tracks the Android layout. The [socket statistics packet](../../plans/2026-12/10/socket-power-stats/plan.md) tracks API and Android work on history metrics.
 
