@@ -1,0 +1,12 @@
+diff --git a/lib/extension/externalJS.ts b/lib/extension/externalJS.ts
+--- a/lib/extension/externalJS.ts
++++ b/lib/extension/externalJS.ts
+@@ -69,6 +69,7 @@
+     override async start(): Promise<void> {
+         await super.start();
+-        this.eventBus.onMQTTMessage(this, this.onMQTTMessage);
++        // Silent uses a shared LAN broker. Load reviewed local files only.
++        // MQTT clients cannot add, replace, or remove executable code.
+         await this.loadFiles();
+         await this.publishExternalJS();
+     }

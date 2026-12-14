@@ -2,6 +2,11 @@
 
 | Packet | Owner | Next action |
 | --- | --- | --- |
+| [NFC reader V2 battery prototype](2026-12/14/nfc-reader-v2/plan.md) | NFC reader electronics | Verify switch, battery polarity and charge limits, then solder and measure the first harness |
+| [Zigbee reporting assessment](2026-12/13/zigbee-reporting/plan.md) | Home Automation | Verify Balcony weather reachability and prototype passive reporting and polling checks |
+| [Zigbee2MQTT migration on Silent](2026-12/13/zigbee2mqtt-migration/plan.md) | Home Automation | Confirm physical contact and control transitions, and observe memory and restarts for 48 hours on 2.14.4 |
+| [Home history Level 1 phone test](2026-12/13/home-history-phone/plan.md) | Home Automation and Home Console | Connect the verified phone layout to the read-only history endpoint |
+| [Silent service responsiveness and priorities](2026-12/13/silent-service-priorities/plan.md) | Home Automation | Investigate recurring Zigbee2MQTT heap exhaustion and run the runtime CPU weight trial with administrator access |
 | [Home aperture indicators](2026-12/12/home-apertures/plan.md) | Home Automation and Home Console | Check the first physical open and closed transitions after deployment |
 | [Window contact history and emergency heating setback](2026-12/12/window-heating-protection/plan.md) | Home Automation and Home Console | Parked until a few days of temperature history are available after moving the window-side sensors |
 | [Socket power statistics](2026-12/10/socket-power-stats/plan.md) | Home Automation and Home Console | Add coverage-aware averages and peaks to the working history endpoint |

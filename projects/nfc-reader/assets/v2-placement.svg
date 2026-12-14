@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 550" role="img" aria-labelledby="title description">
+  <title id="title">NFC reader V2 bench placement</title>
+  <desc id="description">The PN532 faces the tap surface. A charger and inward-facing ESP32 USB sit next to the reader. The battery may be stacked below the reader with a separator or moved alongside it for an NFC comparison.</desc>
+  <style>
+    text {font-family:"Segoe UI",Arial,sans-serif;fill:#152535;font-size:17px}
+    .title {font-size:30px;font-weight:700}
+    .heading {font-size:21px;font-weight:700}
+    .small {font-size:15px;fill:#394b56}
+    .line {stroke:#718392;stroke-width:1.5;fill:none}
+    .outline {stroke-width:1.5}
+    .pouch {fill:#fff0d3;stroke:#ad7938}
+    .reader {fill:#fae3de;stroke:#b1594b}
+    .charger {fill:#e2ebfb;stroke:#627fa0}
+    .c3 {fill:#e1f1f0;stroke:#50827f}
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 L7 4 0 8 Z" fill="#718392"/>
+    </marker>
+  </defs>
+  <rect width="1080" height="550" rx="14" fill="#f7fafb"/>
+  <text x="30" y="47" class="title">NFC reader V2 bench placement</text>
+  <text x="30" y="77" class="small">Approximate footprints · measure the wired assembly before drawing the enclosure</text>
+  <text x="30" y="120" class="heading">Top view</text>
+  <text x="565" y="120" class="heading">Side view through the tap area</text>
+  <rect x="210" y="163" width="184" height="66" rx="8" class="charger outline"/>
+  <rect x="267" y="145" width="33" height="22" rx="4" fill="#627fa0"/>
+  <text x="328" y="148" class="small">External USB-C</text>
+  <path d="M322 143 H302" class="line" marker-end="url(#arrow)"/>
+  <text x="229" y="191">Charger / boost</text>
+  <text x="229" y="213" class="small">Battery plug toward centre</text>
+  <rect x="208" y="249" width="185" height="175" rx="10" class="reader outline"/>
+  <rect x="216" y="257" width="169" height="159" rx="8" fill="none" stroke="#b1594b" stroke-width="2"/>
+  <rect x="224" y="235" width="151" height="211" rx="10" fill="none" stroke="#ad7938" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="236" y="304" class="heading">PN532</text>
+  <text x="236" y="327" class="small">Tap face above</text>
+  <text x="236" y="351" class="small">Battery below</text>
+  <text x="236" y="372" class="small">(dashed outline)</text>
+  <circle cx="380" cy="272" r="3" fill="#b1594b"/><circle cx="380" cy="283" r="3" fill="#b1594b"/>
+  <circle cx="380" cy="294" r="3" fill="#b1594b"/><circle cx="380" cy="305" r="3" fill="#b1594b"/>
+  <rect x="433" y="250" width="102" height="79" rx="8" class="c3 outline"/>
+  <rect x="427" y="277" width="13" height="25" rx="3" fill="#50827f"/>
+  <path d="M431 267 H409 V285 H385" class="line"/>
+  <path d="M395 206 H472 V246" class="line"/>
+  <text x="446" y="273">ESP32-C3</text>
+  <text x="446" y="296" class="small">USB faces in</text>
+  <text x="446" y="318" class="small">Antenna →</text>
+  <rect x="402" y="178" width="23" height="13" rx="3" fill="#714a92"/>
+  <text x="437" y="190" class="small">Side switch</text>
+  <rect x="38" y="250" width="139" height="174" rx="10" class="pouch outline"/>
+  <text x="53" y="302">Battery</text>
+  <text x="53" y="325" class="small">Beside coil</text>
+  <text x="53" y="347" class="small">for comparison</text>
+  <path d="M221 395 H180" class="line" marker-end="url(#arrow)"/>
+  <text x="565" y="165" class="small">Tag approaches from above</text>
+  <path d="M691 175 V197" class="line" marker-end="url(#arrow)"/>
+  <rect x="565" y="207" width="293" height="12" rx="4" fill="#9ab4c2"/>
+  <text x="876" y="219" class="small">Plastic tap surface</text>
+  <rect x="565" y="243" width="293" height="29" rx="4" class="reader outline"/>
+  <text x="578" y="263">PN532 and coil</text>
+  <text x="876" y="261" class="small">Plastic PCB supports</text>
+  <path d="M565 306 H858" stroke="#718392" stroke-dasharray="6 5"/>
+  <text x="578" y="297" class="small">Test spacing with plastic spacers</text>
+  <rect x="565" y="321" width="293" height="11" rx="4" fill="#9ab4c2"/>
+  <text x="876" y="331" class="small">Insulating separator</text>
+  <rect x="565" y="348" width="293" height="50" rx="8" class="pouch outline"/>
+  <text x="578" y="378">2000 mAh pouch</text>
+  <text x="876" y="369" class="small">Clearance above pouch</text>
+  <text x="876" y="391" class="small">and at lead exit</text>
+  <path d="M565 410 H858" stroke="#718392" stroke-width="2"/>
+  <text x="876" y="415" class="small">Battery tray</text>
+  <rect x="30" y="477" width="1020" height="49" rx="9" fill="#eaf0f3"/>
+  <text x="48" y="507" class="small">Compare NFC range with the pack beside the coil and under it. Keep the charger, switch and ESP32 out of the coil footprint.</text>
+</svg>

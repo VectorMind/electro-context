@@ -4,6 +4,8 @@ The primary build pairs an **ESP32-C3** with a **PN532 V3** on a dedicated I²C 
 
 The [Manta tag-to-sound concepts](audio-concept.md) compare four ways to connect and power the reader, phone and speaker.
 
+The [V2 battery prototype](version-2.md) tracks the charger and switch wiring, board placement and bench measurements.
+
 The [Manta melody library](melodies/README.md) records the instrumental versions, source scores and how to revise an arrangement.
 
 ## Tag types and scan modes

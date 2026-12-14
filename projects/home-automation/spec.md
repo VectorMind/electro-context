@@ -8,6 +8,14 @@ The [Home Console product spec](https://github.com/HomeSmartMesh/home-console/bl
 
 The [heating panel and thermostat recovery packet](../../plans/2026-12/10/heating-panel-and-recovery/plan.md) tracks the integration work and links the owner handoff.
 
+## Zigbee2MQTT runtime on Silent
+
+Silent runs Zigbee2MQTT 2.14.4 on Node 24.24.0 with the existing Z-Stack coordinator and `lzig` MQTT topics. The running release keeps its data under `~/.local/share/zigbee2mqtt-staging/2.14.4/live-data`. The Home API reads the battery state cache from that directory. The three local extensions load from files in the release data directory. MQTT-based changes to executable extension files are disabled on Silent's shared broker. [Migration and rollback record](../../plans/2026-12/13/zigbee2mqtt-migration/implementation.md)
+
+The [Zigbee reporting inventory](zigbee-reporting-inventory.md) records converter defaults, saved endpoint rules, and measured report gaps. The [reporting assessment packet](../../plans/2026-12/13/zigbee-reporting/plan.md) tracks endpoint verification and ongoing monitoring.
+
+Home API samples service CPU and memory and serves them in a read-only Services feed with rolling 24-hour averages, journal restart reasons, and fixed local HTTP checks. Home Console uses one table with Now and 24 h avg columns and details on the service row. [Services verification](../../plans/2026-12/13/home-service-diagnostics/implementation.md)
+
 ## Window contacts and emergency setback
 
 Silent records Zigbee window and door `contact` as a Boolean InfluxDB field under `mqtt` → `network`, tagged by device `name`. `true` means closed and `false` means open. The field records the contact state in live reports, so repeated values can appear.

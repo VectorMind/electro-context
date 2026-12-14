@@ -65,6 +65,10 @@ Use the [dimensioned sketches and measurement record](enclosure.md#measurements-
 
 The owner reports working Jewel detection. The firmware implementation record confirms builds for the current C3 OLED and shared back-to-back Jewel configuration. Complete the C3 power and bus-level checks, compare the on-panel digits with the serial UID, and record hold, removal, re-presentation and scan latency on the current image. Test the measured module layout through the intended face material before fixing the tap face thickness. Supply measurements, final connector and PCB layout remain open.
 
+## V2 battery prototype
+
+V2 uses a 2000 mAh single-cell battery, a USB-C charger with a 5 V boost, and a displayless ESP32-C3 SuperMini. The PN532 uses hardware I²C on GPIO4 SDA and GPIO3 SCL at 100 kHz and address `0x24`. Expose only the charger USB-C and keep the ESP32 USB-C inside for bench service. Measure the soldered harness, NFC read performance and battery current before designing the enclosure. See the [V2 working record](version-2.md) for wiring and placement.
+
 ## ESP32-S2 Cucumber reference
 
 The optional `cucumber_s2_i2c` target uses the same reader logic with GPIO16 SDA and GPIO17 SCL at 100 kHz and address `0x24`. Output is on DEBUG UART0 at 115200 baud. The earlier HSU comparison used GPIO17 TX, GPIO16 RX and switch setting 0/0. Its capture showed an outbound version query and no observed reader ACK. See the [Cucumber reference](README.md#esp32-s2-cucumber-v11-reference).

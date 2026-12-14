@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 565" role="img" aria-labelledby="title description">
+  <title id="title">NFC reader V2 wiring</title>
+  <desc id="description">Battery positive and negative go to the charger's battery socket. The switch closes EN to common ground for off. Charger 5V and ground feed the ESP32. ESP32 3V3, ground, GPIO3 and GPIO4 feed the PN532 VCC, GND, SCL and SDA respectively after voltage checks.</desc>
+  <style>
+    text {font-family: "Segoe UI", Arial, sans-serif; fill:#152535; font-size:17px}
+    .title {font-size:30px;font-weight:700}
+    .heading {font-size:20px;font-weight:700}
+    .small {font-size:15px;fill:#384b5a}
+    .pin {font-weight:600}
+    .board {stroke:#8b9daa;stroke-width:1.5}
+    .wire {fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .power {stroke:#b8443e}
+    .ground {stroke:#263b4a}
+    .enable {stroke:#714a92}
+    .scl {stroke:#315b9f}
+    .sda {stroke:#207568}
+  </style>
+  <rect width="1080" height="565" fill="#f7fafb" rx="14"/>
+  <text x="30" y="46" class="title">NFC reader V2 wiring</text>
+  <text x="30" y="76" class="small">First bench build · switch on charger EN · labels refer to the photographed boards</text>
+  <rect class="board" x="30" y="158" width="160" height="117" rx="10" fill="#fff3df"/>
+  <rect class="board" x="282" y="145" width="208" height="246" rx="10" fill="#edf3fb"/>
+  <rect class="board" x="567" y="145" width="196" height="253" rx="10" fill="#eaf4f6"/>
+  <rect class="board" x="860" y="252" width="190" height="181" rx="10" fill="#f9eeeb"/>
+  <text x="48" y="189" class="heading">1S battery</text>
+  <text x="48" y="251" class="small">3.7 V · 2000 mAh</text>
+  <text x="169" y="218" text-anchor="end" class="pin">+</text>
+  <text x="169" y="241" text-anchor="end" class="pin">−</text>
+  <text x="300" y="176" class="heading">Charger / boost</text>
+  <text x="300" y="199" class="small">Adafruit 6106</text>
+  <text x="297" y="218" class="pin">JST BAT+</text>
+  <text x="297" y="241" class="pin">JST BAT−</text>
+  <text x="476" y="218" text-anchor="end" class="pin">5V OUT</text>
+  <text x="476" y="241" text-anchor="end" class="pin">G</text>
+  <text x="297" y="360" class="pin">EN</text>
+  <text x="386" y="119" text-anchor="middle" class="pin">External USB-C · 5 V charge input</text>
+  <path class="wire power" d="M386 130 V145 M190 212 H282 M490 212 H567"/>
+  <path class="wire ground" d="M190 235 H282 M490 235 H567 M526 235 V417 H860"/>
+  <circle cx="526" cy="235" r="4" fill="#263b4a"/>
+  <text x="25" y="316" class="heading">Slide switch</text>
+  <text x="25" y="340" class="small">Open = ON</text>
+  <text x="25" y="380" class="small">Closed = OFF</text>
+  <path class="wire enable" d="M282 354 H190 M190 354 L154 335 M146 354 H136"/>
+  <circle cx="190" cy="354" r="4" fill="#714a92"/>
+  <circle cx="146" cy="354" r="4" fill="#714a92"/>
+  <path class="wire ground" d="M136 354 V371 M125 371 H147 M129 377 H143 M133 383 H139"/>
+  <text x="151" y="402" class="small">Charger G</text>
+  <text x="585" y="176" class="heading">ESP32-C3</text>
+  <text x="585" y="199" class="small">SuperMini-style</text>
+  <text x="582" y="218" class="pin">5V</text>
+  <text x="582" y="241" class="pin">G</text>
+  <text x="748" y="314" text-anchor="end" class="pin">3V3</text>
+  <text x="748" y="346" text-anchor="end" class="pin">GPIO3</text>
+  <text x="748" y="378" text-anchor="end" class="pin">GPIO4</text>
+  <text x="877" y="282" class="heading">PN532 V3</text>
+  <text x="877" y="314" class="pin">VCC</text>
+  <text x="877" y="346" class="pin">SCL</text>
+  <text x="877" y="378" class="pin">SDA</text>
+  <text x="877" y="423" class="pin">GND</text>
+  <path class="wire power" d="M763 308 H860" stroke-dasharray="7 5"/>
+  <path class="wire scl" d="M763 340 H860"/>
+  <path class="wire sda" d="M763 372 H860"/>
+  <rect x="30" y="457" width="1020" height="83" rx="10" fill="#eaf0f3"/>
+  <text x="48" y="481" class="small">Dashed VCC uses ESP32 3V3 after checking regulator headroom and the PN532 under load.</text>
+  <text x="48" y="504" class="small">Check 3.3 V I²C idle levels before connecting SDA and SCL. PN532 I²C mode uses switch 1 ON, switch 2 OFF.</text>
+  <text x="48" y="527" class="small">For ESP32 service USB, unplug its 5V feed from the charger before connecting a USB cable.</text>
+</svg>

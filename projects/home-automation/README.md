@@ -29,11 +29,17 @@ The API and Zigbee2MQTT are separate services. A working Android-to-Silent conne
 | Silent services and dashboard links | [Home Automation](https://github.com/HomeSmartMesh/home-automation) · [Service inventory](https://github.com/HomeSmartMesh/home-automation/blob/main/services.yaml) · [Web app inventory](https://github.com/HomeSmartMesh/home-automation/blob/main/webapps.yaml) |
 | API, Caddy ingress, state and command tracking | [Home Automation API and deployment](https://github.com/HomeSmartMesh/home-automation/tree/main/home-api) |
 | Browser dashboard and legacy heating | [Astro Home Control](https://github.com/MicroWebStacks/astro-home-control) · [Previous Next.js heating implementation](https://github.com/HomeSmartMesh/home-automation/blob/main/archive/home-next/pages/heat.js) |
-| Zigbee and service diagnostics | [Zigbee tooling](https://github.com/HomeSmartMesh/home-automation/tree/main/zigbee2mqtt) · [Watchbots](https://github.com/HomeSmartMesh/home-automation/tree/main/watchbots) · [Thread dormancy and reactivation](spec.md#bathroom-weather-and-thread-dormancy) |
+| Zigbee and service diagnostics | [Reporting inventory](zigbee-reporting-inventory.md) · [Zigbee tooling](https://github.com/HomeSmartMesh/home-automation/tree/main/zigbee2mqtt) · [Watchbots](https://github.com/HomeSmartMesh/home-automation/tree/main/watchbots) · [Thread dormancy and reactivation](spec.md#bathroom-weather-and-thread-dormancy) |
 | Power sockets and meter history | [Socket inventory](socket-inventory.md) · [Socket statistics plan](../../plans/2026-12/10/socket-power-stats/plan.md) |
 | Media, tags and physical reader | [Audio Context](https://github.com/VectorMind/audio-context) · [NFC reader device and firmware context](../nfc-reader/spec.md) |
 
 Current work is in the [heating panel and Eurotronic recovery packet](../../plans/2026-12/10/heating-panel-and-recovery/plan.md). The [panel handoff](../../plans/2026-12/10/heating-panel-and-recovery/handoff.md) contains the data sources and card sketch. The [guided valve recovery design](../../plans/2026-12/10/heating-panel-and-recovery/guided-recovery.md) explains what the app can do and which steps need someone at the valve.
+
+## Home Console on Galaxy Watch
+
+The proposed Wear OS companion uses the paired Android phone to reach Silent. The first test controls one Office light and checks the phone relay while the phone is locked. [Watch app overview](watch-app.md)
+
+Home history and Wear OS share the same test handset. Use the exclusive test lease and record the installed builds in the shared deployment record. [Phone test coordination](phone-test-deployment.md)
 
 ## Home 3D
 

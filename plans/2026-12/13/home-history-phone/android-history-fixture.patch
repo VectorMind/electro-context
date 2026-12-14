@@ -1,0 +1,313 @@
+--- a/android/app/build.gradle.kts
++++ b/android/app/build.gradle.kts
+@@ -17,10 +17,16 @@
+         val origin = providers.gradleProperty("homeConsoleOrigin").getOrElse("https://10.0.0.91:8443")
+         require(origin.matches(Regex("https?://[A-Za-z0-9.:-]+/?"))) { "Invalid Home Console origin" }
+         buildConfigField("String", "HOME_API_ORIGIN", '"' + origin + '"')
++        buildConfigField("boolean", "HISTORY_FIXTURE", "false")
+     }
+     buildTypes {
+         debug {
+-            applicationIdSuffix = ".debug"
++            applicationIdSuffix = ".historypreview"
++            buildConfigField("boolean", "HISTORY_FIXTURE", "true")
++            resValue("string", "app_name", "Home Console History Test")
++        }
++        release {
++            resValue("string", "app_name", "Home Console")
+         }
+     }
+     providers.gradleProperty("homeConsoleDebugResDir").orNull?.let {
+@@ -32,11 +38,11 @@
+     buildFeatures {
+         compose = true
+         buildConfig = true
++        resValues = true
+     }
+ }
+ 
+ dependencies {
+-    implementation("com.google.android.gms:play-services-wearable:20.0.1")
+     testImplementation("junit:junit:4.13.2")
+     implementation(platform("androidx.compose:compose-bom:2026.02.01"))
+     implementation("androidx.activity:activity-compose:1.8.0")
+--- a/android/app/src/main/AndroidManifest.xml
++++ b/android/app/src/main/AndroidManifest.xml
+@@ -3,7 +3,7 @@
+     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+     <application
+-        android:label="Home Console"
++        android:label="@string/app_name"
+         android:theme="@android:style/Theme.Material.Light.NoActionBar"
+         android:networkSecurityConfig="@xml/network_security_config">
+         <activity android:name=".MainActivity" android:exported="true">
+@@ -12,11 +12,5 @@
+                 <category android:name="android.intent.category.LAUNCHER" />
+             </intent-filter>
+         </activity>
+-        <service android:name=".WatchRelayService" android:exported="true">
+-            <intent-filter>
+-                <action android:name="com.google.android.gms.wearable.REQUEST_RECEIVED" />
+-                <data android:scheme="wear" android:host="*" android:path="/home-console/v1/office-main/state" />
+-            </intent-filter>
+-        </service>
+     </application>
+ </manifest>
+--- a/android/app/src/main/java/io/github/homesmartmesh/homeconsole/RoomsScreen.kt
++++ b/android/app/src/main/java/io/github/homesmartmesh/homeconsole/RoomsScreen.kt
+@@ -18,7 +18,11 @@
+ import androidx.compose.material3.Surface
+ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.remember
++import androidx.compose.runtime.saveable.rememberSaveable
++import androidx.compose.runtime.setValue
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.drawWithContent
+@@ -80,6 +84,7 @@
+     val outside = weather?.temperatureC?.takeIf { weather.isCurrent(model.now) }
+     val zone = weather?.zone?.let { runCatching { ZoneId.of(it) }.getOrNull() } ?: ZoneId.systemDefault()
+     val month = Instant.ofEpochSecond(model.now).atZone(zone).monthValue
++    var historyRoom by rememberSaveable { mutableStateOf<String?>(null) }
+     WeatherStrip(weather, model.now)
+ 
+     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+@@ -91,8 +96,13 @@
+         Rooms.forEach { (id, name) ->
+             val climate = snapshot?.roomClimate?.get(id)
+             val heat = heating[id]
+-            RoomLane(id, name, climate?.temperature ?: heat?.temperature, climate?.humidity ?: heat?.humidity,
+-                lighting[id], model, outside, month, apertures.isNotEmpty(), apertures[id])
++            val expanded = historyRoom == id
++            Column(Modifier.revealOnExpand(expanded)) {
++                RoomLane(id, name, climate?.temperature ?: heat?.temperature, climate?.humidity ?: heat?.humidity,
++                    lighting[id], model, outside, month, apertures.isNotEmpty(), apertures[id],
++                    if (BuildConfig.HISTORY_FIXTURE) ({ historyRoom = if (expanded) null else id }) else null)
++                if (expanded && BuildConfig.HISTORY_FIXTURE) HomeHistoryFixture(id)
++            }
+             HorizontalDivider(color = RoomDivider)
+         }
+     }
+@@ -103,6 +113,7 @@
+     id: String, name: String, temperature: Reading<Double>?, humidity: Reading<Double>?,
+     lighting: LightRoom?, model: DashboardModel, outside: Double?, month: Int,
+     showApertureColumn: Boolean, aperture: ApertureStatus?,
++    toggleHistory: (() -> Unit)?,
+ ) {
+     Row(
+         Modifier.fillMaxWidth().heightIn(min = 54.dp).padding(vertical = 3.dp),
+@@ -110,8 +121,11 @@
+         verticalAlignment = Alignment.CenterVertically,
+     ) {
+         RoomPictogram(id, 30.dp, framed = false)
+-        Text(name, Modifier.weight(if (showApertureColumn) 1.18f else 1.15f),
+-            style = MaterialTheme.typography.titleSmall)
++        val nameModifier = Modifier.weight(if (showApertureColumn) 1.18f else 1.15f)
++        Text(name, nameModifier.then(if (toggleHistory != null) {
++            Modifier.clickable(onClickLabel = "Toggle $name history", onClick = toggleHistory)
++                .heightIn(min = 40.dp).padding(top = 9.dp)
++        } else Modifier), style = MaterialTheme.typography.titleSmall)
+         if (showApertureColumn) {
+             Box(Modifier.width(21.dp), contentAlignment = Alignment.CenterEnd) {
+                 if (aperture != null) {
+--- /dev/null
++++ b/android/app/src/main/java/io/github/homesmartmesh/homeconsole/HomeHistoryFixture.kt
+@@ -0,0 +1,194 @@
++package io.github.homesmartmesh.homeconsole
++
++import androidx.compose.foundation.Canvas
++import androidx.compose.foundation.clickable
++import androidx.compose.foundation.layout.Arrangement
++import androidx.compose.foundation.layout.Column
++import androidx.compose.foundation.layout.Row
++import androidx.compose.foundation.layout.fillMaxWidth
++import androidx.compose.foundation.layout.height
++import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.shape.RoundedCornerShape
++import androidx.compose.material3.MaterialTheme
++import androidx.compose.material3.Surface
++import androidx.compose.material3.Text
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.mutableStateOf
++import androidx.compose.runtime.saveable.rememberSaveable
++import androidx.compose.runtime.setValue
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.geometry.Offset
++import androidx.compose.ui.geometry.Size
++import androidx.compose.ui.graphics.Brush
++import androidx.compose.ui.graphics.Color
++import androidx.compose.ui.graphics.lerp
++import androidx.compose.ui.semantics.contentDescription
++import androidx.compose.ui.semantics.semantics
++import androidx.compose.ui.unit.dp
++import java.util.Locale
++
++private const val DayMinutes = 1440
++private val OpeningBlue = Color(0xFF238AC2)
++private val HumidityBlue = Color(0xFF245F86)
++private val TemperatureRed = Color(0xFFB52F3A)
++private val DemandIdle = Color(0xFFCDD2D0)
++private val DemandHigh = Color(0xFFB02C37)
++private val Track = Color(0xFFE2E6DF)
++private val Unknown = Color(0xFF9CA8A0)
++
++private data class Span(val start: Int, val end: Int, val amount: Int? = null)
++private data class Opening(val start: Int, val close: Int?) {
++    val end get() = close ?: DayMinutes
++}
++private data class Contact(val name: String, val events: List<Opening>, val gaps: List<Span> = emptyList())
++private val contactSamples = mapOf(
++    "office" to listOf(
++        Contact("Left window", listOf(Opening(462, 463), Opening(730, 735))),
++        Contact("Right window", listOf(Opening(1040, 1094)), listOf(Span(180, 270))),
++    ),
++    "livingroom" to listOf(
++        Contact("Balcony door", listOf(Opening(500, 506), Opening(740, 753))),
++        Contact("Balcony left window", listOf(Opening(503, 511))),
++        Contact("Balcony right window", emptyList()),
++    ),
++    "bedroom" to listOf(Contact("Bedroom window", listOf(Opening(1418, null)))),
++    "kitchen" to listOf(Contact("Kitchen window", emptyList())),
++)
++private val officeDemand = listOf(
++    Span(0, 180, 16), Span(180, 270), Span(270, 390, 20), Span(390, 462, 86), Span(462, 478, 0),
++    Span(478, 560, 93), Span(560, 675, 48), Span(675, 730, 24), Span(730, 748, 0),
++    Span(748, 830, 66), Span(830, 960, 39), Span(960, 1040, 26), Span(1040, 1094, 0),
++    Span(1094, 1170, 95), Span(1170, 1250, 54), Span(1250, 1360, 21), Span(1360, 1440, 0),
++)
++
++@Composable
++internal fun HomeHistoryFixture(roomId: String) {
++    val contacts = contactSamples[roomId].orEmpty()
++    val events = contacts.flatMap { it.events }
++    val humidity = listOf(.48f, .59f, .44f, .50f, .32f, .62f, .54f, .42f, .47f)
++    val temperature = listOf(.31f, .24f, .29f, .64f, .48f, .75f, .32f, .56f, .41f)
++    var reportOpen by rememberSaveable(roomId) { mutableStateOf(false) }
++    Column(Modifier.fillMaxWidth().padding(bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
++        Text("Yesterday · Simulated history", style = MaterialTheme.typography.labelMedium)
++        Text("Climate", style = MaterialTheme.typography.titleSmall)
++        Trend("Humidity", HumidityBlue, humidity)
++        Trend("Temperature", TemperatureRed, temperature)
++        TimeAxis()
++        if (roomId in setOf("office", "livingroom", "bedroom", "kitchen", "bathroom")) {
++            Text("Heating demand", Modifier.padding(top = 6.dp), style = MaterialTheme.typography.titleSmall)
++            Text("Requested valve opening", style = MaterialTheme.typography.labelMedium)
++            HistoryTrack("Heating demand timeline", officeDemand.map {
++                it to (it.amount?.let { percentage -> lerp(DemandIdle, DemandHigh, percentage / 100f) } ?: Unknown)
++            })
++            TimeAxis()
++            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
++                Text("0%", style = MaterialTheme.typography.labelSmall)
++                Canvas(Modifier.weight(1f).height(10.dp)) {
++                    drawRect(Brush.horizontalGradient(listOf(DemandIdle, DemandHigh)))
++                }
++                Text("100%", style = MaterialTheme.typography.labelSmall)
++            }
++        }
++        if (contacts.isNotEmpty()) {
++            Text("Opening", Modifier.padding(top = 6.dp), style = MaterialTheme.typography.titleSmall)
++            for (contact in contacts) {
++                Text(contact.name, style = MaterialTheme.typography.labelMedium)
++                HistoryTrack(contact.name + " opening timeline",
++                    contact.gaps.map { it to Unknown } + contact.events.map { Span(it.start, it.end) to OpeningBlue })
++            }
++            TimeAxis()
++            Text("Blue: open · Hatching: unknown", style = MaterialTheme.typography.labelSmall)
++            val openingLabel = if (events.size == 1) "opening" else "openings"
++            val summary = if (events.isEmpty()) "No openings recorded" else
++                "${events.size} $openingLabel · ${duration(unionMinutes(events))} recorded open"
++            Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.surfaceVariant) {
++                Column {
++                    Text(summary + if (reportOpen) "  ▴" else "  ▾", Modifier.fillMaxWidth()
++                        .clickable(onClickLabel = if (reportOpen) "Hide contact reports" else "Show contact reports") {
++                            reportOpen = !reportOpen
++                        }.padding(12.dp), style = MaterialTheme.typography.titleSmall)
++                    if (reportOpen) {
++                        Column(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 10.dp),
++                            verticalArrangement = Arrangement.spacedBy(5.dp)) {
++                            Text("Contact reports", style = MaterialTheme.typography.titleSmall)
++                            for ((contact, event) in contacts.flatMap { c -> c.events.map { c to it } }
++                                .sortedByDescending { it.second.start }) {
++                                val close = event.close?.let { "${clock(it)} closed" } ?: "Still open at 24:00"
++                                Text("${contact.name} · ${duration(event.end - event.start)}",
++                                    style = MaterialTheme.typography.labelLarge)
++                                Text("${clock(event.start)} opened · $close", style = MaterialTheme.typography.bodySmall)
++                            }
++                            for (contact in contacts) for (gap in contact.gaps) {
++                                Text("${contact.name} · ${clock(gap.start)}–${clock(gap.end)} · Unknown",
++                                    style = MaterialTheme.typography.bodySmall)
++                            }
++                        }
++                    }
++                }
++            }
++        }
++    }
++}
++
++@Composable
++private fun TimeAxis() {
++    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
++        listOf("00:00", "06:00", "12:00", "18:00", "24:00").forEach {
++            Text(it, style = MaterialTheme.typography.labelSmall)
++        }
++    }
++}
++
++@Composable
++private fun Trend(label: String, color: Color, values: List<Float>) {
++    Text(label, color = color, style = MaterialTheme.typography.labelMedium)
++    Canvas(Modifier.fillMaxWidth().height(29.dp).semantics { contentDescription = "$label trend" }) {
++        for (i in 0..4) {
++            val x = i * size.width / 4
++            drawLine(Track, Offset(x, 0f), Offset(x, size.height))
++        }
++        val step = size.width / (values.size - 1)
++        for (i in 1 until values.size) {
++            drawLine(color, Offset((i - 1) * step, (1 - values[i - 1]) * size.height),
++                Offset(i * step, (1 - values[i]) * size.height), strokeWidth = 2.dp.toPx())
++        }
++    }
++}
++
++@Composable
++private fun HistoryTrack(label: String, segments: List<Pair<Span, Color>>) {
++    Canvas(Modifier.fillMaxWidth().height(15.dp).semantics { contentDescription = label }) {
++        drawRect(Track)
++        for ((segment, color) in segments) {
++            val left = (segment.start * size.width / DayMinutes).coerceAtMost((size.width - 1f).coerceAtLeast(0f))
++            val right = segment.end * size.width / DayMinutes
++            drawRect(color, Offset(left, 0f), Size((right - left).coerceAtLeast(1f), size.height))
++            if (color == Unknown) {
++                var x = left
++                while (x < right) {
++                    val dx = (right - x).coerceAtMost(size.height)
++                    drawLine(Track, Offset(x, size.height), Offset(x + dx, size.height - dx))
++                    x += 4.dp.toPx()
++                }
++            }
++        }
++    }
++}
++
++private fun unionMinutes(events: List<Opening>): Int {
++    var end = 0
++    var minutes = 0
++    for (event in events.sortedBy { it.start }) {
++        minutes += (event.end - maxOf(end, event.start)).coerceAtLeast(0)
++        end = maxOf(end, event.end)
++    }
++    return minutes
++}
++
++private fun clock(minute: Int) = String.format(Locale.ROOT, "%02d:%02d", minute / 60, minute % 60)
++
++private fun duration(minutes: Int) = buildList {
++    if (minutes >= 60) add("${minutes / 60} h")
++    if (minutes % 60 != 0 || minutes == 0) add("${minutes % 60} min")
++}.joinToString(" ")

@@ -1,0 +1,54 @@
+#!/bin/sh
+set -eu
+umask 022
+
+unit=zigbee2mqtt.service
+dropin_dir=/etc/systemd/system/zigbee2mqtt.service.d
+dropin="$dropin_dir/90-staged-2.14.4.conf"
+stage=/home/wass/.local/share/zigbee2mqtt-staging/2.14.4
+systemctl=/usr/bin/systemctl
+
+rollback() {
+    "$systemctl" stop "$unit"
+    /usr/bin/rm -f -- "$dropin"
+    "$systemctl" daemon-reload
+    "$systemctl" start "$unit"
+}
+
+[ "$#" -eq 1 ] || exit 64
+case "$1" in
+    stop)
+        "$systemctl" stop "$unit"
+        ;;
+    activate)
+        [ "$("$systemctl" show "$unit" --property=User --value)" = wass ]
+        [ "$("$systemctl" show "$unit" --property=ActiveState --value)" = inactive ]
+        [ ! -e "$dropin" ] && [ ! -L "$dropin" ]
+        [ -x "$stage/node/bin/node" ]
+        [ -r "$stage/app/dist/controller.js" ]
+        [ -r "$stage/live-data/configuration.yaml" ]
+        /usr/bin/install -d -o root -g root -m 0755 "$dropin_dir"
+        temporary=$(/usr/bin/mktemp "$dropin_dir/.staged-2.14.4.XXXXXX")
+        trap '/usr/bin/rm -f -- "$temporary"' EXIT
+        /usr/bin/cat > "$temporary" <<'UNIT'
+[Service]
+Type=exec
+WorkingDirectory=/home/wass/.local/share/zigbee2mqtt-staging/2.14.4/app
+Environment=ZIGBEE2MQTT_DATA=/home/wass/.local/share/zigbee2mqtt-staging/2.14.4/live-data
+ExecStart=
+ExecStart=/home/wass/.local/share/zigbee2mqtt-staging/2.14.4/node/bin/node index.js
+UNIT
+        /usr/bin/chmod 0644 "$temporary"
+        /usr/bin/mv -T -- "$temporary" "$dropin"
+        if ! "$systemctl" daemon-reload || ! "$systemctl" start "$unit"; then
+            rollback
+            exit 1
+        fi
+        ;;
+    rollback)
+        rollback
+        ;;
+    *)
+        exit 64
+        ;;
+esac

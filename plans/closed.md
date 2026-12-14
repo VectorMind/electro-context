@@ -2,6 +2,7 @@
 
 | Packet | Result |
 | --- | --- |
+| [Home Console service diagnostics](2026-12/13/home-service-diagnostics/plan.md) | [Verified](2026-12/13/home-service-diagnostics/implementation.md) live Silent metrics in the selected Now and 24 h avg table on the Galaxy S24+ test build. |
 | [Rooms home panel](2026-12/12/rooms-home-panel/plan.md) | [Deployed and verified](2026-12/12/rooms-home-panel/implementation.md) on Silent and Galaxy S24+. Home opens first with live climate and outdoor weather. |
 | [Battery change history and freshness](2026-12/12/battery-change-history/plan.md) | [Deployed](2026-12/12/battery-change-history/implementation.md) on Silent and Galaxy S24+. Manual replacement history, presets, freshness and scheduled voltage detection are live. |
 | [Battery inventory and Home Console views](2026-12/11/battery-inventory-and-views/plan.md) | The read API and three views are deployed. [Battery change history and freshness](2026-12/12/battery-change-history/plan.md) supersedes this packet and carries forward verification. |

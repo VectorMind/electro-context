@@ -1,0 +1,9 @@
+# Home Automation reporting handoff
+
+Use the [workspace map](../../../../projects/home-automation/project.yaml) to resolve the Home Automation checkout and follow its `AGENTS.md`. The comparison input is `zigbee2mqtt/reporting-inventory.yaml`. The [reporting inventory](../../../../projects/home-automation/zigbee-reporting-inventory.md) describes the profiles and the measured baseline.
+
+Start with a report-only comparison. Match instances by IEEE address and select the provisional model profile using model, manufacturer, hardware or firmware fingerprint, and converter version. Flag unrecognized devices, endpoint or cluster changes, missing rules, interval or change drift, and duplicate rows. Keep installed-converter defaults and live saved rules visible together so a new SNZB-02B can surface the current temperature-default mismatch for review.
+
+Count cadence only from received `attributeReport` frames keyed by IEEE, endpoint, cluster and attribute. The existing Living room valve observer is a starting point for capturing this signal without relying on continuous debug logging. Track poll response age for polling appliances and contact transition or check-in age for event-driven devices. Persist observer coverage and gateway uptime so collection gaps do not count as missed device reports. Include age and coverage for battery attributes that have 18-hour maxima.
+
+Report the raw configured deadline and observed overrun. Trial a 60-second alert grace for hourly rules, then calibrate it using several days of evidence. Alert on prolonged silence like Balcony weather. Surface high report rates and repeated timeouts alongside missed intervals. Return evidence for one healthy SONOFF sensor, one Eurotronic valve, one polling plug, an event-driven contact and a simulated missed report across a gateway restart.
