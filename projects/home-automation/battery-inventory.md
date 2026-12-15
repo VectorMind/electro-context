@@ -1,12 +1,12 @@
 # Battery device inventory
 
-This inventory covers **36 Zigbee devices** and **2 Hue accessories**. The review list holds additional configured aliases whose installation needs confirmation.
+This inventory covers **35 Zigbee devices** and **2 Hue accessories**. The review list holds additional configured aliases whose installation needs confirmation.
 
 Home Automation's `home-api/battery-inventory.yaml` holds the device identity, room, model and cell profile. This Markdown table describes the installed-device inventory and replacement parts.
 
 ## What needs confirmation
 
-- The `office light button` is currently missing. Its assigned room is Office. The hallway living switch is grouped by its apparent physical location while its telemetry tags it as Living room. The Sonos button's Living room assignment is inferred.
+- The hallway living switch is grouped by its apparent physical location while its telemetry tags it as Living room. The Sonos button's Living room assignment is inferred.
 
 ## Devices by room
 
@@ -19,7 +19,6 @@ Home Automation's `home-api/battery-inventory.yaml` holds the device identity, r
 | Kitchen | kitchen weather | Weather sensor | WSD500A · Zigbee | 2 × AAA |
 | Office | office heat | Radiator valve | SPZB0001 · Zigbee | 2 × AA |
 | Office | office heater weather | Weather sensor | TH02Z · Zigbee | 2 × AAA (owner confirmed) |
-| Office | office light button | Button | WXKG12LM · Zigbee | 1 × CR2032 |
 | Office | office switch | Light switch | WXKG03LM_rev2 · Zigbee | 1 × CR2032 |
 | Office | office weather | Weather sensor | TS0201 · Zigbee | 2 × AAA (matching fingerprint) |
 | Office | office window left | Contact sensor | MCCGQ11LM · Zigbee | 1 × CR1632 |

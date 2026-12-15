@@ -1,5 +1,7 @@
 # NFC reader enclosure
 
+For the battery-powered build, see the [V2 enclosure folder](enclosure/README.md).
+
 [Concept sketches](#concept-sketches) · [Measurement drawings and readings](#measurements-for-the-first-cad-fit) · [CAD iterations](#cad-iterations)
 
 ## Concept sketches

@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="829" viewBox="0 0 960 829" role="img" aria-labelledby="title">
+<title id="title">Charger and cable measurements C1 to C6</title>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#124e93"/></marker></defs>
+<style>
+text { font: 16px system-ui, sans-serif; fill: #14283b; }
+.heading { font-size: 19px; font-weight: 700; }
+.dimtext { font-size: 15px; font-weight: 650; fill: #124e93; paint-order: stroke; stroke: white; stroke-width: 4px; stroke-linejoin: round; }
+.note { font-size: 14px; fill: #374e63; }
+.panel { fill: #fff; stroke: #c4d2df; }
+.pcb { fill: #cde2d4; stroke: #376851; stroke-width: 1.6; }
+.reader { fill: #fae3dc; stroke: #9c4a3e; stroke-width: 1.6; }
+.metal { fill: #dce5ee; stroke: #526a81; stroke-width: 1.6; }
+.body { fill: #e4e9f0; stroke: #546a80; stroke-width: 1.6; }
+.knob { fill: #2f3e51; stroke: #14283b; stroke-width: 1.4; }
+.battery { fill: #ffefba; stroke: #8d6a1e; stroke-width: 1.6; }
+.tape { fill: #f5ca61; stroke: #8d6a1e; stroke-width: 1; }
+.hole { fill: #fff; stroke: #3a566d; stroke-width: 1.5; }
+.ghost { fill: none; stroke: #73889b; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.witness { fill: none; stroke: #6a88a6; stroke-width: 1; }
+.leader { fill: none; stroke: #315576; stroke-width: 1.3; }
+.dimension { stroke: #124e93; stroke-width: 1.5; marker-start: url(#arrow); marker-end: url(#arrow); }
+.direction { stroke: #124e93; stroke-width: 1.6; marker-end: url(#arrow); }
+.wire { fill: none; stroke: #4f5360; stroke-width: 3; }
+</style>
+<rect width="960" height="829" fill="#f1f5f9"/>
+<g transform="translate(16 15)">
+<rect class="panel" x="0" y="0" width="456" height="252" rx="8"/>
+<text class="heading" x="18" y="30" text-anchor="start">C1 · Bare charger PCB</text>
+<rect class="pcb" x="96" y="65" width="110" height="108" rx="5"/>
+<rect class="metal" x="129" y="158" width="44" height="27" rx="3"/>
+<line class="witness" x1="96" y1="70" x2="96" y2="52"/>
+<line class="witness" x1="206" y1="70" x2="206" y2="52"/>
+<line class="dimension" x1="96" y1="52" x2="206" y2="52"/>
+<text class="dimtext" x="151.0" y="46" text-anchor="middle">width</text>
+<line class="witness" x1="96" y1="65" x2="68" y2="65"/>
+<line class="witness" x1="96" y1="173" x2="68" y2="173"/>
+<line class="dimension" x1="68" y1="65" x2="68" y2="173"/>
+<text class="dimtext" x="61" y="124.0" text-anchor="end">depth</text>
+<rect class="pcb" x="276" y="111" width="77" height="12" rx="0"/>
+<line class="witness" x1="353" y1="111" x2="372" y2="111"/>
+<line class="witness" x1="353" y1="123" x2="372" y2="123"/>
+<line class="dimension" x1="372" y1="111" x2="372" y2="123"/>
+<text class="dimtext" x="379" y="122.0" text-anchor="start">thickness</text>
+<text class="note" x="115" y="208" text-anchor="start">Component side</text>
+<text class="note" x="277" y="150" text-anchor="start">Edge view</text>
+<text class="note" x="18" y="232" text-anchor="start">Use straight PCB edges. The USB metal shell is separate.</text>
+</g>
+<g transform="translate(488 15)">
+<rect class="panel" x="0" y="0" width="456" height="252" rx="8"/>
+<text class="heading" x="18" y="30" text-anchor="start">C2 · Charger hole positions</text>
+<rect class="pcb" x="114" y="55" width="121" height="104" rx="5"/>
+<rect class="metal" x="149" y="144" width="48" height="23" rx="3"/>
+<circle class="hole" cx="130" cy="70" r="7"/>
+<line class="leader" x1="126" y1="70" x2="134" y2="70"/>
+<line class="leader" x1="130" y1="66" x2="130" y2="74"/>
+<circle class="hole" cx="219" cy="70" r="7"/>
+<line class="leader" x1="215" y1="70" x2="223" y2="70"/>
+<line class="leader" x1="219" y1="66" x2="219" y2="74"/>
+<circle class="hole" cx="130" cy="143" r="7"/>
+<line class="leader" x1="126" y1="143" x2="134" y2="143"/>
+<line class="leader" x1="130" y1="139" x2="130" y2="147"/>
+<circle class="hole" cx="219" cy="143" r="7"/>
+<line class="leader" x1="215" y1="143" x2="223" y2="143"/>
+<line class="leader" x1="219" y1="139" x2="219" y2="147"/>
+<line class="direction" x1="114" y1="159" x2="114" y2="72"/>
+<line class="direction" x1="114" y1="159" x2="231" y2="159"/>
+<text class="dimtext" x="99" y="174" text-anchor="start">O</text>
+<text class="dimtext" x="229" y="174" text-anchor="start">x</text>
+<text class="dimtext" x="102" y="78" text-anchor="start">y</text>
+<line class="witness" x1="114" y1="159" x2="114" y2="200"/>
+<line class="witness" x1="219" y1="143" x2="219" y2="200"/>
+<line class="dimension" x1="114" y1="200" x2="219" y2="200"/>
+<text class="dimtext" x="166.5" y="194" text-anchor="middle">x to center</text>
+<line class="witness" x1="219" y1="70" x2="268" y2="70"/>
+<line class="witness" x1="233" y1="159" x2="268" y2="159"/>
+<line class="dimension" x1="268" y1="70" x2="268" y2="159"/>
+<text class="dimtext" x="275" y="119.5" text-anchor="start">y to center</text>
+<path class="leader" d="M275 54 L245 54 L226 70"/>
+<text class="dimtext" x="278" y="58" text-anchor="start">inside Ø</text>
+<text class="note" x="18" y="232" text-anchor="start">Shown for one hole. Record (x, y, Ø) for each usable hole.</text>
+</g>
+<g transform="translate(16 282)">
+<rect class="panel" x="0" y="0" width="456" height="252" rx="8"/>
+<text class="heading" x="18" y="30" text-anchor="start">C3 · USB-C receptacle</text>
+<text class="note" x="50" y="57" text-anchor="start">Looking into the port</text>
+<rect class="pcb" x="54" y="144" width="130" height="9" rx="0"/>
+<rect class="metal" x="84" y="105" width="75" height="32" rx="13"/>
+<rect class="knob" x="93" y="113" width="57" height="16" rx="6"/>
+<line class="witness" x1="84" y1="117" x2="84" y2="83"/>
+<line class="witness" x1="159" y1="117" x2="159" y2="83"/>
+<line class="dimension" x1="84" y1="83" x2="159" y2="83"/>
+<text class="dimtext" x="121.5" y="77" text-anchor="middle">width</text>
+<line class="witness" x1="143" y1="105" x2="185" y2="105"/>
+<line class="witness" x1="143" y1="137" x2="185" y2="137"/>
+<line class="dimension" x1="185" y1="105" x2="185" y2="137"/>
+<text class="dimtext" x="192" y="126.0" text-anchor="start">height</text>
+<line class="witness" x1="54" y1="152" x2="54" y2="177"/>
+<line class="witness" x1="121.5" y1="123" x2="121.5" y2="177"/>
+<line class="dimension" x1="54" y1="177" x2="121.5" y2="177"/>
+<text class="dimtext" x="87.75" y="194" text-anchor="middle">left to center</text>
+<text class="note" x="286" y="57" text-anchor="start">Side view</text>
+<rect class="pcb" x="260" y="144" width="104" height="9" rx="0"/>
+<rect class="metal" x="342" y="105" width="47" height="32" rx="3"/>
+<line class="witness" x1="364" y1="151" x2="364" y2="175"/>
+<line class="witness" x1="389" y1="137" x2="389" y2="175"/>
+<line class="dimension" x1="364" y1="175" x2="389" y2="175"/>
+<text class="dimtext" x="376.5" y="193" text-anchor="middle">projection</text>
+<line class="witness" x1="388" y1="137" x2="406" y2="137"/>
+<line class="witness" x1="364" y1="144" x2="406" y2="144"/>
+<line class="dimension" x1="406" y1="137" x2="406" y2="144"/>
+<text class="dimtext" x="413" y="145.5" text-anchor="start"></text>
+<path class="leader" d="M385 84 L425 84 L425 141 L413 141"/>
+<text class="dimtext" x="271" y="88" text-anchor="start">bottom offset</text>
+<text class="note" x="18" y="232" text-anchor="start">Bottom offset is positive above PCB top, negative below.</text>
+</g>
+<g transform="translate(488 282)">
+<rect class="panel" x="0" y="0" width="456" height="252" rx="8"/>
+<text class="heading" x="18" y="30" text-anchor="start">C4 · Actual charging cable</text>
+<text class="note" x="40" y="57" text-anchor="start">Plug end view</text>
+<rect class="body" x="52" y="100" width="103" height="56" rx="9"/>
+<rect class="metal" x="78" y="115" width="51" height="26" rx="9"/>
+<line class="witness" x1="52" y1="107" x2="52" y2="79"/>
+<line class="witness" x1="155" y1="107" x2="155" y2="79"/>
+<line class="dimension" x1="52" y1="79" x2="155" y2="79"/>
+<text class="dimtext" x="103.5" y="73" text-anchor="middle">shoulder width</text>
+<line class="witness" x1="147" y1="100" x2="169" y2="100"/>
+<line class="witness" x1="147" y1="156" x2="169" y2="156"/>
+<line class="dimension" x1="169" y1="100" x2="169" y2="156"/>
+<text class="dimtext" x="176" y="133.0" text-anchor="start">height</text>
+<text class="note" x="255" y="57" text-anchor="start">Side view · fully seated</text>
+<rect class="pcb" x="247" y="140" width="50" height="10" rx="0"/>
+<rect class="metal" x="272" y="111" width="37" height="29" rx="3"/>
+<rect class="metal" x="309" y="116" width="22" height="18" rx="0"/>
+<rect class="body" x="331" y="100" width="72" height="50" rx="7"/>
+<path class="wire" d="M403 125 H436"/>
+<line class="witness" x1="309" y1="139" x2="309" y2="174"/>
+<line class="witness" x1="331" y1="149" x2="331" y2="174"/>
+<line class="dimension" x1="309" y1="174" x2="331" y2="174"/>
+<text class="dimtext" x="320.0" y="191" text-anchor="middle">gap</text>
+<path class="leader" d="M274 92 H309 V108"/>
+<text class="dimtext" x="225" y="96" text-anchor="start">mouth</text>
+<path class="leader" d="M339 86 L331 100"/>
+<text class="dimtext" x="341" y="83" text-anchor="start">shoulder</text>
+<text class="note" x="18" y="232" text-anchor="start">Record gap = 0 if the shoulder touches the mouth.</text>
+</g>
+<g transform="translate(16 549)">
+<rect class="panel" x="0" y="0" width="456" height="252" rx="8"/>
+<text class="heading" x="18" y="30" text-anchor="start">C5 · Component heights and rear stop</text>
+<text class="note" x="53" y="61" text-anchor="start">Side view</text>
+<rect class="pcb" x="91" y="126" width="117" height="10" rx="0"/>
+<rect class="body" x="106" y="85" width="40" height="41" rx="3"/>
+<rect class="metal" x="163" y="106" width="58" height="20" rx="3"/>
+<rect class="metal" x="144" y="136" width="17" height="26" rx="0"/>
+<line class="witness" x1="107" y1="85" x2="75" y2="85"/>
+<line class="witness" x1="91" y1="126" x2="75" y2="126"/>
+<line class="dimension" x1="75" y1="85" x2="75" y2="126"/>
+<text class="dimtext" x="68" y="110.5" text-anchor="end">above</text>
+<line class="witness" x1="161" y1="136" x2="181" y2="136"/>
+<line class="witness" x1="161" y1="162" x2="181" y2="162"/>
+<line class="dimension" x1="181" y1="136" x2="181" y2="162"/>
+<text class="dimtext" x="188" y="154.0" text-anchor="start">below</text>
+<text class="note" x="286" y="61" text-anchor="start">Top view</text>
+<rect class="pcb" x="291" y="96" width="105" height="90" rx="4"/>
+<rect class="body" x="297" y="99" width="30" height="26" rx="3"/>
+<rect class="body" x="373" y="99" width="17" height="26" rx="3"/>
+<rect class="metal" x="323" y="177" width="41" height="18" rx="3"/>
+<line class="witness" x1="328" y1="96" x2="328" y2="81"/>
+<line class="witness" x1="372" y1="96" x2="372" y2="81"/>
+<line class="dimension" x1="328" y1="81" x2="372" y2="81"/>
+<text class="dimtext" x="350.0" y="75" text-anchor="middle">clear span</text>
+<line class="witness" x1="291" y1="97" x2="291" y2="146"/>
+<line class="witness" x1="328" y1="96" x2="328" y2="146"/>
+<line class="dimension" x1="291" y1="146" x2="328" y2="146"/>
+<text class="dimtext" x="309.5" y="162" text-anchor="middle">offset</text>
+<text class="note" x="18" y="232" text-anchor="start">Mark rear contact span from the same left edge as C2.</text>
+</g>
+<g transform="translate(488 549)">
+<rect class="panel" x="0" y="0" width="456" height="252" rx="8"/>
+<text class="heading" x="18" y="30" text-anchor="start">C6 · Battery plug withdrawal</text>
+<rect class="pcb" x="279" y="87" width="130" height="100" rx="6"/>
+<rect class="body" x="268" y="113" width="46" height="34" rx="4"/>
+<rect class="metal" x="240" y="117" width="32" height="26" rx="4"/>
+<rect class="ghost" x="163" y="117" width="32" height="26" rx="4"/>
+<rect class="ghost" x="113" y="95" width="92" height="72" rx="8"/>
+<path class="wire" d="M240 132 C215 132 211 153 197 153"/>
+<line class="direction" x1="230" y1="82" x2="166" y2="82"/>
+<text class="dimtext" x="161" y="66" text-anchor="start">Unplug direction</text>
+<line class="witness" x1="113" y1="167" x2="113" y2="192"/>
+<line class="witness" x1="279" y1="187" x2="279" y2="192"/>
+<line class="dimension" x1="113" y1="192" x2="279" y2="192"/>
+<text class="dimtext" x="196.0" y="210" text-anchor="middle">clearance to grip and withdraw</text>
+<text class="note" x="27" y="128" text-anchor="start">Finger space</text>
+<text class="note" x="323" y="137" text-anchor="start">JST socket</text>
+<text class="note" x="18" y="232" text-anchor="start">Measure from the PCB edge in the withdrawal direction.</text>
+</g>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="420" viewBox="0 0 1160 420" role="img" aria-labelledby="title desc">
+  <title id="title">Two-screw enclosure fastening with side-loaded M3 nuts</title>
+  <desc id="desc">The assembled cross-section shows a screw inserted from the underside through the cover into a nut in the top shell. The pocket plan shows side loading, two anti-rotation flats, a closed end, and a cover tongue across the entry. The printing section shows the seam-side retaining ledge bridging the small nut cavity.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#375473"/></marker>
+  </defs>
+  <style>
+    text { font: 15px system-ui, sans-serif; fill: #152e45; }
+    .title { font-size: 19px; font-weight: 700; }
+    .note { font-size: 13px; fill: #3b556c; }
+    .panel { fill: white; stroke: #c9d6e0; }
+    .top { fill: #c8e0f3; stroke: #577e9e; stroke-width: 1.6; }
+    .cover { fill: #dadee4; stroke: #617488; stroke-width: 1.6; }
+    .nut { fill: #f0c973; stroke: #85621e; stroke-width: 1.6; }
+    .screw { fill: #60738a; stroke: #314b64; stroke-width: 1.4; }
+    .line { fill: none; stroke: #375473; stroke-width: 1.4; }
+    .dim { marker-start: url(#arrow); marker-end: url(#arrow); }
+  </style>
+  <rect width="1160" height="420" fill="#f1f5f9"/>
+
+  <g transform="translate(10 10)">
+    <rect class="panel" width="370" height="400" rx="8"/>
+    <text class="title" x="16" y="34">1. Screw in from the bottom</text>
+    <text class="note" x="16" y="57">Section through one of the two fasteners</text>
+    <rect class="top" x="61" y="79" width="183" height="20" rx="3"/>
+    <path class="top" d="M82 99 H223 V229 H179 V204 H204 V163 H172 V118 H142 V163 H101 V204 H135 V229 H82 Z"/>
+    <path class="cover" d="M56 229 H135 V254 H56 Z M179 229 H249 V254 H179 Z"/>
+    <path class="nut" d="M104 165 H142 V203 H104 Z M172 165 H201 V203 H172 Z"/>
+    <path class="screw" d="M146 253 V132 L153 125 H161 L168 132 V253 H190 V273 H124 V253 Z"/>
+    <path d="M146 172 L168 160 M146 183 L168 171 M146 194 L168 182 M146 205 L168 193" stroke="#b4c1ce" stroke-width="1.3"/>
+    <path class="line" d="M245 89 H264 M173 128 H263 M201 183 H258 M221 217 H256 M248 241 H264"/>
+    <text class="note" x="269" y="94">Top shell</text>
+    <text class="note" x="268" y="132">Tip relief</text>
+    <text class="note" x="264" y="188">M3 nut</text>
+    <text class="note" x="261" y="221">Bearing ledge</text>
+    <text class="note" x="267" y="245">Bottom cover</text>
+    <path class="line" d="M65 204 H82 M65 254 H82"/>
+    <path class="line dim" d="M69 204 V254"/>
+    <text class="note" x="60" y="234" text-anchor="end">3.0</text>
+    <path class="line" d="M157 311 V279" marker-end="url(#arrow)"/>
+    <text x="157" y="333" text-anchor="middle">Screw enters from underneath</text>
+    <text class="note" x="16" y="369">3.0 mm trial stack from head seat to nut face.</text>
+  </g>
+
+  <g transform="translate(395 10)">
+    <rect class="panel" width="370" height="400" rx="8"/>
+    <text class="title" x="16" y="34">2. Nut slips in from inside</text>
+    <text class="note" x="16" y="57">Plan at nut height · viewed along the screw axis</text>
+    <path class="top" d="M62 112 H223 L263 150 V211 L223 251 H62 V226 H207 L239 198 V165 L207 138 H62 Z"/>
+    <path class="nut" d="M111 182 L137 141 H184 L210 182 L184 223 H137 Z"/>
+    <circle cx="161" cy="182" r="15" fill="white" stroke="#85621e" stroke-width="1.6"/>
+    <rect class="cover" x="85" y="140" width="17" height="84" stroke-dasharray="4 3"/>
+    <path class="line" d="M26 182 H78" marker-end="url(#arrow)"/>
+    <text class="note" x="17" y="163">Load nut</text>
+    <path class="line" d="M172 112 V93 H211 M261 182 H279 M93 225 V272 H113"/>
+    <text class="note" x="215" y="98">Anti-rotation flats</text>
+    <text class="note" x="283" y="187">End stop</text>
+    <text class="note" x="118" y="277">Cover tongue closes the entry</text>
+    <text class="note" x="16" y="321">The two flats stop the nut from turning.</text>
+    <text class="note" x="16" y="343">The end wall and cover tongue trap it sideways.</text>
+    <text class="note" x="16" y="369">Nut measured 5.4 mm across flats.</text>
+  </g>
+
+  <g transform="translate(780 10)">
+    <rect class="panel" width="370" height="400" rx="8"/>
+    <text class="title" x="16" y="34">3. Bridge over the nut pocket</text>
+    <text class="note" x="16" y="57">Print orientation · the tap face is on the bed</text>
+    <path class="top" d="M76 130 H147 V154 H114 V202 H147 V241 H185 V202 H218 V154 H185 V130 H256 V260 H76 Z"/>
+    <rect class="top" x="56" y="260" width="218" height="16" rx="3"/>
+    <path d="M113 130 H147 M185 130 H218" stroke="#314f71" stroke-width="5"/>
+    <path class="line" d="M109 129 L93 110 H69 M220 130 L238 110 H261"/>
+    <text class="note" x="16" y="104">Bridge starts on solid side walls</text>
+    <path class="line" d="M218 181 H262"/>
+    <text class="note" x="269" y="177">Side-load</text>
+    <text class="note" x="269" y="194">pocket</text>
+    <path d="M55 277 H313" stroke="#657d93" stroke-width="2"/>
+    <text class="note" x="283" y="270">Bed</text>
+    <text class="note" x="16" y="321">The bridge becomes the bearing ledge once flipped.</text>
+    <text class="note" x="16" y="343">It supports the nut when the screw is tightened.</text>
+    <text class="note" x="16" y="369">Check the screw opening and nut fit on a small print.</text>
+  </g>
+</svg>

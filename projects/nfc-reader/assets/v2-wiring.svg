@@ -17,7 +17,7 @@
   </style>
   <rect width="1080" height="565" fill="#f7fafb" rx="14"/>
   <text x="30" y="46" class="title">NFC reader V2 wiring</text>
-  <text x="30" y="76" class="small">First bench build · switch on charger EN · labels refer to the photographed boards</text>
+  <text x="30" y="76" class="small">Original EN-switch wiring · see the V2 log for the replacement charger and cutoff wiring</text>
   <rect class="board" x="30" y="158" width="160" height="117" rx="10" fill="#fff3df"/>
   <rect class="board" x="282" y="145" width="208" height="246" rx="10" fill="#edf3fb"/>
   <rect class="board" x="567" y="145" width="196" height="253" rx="10" fill="#eaf4f6"/>

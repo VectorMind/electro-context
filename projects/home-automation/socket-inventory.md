@@ -1,12 +1,13 @@
 # Socket inventory
 
-Verified on Silent on 2026-12-11. Zigbee models and IEEE addresses come from the live Zigbee2MQTT registry. The Shelly models and Wi-Fi MACs come from the devices' local APIs, matched by MQTT ID. Home Console has 13 socket rows, including the read-only Entrance socket in Hallway at the end.
+Verified on Silent on 2026-12-11 and updated for Fridge/Freezer on 2026-12-15. Zigbee models and IEEE addresses come from the live Zigbee2MQTT registry. The Shelly models and Wi-Fi MACs come from the devices' local APIs, matched by MQTT ID. Home Console has 14 socket rows, including the read-only Entrance socket in Hallway at the end.
 
 | Room | Socket | Connection | Model | Zigbee IEEE / Wi-Fi MAC |
 | --- | --- | --- | --- | --- |
 | Bathroom | Washing machine | Zigbee | Tuya `TS011F_plug_3` | `0xa4c138f28ef03998` |
 | Bathroom | Dryer | Zigbee | Tuya `TS011F_plug_3` | `0xa4c13861d5eebaab` |
 | Kitchen | Dishwasher | Wi-Fi | Shelly Plug S `SHPLG-S` | `98:F4:AB:B8:5D:8C` |
+| Kitchen | Fridge/Freezer | Zigbee | SONOFF `MINI-ZB1GP` | `0x901f09fffe32976f` |
 | Kitchen | Microwave | Wi-Fi | Shelly Plug S `SHPLG-S` | `98:F4:AB:B8:62:70` |
 | Living room | TV | Zigbee | Tuya `TS011F_plug_1` | `0xa4c1384cac03c4d4` |
 | Living room | Sonos Front | Zigbee | Tuya `TS011F_plug_1` | `0xa4c138ace79d4f0d` |
@@ -21,6 +22,12 @@ Verified on Silent on 2026-12-11. Zigbee models and IEEE addresses come from the
 Zigbee2MQTT polls electrical measurements on `TS011F_plug_3` and configures device reports on `TS011F_plug_1`. Both variants expose the raw model `TS011F`.
 
 The stored fields describe what InfluxDB can query for charts and statistics. The `socket` measurement stores power in W. Its Zigbee rows also carry current, voltage and link quality. Energy counters are in kWh for Zigbee and watt-minutes for Shelly. Relay state is available on MQTT. Zigbee2MQTT MQTT payloads can repeat cached readings, so a new Influx timestamp establishes receipt of a payload and individual measurements may be older.
+
+## Fridge/Freezer on 2026-12-15
+
+The SONOFF monitor appears under Kitchen with socket ID `fridge-freezer`. Home Console shows its switch as on and disabled because the monitor has no relay. Live power and Influx history use the case-sensitive topic `lzig/Fridge freezer sense`. The Influx writer maps this meter's cumulative consumption field `total_energy` in kWh to the standard `socket.energy` field.
+
+The Home Console HTTPS endpoint returned a fresh 48.23 W reading. InfluxDB stored matching power and an initial 0 kWh counter. Both energy history endpoints accepted the new socket ID. Before 17:00 CET the hourly chart had no completed hour for this meter. Running the same query with its end time set to 17:00 CET returned the recorded 697.3 W peak for the first bucket. The energy charts retain the existing interval and coverage rules.
 
 ## Reporting checks on 2026-12-11
 

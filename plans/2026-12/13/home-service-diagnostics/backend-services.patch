@@ -52,7 +52,7 @@
              battery_detection.stop()
 --- /dev/null
 +++ b/home-api/service_health.py
-@@ -0,0 +1,179 @@
+@@ -0,0 +1,188 @@
 +"""Bounded local service diagnostics for the read-only Home API."""
 +
 +from contextlib import closing
@@ -113,11 +113,20 @@
 +    command = ["journalctl"] + (["--user"] if user else [])
 +    for unit in sorted(units):
 +        command += ["-u", unit]
-+    output = subprocess.run(
-+        [*command, "--since", "@" + str(now - WINDOW), "--no-pager", "-o", "json",
-+         "-g", "Scheduled restart job|Main process exited|heap out of memory|Failed with result"],
-+        text=True, capture_output=True, timeout=5, check=False,
-+    )
++    args = [*command, "--since", "@" + str(now - WINDOW), "--no-pager", "-o", "json",
++            "-g", "Scheduled restart job|Main process exited|heap out of memory|Failed with result"]
++    try:
++        output = subprocess.run(args, text=True, capture_output=True, timeout=5, check=False)
++    except subprocess.TimeoutExpired:
++        if user:
++            return {}
++        # Restrict the fallback to systemd lifecycle events so chatty units
++        # cannot prevent CPU, memory and HTTP diagnostics from being sampled.
++        try:
++            output = subprocess.run([*args, "_PID=1"], text=True, capture_output=True,
++                                    timeout=2, check=False)
++        except subprocess.TimeoutExpired:
++            return {}
 +    if output.returncode not in (0, 1):
 +        return {}
 +    events = {unit: [] for unit in units}

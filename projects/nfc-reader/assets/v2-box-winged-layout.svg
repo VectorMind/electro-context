@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="470" viewBox="0 0 1160 470" role="img" aria-labelledby="title desc">
+  <title id="title">Compact NFC box layout with a left-side winged switch</title>
+  <desc id="desc">The top-shell plan shows the switch near the USB-C end of the left wall, with a ten millimetre sideways gap to the adjacent charger PCB edge. The NFC reader and battery align at the right. The bottom cover supports the battery and closes the switch slots.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#375473"/></marker>
+  </defs>
+  <style>
+    text { font: 15px system-ui, sans-serif; fill: #142c41; }
+    .title { font-size: 19px; font-weight: 700; }
+    .label { font-weight: 650; }
+    .note { font-size: 13px; fill: #3b556c; }
+    .panel { fill: #fff; stroke: #c9d6e0; }
+    .top { fill: #dceaf7; stroke: #577e9e; stroke-width: 1.6; }
+    .cover { fill: #e3e8ed; stroke: #617488; stroke-width: 1.6; }
+    .reader { fill: #f7d8d1; stroke: #ad514b; stroke-width: 1.6; }
+    .battery { fill: #ffe4a0; stroke: #956b20; stroke-width: 1.6; }
+    .esp { fill: #bad1e9; stroke: #4a739b; stroke-width: 1.6; }
+    .charger { fill: #c6e2d2; stroke: #4d806a; stroke-width: 1.6; }
+    .switch { fill: #596e84; stroke: #314b64; stroke-width: 1.4; }
+    .line { fill: none; stroke: #375473; stroke-width: 1.4; }
+    .dim { marker-start: url(#arrow); marker-end: url(#arrow); }
+    .ghost { fill: none; stroke-dasharray: 4 4; }
+  </style>
+  <rect width="1160" height="470" fill="#f1f5f9"/>
+
+  <g transform="translate(10 10)">
+    <rect class="panel" width="370" height="450" rx="8"/>
+    <text class="title" x="16" y="34">Top shell and components</text>
+    <text class="note" x="16" y="54">Looking through the tap face · USB edge at bottom</text>
+    <rect class="top" x="42" y="66" width="272" height="224" rx="7"/>
+    <rect class="reader" x="154.9" y="72.4" width="145.5" height="138" rx="5"/>
+    <rect class="esp" x="104.9" y="97.9" width="61.2" height="81.6" rx="4"/>
+    <rect class="battery ghost" x="186.8" y="106.4" width="113.6" height="176.8" rx="5"/>
+    <rect class="charger" x="106.6" y="184.9" width="64.6" height="100" rx="4"/>
+    <rect class="switch" x="45" y="207" width="27.6" height="66" rx="3"/>
+    <rect class="switch" x="35" y="233" width="13" height="14" rx="3"/>
+    <rect class="switch" x="123.6" y="284" width="30.6" height="7" rx="2"/>
+    <path class="line ghost" d="M300.4 69 V286"/>
+    <circle cx="179.7" cy="99" r="7" fill="white" stroke="#93443d" stroke-width="2"/>
+    <path class="line" d="M176 93 L161 79 H107"/>
+    <text class="note" x="103" y="84" text-anchor="end">Free screw</text>
+    <path class="line dim" d="M72.6 237 H106.6"/>
+    <text class="note" x="89.6" y="225" text-anchor="middle" style="paint-order:stroke;stroke:white;stroke-width:3px">10 mm</text>
+    <text class="note" x="135" y="134" text-anchor="middle">ESP32</text>
+    <text class="note" x="135" y="152" text-anchor="middle">under edge</text>
+    <text class="label" x="246" y="94" text-anchor="middle">PN532</text>
+    <text class="note" x="138.9" y="254" text-anchor="middle">Charger</text>
+    <text class="note" x="243" y="244" text-anchor="middle">Battery below</text>
+    <text class="note" x="138.9" y="310" text-anchor="middle">USB-C</text>
+    <text class="label" x="16" y="345">Reader and pouch share the right edge.</text>
+    <text class="note" x="16" y="367">Pouch shifts toward USB-C to clear the screw.</text>
+    <text class="note" x="16" y="387">ESP32 tucks partly under the reader on the left.</text>
+    <text class="note" x="16" y="415">Dashed line shows the pouch below the reader.</text>
+  </g>
+
+  <g transform="translate(395 10)">
+    <rect class="panel" width="370" height="450" rx="8"/>
+    <text class="title" x="16" y="34">Bottom cover and battery</text>
+    <text class="note" x="16" y="54">Same plan orientation as the top shell</text>
+    <rect class="cover" x="42" y="66" width="272" height="224" rx="7"/>
+    <rect x="48" y="72" width="260" height="212" rx="5" fill="none" stroke="#91a2b3"/>
+    <rect class="battery" x="186.8" y="106.4" width="113.6" height="176.8" rx="7"/>
+    <path class="top" d="M178 125 H189 V151 H178 Z M178 230 H189 V257 H178 Z M232 99 H265 V107 H232 Z"/>
+    <path class="cover" d="M43 207 H68 V273 H43 Z"/>
+    <path class="line" d="M56 207 V117 H106"/>
+    <text class="note" x="109" y="86">Cover caps</text>
+    <text class="note" x="109" y="103">the wing slots</text>
+    <text class="label" x="243" y="190" text-anchor="middle">Battery</text>
+    <text class="note" x="243" y="210" text-anchor="middle">on cover base</text>
+    <path class="line" d="M179 243 H126 L104 221"/>
+    <text class="note" x="68" y="202">Tabs from</text>
+    <text class="note" x="68" y="219">top shell</text>
+    <text class="label" x="16" y="345">Flat cover supports the pouch.</text>
+    <text class="note" x="16" y="367">Short tabs descend from the top shell and</text>
+    <text class="note" x="16" y="386">locate the edges with clearance.</text>
+    <text class="note" x="16" y="415">The pouch lifts out when the cover comes off.</text>
+  </g>
+
+  <g transform="translate(780 10)">
+    <rect class="panel" width="370" height="450" rx="8"/>
+    <text class="title" x="16" y="34">Two details in section</text>
+    <text class="label" x="16" y="65">Battery stack · tap face up</text>
+    <path class="top" d="M45 115 V82 H320 V115 H307 V94 H58 V115 Z"/>
+    <rect class="reader" x="89" y="113" width="196" height="10" rx="2"/>
+    <path class="top" d="M292 94 H304 V172 H292 Z M65 94 H77 V172 H65 Z"/>
+    <rect class="battery" x="81" y="147" width="207" height="43" rx="7"/>
+    <path class="cover" d="M45 171 H57 V190 H309 V171 H320 V204 H45 Z"/>
+    <text class="note" x="182" y="138" text-anchor="middle">Clear space below PN532</text>
+    <text class="note" x="183" y="174" text-anchor="middle">Pouch sits on bottom cover</text>
+
+    <text class="label" x="16" y="240">Switch slot · looking into the opening</text>
+    <path class="cover" d="M73 257 H292 V270 H73 Z"/>
+    <path class="top" d="M73 270 H127 L136 348 H229 L238 270 H292 V363 H73 Z"/>
+    <path class="switch" d="M121 298 H244 V303 H226 V340 H139 V303 H121 Z"/>
+    <rect x="169" y="304" width="27" height="22" rx="3" fill="#243b51"/>
+    <path class="line" d="M115 276 L132 319 M250 276 L233 319" marker-end="url(#arrow)"/>
+    <text class="note" x="183" y="392" text-anchor="middle">Shallow V guides snug the body as it seats.</text>
+    <text class="note" x="183" y="412" text-anchor="middle">Cover bridges the opening above the slider.</text>
+  </g>
+</svg>

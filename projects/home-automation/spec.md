@@ -14,6 +14,8 @@ Silent runs Zigbee2MQTT 2.14.4 on Node 24.24.0 with the existing Z-Stack coordin
 
 The [Zigbee reporting inventory](zigbee-reporting-inventory.md) records converter defaults, saved endpoint rules, and measured report gaps. The [reporting assessment packet](../../plans/2026-12/13/zigbee-reporting/plan.md) tracks endpoint verification and ongoing monitoring.
 
+The [Zigbee investigation workflow](zigbee-investigations.md) defines how to correlate radio captures with coordinator logs and verify reporting or join outcomes. Resolve hosts from the workspace map and confirm the active runtime and channel at the start of each investigation.
+
 Home API samples service CPU and memory and serves them in a read-only Services feed with rolling 24-hour averages, journal restart reasons, and fixed local HTTP checks. Home Console uses one table with Now and 24 h avg columns and details on the service row. [Services verification](../../plans/2026-12/13/home-service-diagnostics/implementation.md)
 
 ## Window contacts and emergency setback

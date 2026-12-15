@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350" role="img" aria-labelledby="title desc">
+  <title id="title">Upright battery stack and two bottom-driven fastening details</title>
+  <desc id="desc">The left section shows the reader above the battery and on an upward-facing screw captured in the light-blue bottom tray. The right section shows a bottom-access screw through a deep well into a captive nut in the dark top lid.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#375473"/></marker>
+  </defs>
+  <style>
+    text { font: 15px system-ui, sans-serif; fill: #142c41; }
+    .title { font-size: 19px; font-weight: 700; }
+    .note { font-size: 13px; }
+    .tray { fill: #c9e2f5; stroke: #577e9e; stroke-width: 1.5; }
+    .lid { fill: #abb9c8; stroke: #526579; stroke-width: 1.5; }
+    .line { fill: none; stroke: #375473; stroke-width: 1.3; }
+    .metal { fill: #526980; stroke: #314b64; stroke-width: 1.5; }
+  </style>
+  <rect width="900" height="350" fill="#f2f6fa"/>
+  <g transform="translate(10 10)">
+    <rect width="435" height="330" rx="8" fill="white" stroke="#c9d6e0"/>
+    <text class="title" x="18" y="32">Reader above the battery</text>
+    <text class="note" x="18" y="52">Section in normal use · tap face at top</text>
+    <rect class="lid" x="38" y="74" width="350" height="15" rx="3"/>
+    <path class="tray" d="M38 138 H53 V267 H373 V138 H388 V282 H38 Z"/>
+    <rect class="tray" x="88" y="149" width="39" height="118"/>
+    <rect x="81" y="140" width="270" height="10" rx="2" fill="#d47970" stroke="#93443d"/>
+    <path class="metal" d="M103 162 V123 L107 119 L111 123 V162 H121 V172 H93 V162 Z"/>
+    <rect x="95" y="127" width="24" height="13" rx="2" fill="#efe4c8" stroke="#796b53"/>
+    <rect x="157" y="210" width="175" height="57" rx="6" fill="#f3d37e" stroke="#9b7328"/>
+    <rect x="247" y="150" width="14" height="6" rx="1" fill="#6c7d8f"/>
+    <path class="line" d="M270 156 H303 M270 210 H303 M296 156 V210" marker-start="url(#a)" marker-end="url(#a)"/>
+    <text class="note" x="308" y="187">5.3 mm*</text>
+    <text x="204" y="134">PN532</text>
+    <text x="244" y="244" text-anchor="middle">Battery loads first</text>
+    <path class="line" d="M93 166 H70 V192"/>
+    <text class="note" x="59" y="209">Captive screw</text>
+    <text class="note" x="59" y="226">points up</text>
+    <text class="note" x="18" y="311">* From the reported V2 solder projection to the pouch.</text>
+  </g>
+  <g transform="translate(455 10)">
+    <rect width="435" height="330" rx="8" fill="white" stroke="#c9d6e0"/>
+    <text class="title" x="18" y="32">Two screws close the box</text>
+    <text class="note" x="18" y="52">Section through one corner fastener</text>
+    <path class="lid" d="M49 73 H208 V144 H151 V121 H168 V100 H89 V121 H110 V144 H49 Z"/>
+    <path class="tray" d="M49 144 H110 V166 H90 V264 H49 Z M151 144 H208 V264 H169 V166 H151 Z"/>
+    <path d="M92 101 H118 V121 H92 Z M143 101 H165 V121 H143 Z" fill="#f3d37e" stroke="#9b7328"/>
+    <path class="metal" d="M122 166 V94 L126 90 H135 L139 94 V166 H151 V177 H110 V166 Z"/>
+    <path class="line" d="M130 278 V203" marker-end="url(#a)"/>
+    <path class="line" d="M205 86 H226 M169 112 H226 M169 166 H226 M171 234 H226"/>
+    <text class="note" x="235" y="91">Dark top lid</text>
+    <text class="note" x="235" y="117">Captive nut in lid</text>
+    <text class="note" x="235" y="171">Screw head seats here</text>
+    <text class="note" x="235" y="239">Driver access from below</text>
+    <text class="note" x="18" y="311">The wells reach up to the short screws from the tray floor.</text>
+  </g>
+</svg>

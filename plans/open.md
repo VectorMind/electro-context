@@ -2,10 +2,14 @@
 
 | Packet | Owner | Next action |
 | --- | --- | --- |
-| [NFC reader V2 battery prototype](2026-12/14/nfc-reader-v2/plan.md) | NFC reader electronics | Verify switch, battery polarity and charge limits, then solder and measure the first harness |
+| [Retro curve phone trial](2026-12/15/retro-curve/plan.md) | Home Automation and Home Console | Add the confirmed dimmer curve and verify the updated launcher APK on the Galaxy |
+| [Office retro light recovery](2026-12/15/retro-light/plan.md) | Home Automation and ESP32 firmware | Verify STM32 UART status and map channels to lamps after the Atom's successful DNS reflash |
+| [Home Console device health and recovery](2026-12/15/home-device-health/plan.md) | Home Automation and Home Console | Define the read-only Health contract and replay the balcony states before enabling guided controls |
+| [Balcony window contact recovery](2026-12/15/balcony-window-contacts/plan.md) | Home Automation | Time a balcony-left reinterview to confirmed activity and verify an unsolicited contact report |
+| [NFC reader V2 battery prototype](2026-12/14/nfc-reader-v2/plan.md) | NFC reader electronics | After charger smoke, check the switch and harness unpowered before testing a replacement charger and battery cutoff |
 | [Zigbee reporting assessment](2026-12/13/zigbee-reporting/plan.md) | Home Automation | Verify Balcony weather reachability and prototype passive reporting and polling checks |
 | [Zigbee2MQTT migration on Silent](2026-12/13/zigbee2mqtt-migration/plan.md) | Home Automation | Confirm physical contact and control transitions, and observe memory and restarts for 48 hours on 2.14.4 |
-| [Home history Level 1 phone test](2026-12/13/home-history-phone/plan.md) | Home Automation and Home Console | Connect the verified phone layout to the read-only history endpoint |
+| [Home history Level 1 phone test](2026-12/13/home-history-phone/plan.md) | Home Automation and Home Console | Verify a timed physical contact transition and establish valve-demand history provenance |
 | [Silent service responsiveness and priorities](2026-12/13/silent-service-priorities/plan.md) | Home Automation | Investigate recurring Zigbee2MQTT heap exhaustion and run the runtime CPU weight trial with administrator access |
 | [Home aperture indicators](2026-12/12/home-apertures/plan.md) | Home Automation and Home Console | Check the first physical open and closed transitions after deployment |
 | [Window contact history and emergency heating setback](2026-12/12/window-heating-protection/plan.md) | Home Automation and Home Console | Parked until a few days of temperature history are available after moving the window-side sensors |

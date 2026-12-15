@@ -10,6 +10,20 @@ backend:
   path: HomeSmartMesh/home-automation
   clone_url: https://github.com/HomeSmartMesh/home-automation.git
   host: silent
+  integration_checkout:
+    ssh: silent
+    path: ~/raspi
+retro_light_bridge:
+  root: dev
+  path: ESP32Home/mqtt_serial
+  clone_url: https://github.com/ESP32Home/mqtt_serial.git
+sniffer:
+  ssh: sniffer
+  capture_dir: /home/wass/capture
+  key_env: /home/wass/capture/.env
+  key_variable: KEY
+  extcap_version: 0.8.0
+  workflow: zigbee-investigations.md
 web:
   root: dev
   path: MicroWebStacks/astro-home-control
