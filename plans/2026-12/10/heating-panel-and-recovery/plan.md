@@ -6,6 +6,12 @@ The collapsed Android heating cards need ambient relative humidity and the room 
 
 The Eurotronic investigation covers how to tell loss of reporting from loss of radio reachability, and when Zigbee2MQTT can recover a device remotely. [Recovery analysis](recovery.md) · [Guided recovery design](guided-recovery.md)
 
+[Unwanted heating failure cases](unwanted-heating.md) record community and vendor evidence, detection signals, and the proposed supervised recovery checks. The [December 15 Living incident](living-heat-2026-12-15.md) includes the observed warming, rejoin and live valve checks.
+
+The [December 16 radiator valve trials](radiator-valve-trials-2026-12-16.md) record Bedroom warming after a direct open command, the Office closed-valve comparison and both recoveries to automatic regulation.
+
+The [heating Health handoff](heating-health-handoff.md) specifies the unexpected-heat warning, emergency close in Health and Heat Info, and offline and supervised acceptance cases.
+
 | Owner | Exit check |
 | --- | --- |
 | Home Automation API | Ambient relative humidity reaches each room record with independent observation metadata. Other sensor topics, retained state, and invalid or missing values behave as specified in the handoff. |

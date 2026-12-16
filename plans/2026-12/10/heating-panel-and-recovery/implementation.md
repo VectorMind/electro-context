@@ -39,3 +39,17 @@ Silent now sets one `eurotronic_display` policy for all five rooms. Every target
 
 All 31 API tests and the isolated MQTT and two-client streaming smoke test passed. Silent's HTTPS snapshot and event stream showed Living room 22 °C, Bedroom 18 °C and Office 22 °C. A read-only check confirmed Living room at 22 °C after deployment. Kitchen and Bathroom did not answer, and both targets stayed missing. All five recovery endpoints remained enabled. Setpoint writes were exercised against a simulated valve. No live setpoint, mode or reporting configuration was changed. The previous API files and configuration are in `~/.local/share/home-automation-api/before-lighting.J6EgR9bq/` on Silent.
 
+## Unexpected radiator heat and manual close
+
+On December 16, Silent's user-level Home API gained a passive detector for Living, Bedroom and Office, which have independent radiator probes. The five registered Spirit valves have a manual close action. The service records the result locally and associates fresh mode and requested-position readbacks with the affected heater. An announce or later conflicting readback marks the override unverified or lost. The warning and thermal follow-up publish no heating commands.
+
+The six radiator tests used a simulated valve and covered successful and partial readbacks, wrong-device replies, an in-progress action, an announce and stale detection evidence. The five reporting recovery tests, twelve Device Health tests and Android unit tests passed. Actual implementation replay of the archived Living trace raised warnings at 10:50, 13:40 and 17:20 CET, marked the intervening reporting gap stale, and raised no warning on the brief 16:14 rejoin spike. The detector starts collecting fresh samples when the API starts. The 45-minute window and temperature thresholds remain provisional.
+
+Home Console 0.8.17 (30) was installed and version-verified on the Galaxy S24+. The running API returned all five heater rows and reported the Office close action available. The live Office Info dialog showed the enabled button, and its room-specific confirmation was opened and cancelled. Deployment and UI verification made no heating writes. Silent has previous runtime and config copies at `~/.cache/radiator-health-20261216/backup.ogOfNk/`.
+
+### Supervised Office test
+
+1. Record the existing Office target. Keep the valve in Auto, with the window closed, and wait for the radiator to warm normally. A temporary higher thermostat target is sufficient if it is cold. Wait for a fresh increase on the metal sensor and note the temperature before closing.
+2. Expand Office in Heating, open its Info dialog and confirm **Force valve closed**. Expect **Close command verified** only after readback shows direct mode and a requested position of zero. Observe the radiator temperature separately. The sensor can keep rising briefly as heat reaches it, and infrequent sensor reports can delay visible cooling.
+3. Before leaving, restore the original target in Zigbee2MQTT and set **TRV mode** to **2** (Auto). Verify fresh mode and target readback. If Auto is rejected, the operator at the valve can power-cycle it and verify again. The Office trial on December 16 accepted the remote Auto write.
+

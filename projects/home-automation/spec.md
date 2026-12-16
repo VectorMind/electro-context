@@ -18,6 +18,12 @@ The [Zigbee investigation workflow](zigbee-investigations.md) defines how to cor
 
 Home API samples service CPU and memory and serves them in a read-only Services feed with rolling 24-hour averages, journal restart reasons, and fixed local HTTP checks. Home Console uses one table with Now and 24 h avg columns and details on the service row. [Services verification](../../plans/2026-12/13/home-service-diagnostics/implementation.md)
 
+## Office PC button
+
+A single press on `lzig/pc button` is an ON-only request for the Office PC socket. If the socket is already on, pressing the button leaves the relay on. No gesture on this button may publish OFF. Silent's Home Automation service `pc_power.service` owns this behavior. The [incident and handoff](../../plans/2026-12/16/pc-button/plan.md) track the deployed fix and the remaining physical checks.
+
+Automatic OFF requires a confirmed ON session, 120 seconds of startup grace, and then at least seven minutes of continuous observed power below 10 W. Count only fresh readings from actual socket frames. A gap over 90 seconds breaks the idle observation. OFF, a new ON session, or a button ON request clears prior idle observations. Sleep and shutdown can both read 0 W, so the socket alone cannot identify the PC's OS state.
+
 ## Window contacts and emergency setback
 
 Silent records Zigbee window and door `contact` as a Boolean InfluxDB field under `mqtt` → `network`, tagged by device `name`. `true` means closed and `false` means open. The field records the contact state in live reports, so repeated values can appear.
@@ -25,6 +31,16 @@ Silent records Zigbee window and door `contact` as a Boolean InfluxDB field unde
 Home uses one indicator for each monitored room's outside apertures. Living room includes the balcony door and both balcony windows. Office, Bedroom, and Kitchen use their heat-cut window contacts. The Balcony climate lane and the Hallway entrance door are outside this display. The Home API reports the current contact readings in `roomApertures`. The [Home aperture indicators packet](../../plans/2026-12/12/home-apertures/plan.md) records verification and rollout status.
 
 The emergency heating setback will use a validated window-side temperature drop and a fresh outdoor reading. Its target is the outdoor-equivalent temperature with a minimum of 5 °C. The thermostat stays in a heating-capable mode and keeps the reduced target on window closure. Monitoring will expose a warning with the observed drop and command result. The [window protection packet](../../plans/2026-12/12/window-heating-protection/plan.md) tracks calibration and activation.
+
+## Home room history
+
+The expanded Home panel shares a rolling 24-hour time axis across room humidity, temperature, heating demand and contact lanes. The Home API reads thermostat demand from `heating_observation.pi_heating_demand` for the room's configured valve and includes genuine reports and read responses. Each observation covers at most 61 minutes, with unknown time shown between readings or before collection began. Heating demand is the valve's reported percentage. [Room history contract and verification](../../plans/2026-12/13/home-history-phone/implementation.md)
+
+## Unexpected radiator heat
+
+Health lists a heater for attention when fresh, sustained radiator temperature and thermostat readings indicate unwanted heat after allowing for normal cooldown. The expanded row and Heat Info offer the same confirmed, user-initiated force-close action for supported Eurotronic Spirit valves. The app shows verified command state and observed cooling separately. Detection is read-only. [Health handoff and validation](../../plans/2026-12/10/heating-panel-and-recovery/heating-health-handoff.md)
+
+Spirit heads can leave the valve slightly open in automatic mode. A direct close sent alone can be accepted and read back as 0 without the motor moving. A force-close drives the valve to 255 and then to 0, and treats a fresh demand report of 0 as the sign that the motor moved. Radiator cooling remains the proof that the water stopped. The head's own temperature and the merged MQTT window flag are unreliable. A force-close leaves the head in direct mode at position 0 until a restore path proven for that head is used. The [Eurotronic rogue-heating reference](eurotronic/rogue-heating.md) lists the measured behaviour and requirements.
 
 ## Rooms home panel
 

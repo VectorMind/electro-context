@@ -1,5 +1,7 @@
 # NFC reader V2 enclosure
 
+**Next shape:** the whale. The [outer shape](whale-shape.md) is accepted, and the [inside design](whale-inside.md) has settled the parts: a blue top printed with supports, a white belly and a component chassis.
+
 The **light-blue bottom tray** holds the battery, switch and boards. The **dark top lid** is the tap face. The closed fit model is **82 × 74 × 28.2 mm**. All preview and assembly views show the box in its normal upright orientation.
 
 ![Four upright CAD views in reading order: battery placed first, PN532 installed above it, top lid hovering above the tray, and the closed box.](../.cache/v2-upright/upright-review.png)

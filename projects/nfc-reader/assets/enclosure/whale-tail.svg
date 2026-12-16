@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 800" width="1080" height="800">
+<title>Whale tail detail</title>
+<rect width="1080" height="800" fill="#fbf8f2"/>
+<text x="30.0" y="44.0" font-family="Segoe UI,Arial,sans-serif" font-size="26" font-weight="700" fill="#17313a" text-anchor="start">Tail · one smooth piece, printed standing up</text>
+<text x="30.0" y="72.0" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#3d5560" text-anchor="start">The tail prints in the same orientation it is used. Its flat base is on the bed and every underside stays at 45° or steeper.</text>
+<text x="40.0" y="120.0" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#17313a" text-anchor="start">A · Seen from the head</text>
+<rect x="-20" y="430" width="520" height="9.1" fill="#2f8f95" opacity="0.55"/>
+<text x="-15.0" y="458.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#3d5560" text-anchor="start">lid plateau (tap face is 1.3 mm)</text>
+<polygon points="275.00,430.00 272.20,388.00 278.50,353.00 303.00,325.00 331.00,293.50 359.00,262.00 383.50,234.00 397.50,216.50 383.50,207.40 345.00,227.00 303.00,244.50 264.50,256.40 240.00,265.50 215.50,256.40 177.00,244.50 135.00,227.00 96.50,207.40 82.50,216.50 96.50,234.00 121.00,262.00 149.00,293.50 177.00,325.00 201.50,353.00 207.80,388.00 205.00,430.00" fill="#2f8f95" stroke="#1f6b70" stroke-width="2.5" />
+<path d="M303.0 325.1 h28.0 l-28.0 -28.0 z" fill="none" stroke="#b1594b" stroke-width="1.2" stroke-dasharray="3 3"/><text x="335.0" y="321.1" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="600" fill="#b1594b" text-anchor="start">45°</text>
+<text x="409.0" y="217.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#3d5560" text-anchor="start">fluke tips round</text>
+<text x="409.0" y="232.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#3d5560" text-anchor="start">over in the CAD</text>
+<text x="40.0" y="388.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#b1594b" text-anchor="start">the underside of each</text>
+<text x="40.0" y="403.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#b1594b" text-anchor="start">fluke rises at 45–50°</text>
+<text x="560.0" y="120.0" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#17313a" text-anchor="start">B · Seen from the face side</text>
+<rect x="580" y="430" width="360" height="9.1" fill="#2f8f95" opacity="0.55"/>
+<polygon points="725.00,430.00 795.00,430.00 805.50,388.00 830.00,339.00 858.00,293.50 875.50,258.50 854.50,251.50 830.00,272.50 798.50,325.00 770.50,374.00 742.50,409.00" fill="#2f8f95" stroke="#1f6b70" stroke-width="2.5" />
+<text x="726.0" y="360.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#3d5560" text-anchor="end">head-side edge faces up:</text>
+<text x="726.0" y="375.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#3d5560" text-anchor="end">no overhang</text>
+<text x="880.0" y="332.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#b1594b" text-anchor="start">tail-side edge is the underside:</text>
+<text x="880.0" y="347.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#b1594b" text-anchor="start">it stays at 58° or steeper</text>
+<text x="40.0" y="500.0" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#17313a" text-anchor="start">C · Fixing to the lid</text>
+<polygon points="156.00,690.00 444.00,690.00 444.00,678.30 156.00,678.30" fill="#2f8f95" stroke="#1f6b70" stroke-width="1.5" />
+<polygon points="259.50,690.00 340.50,690.00 340.50,708.00 259.50,708.00" fill="#2f8f95" stroke="#1f6b70" stroke-width="1.5" />
+<polygon points="237.00,678.30 363.00,678.30 357.60,618.00 242.40,618.00" fill="#2f8f95" stroke="#1f6b70" stroke-width="1.5" />
+<polygon points="246.00,678.30 354.00,678.30 354.00,685.50 246.00,685.50" fill="#1f6b70" stroke="#1f6b70" stroke-width="1" />
+<rect x="277.5" y="636.9" width="9.0" height="36.0" fill="#c9a24a" stroke="#8a6d2b"/>
+<rect x="313.5" y="636.9" width="9.0" height="36.0" fill="#c9a24a" stroke="#8a6d2b"/>
+<rect x="286.95" y="642.3" width="26.099999999999998" height="65.7" fill="#8a96a0" opacity="0.6"/>
+<rect x="275.25" y="708.0" width="49.5" height="18.0" fill="#8a96a0"/>
+<text x="462.0" y="701.5" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#3d5560" text-anchor="start">oval key sits in a 0.8 mm recess in the plateau,</text>
+<text x="462.0" y="716.5" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#3d5560" text-anchor="start">so the tail cannot turn</text>
+<text x="462.0" y="608.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#3d5560" text-anchor="start">same M3 × Ø5 × 4 insert, pressed into the</text>
+<text x="462.0" y="623.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#3d5560" text-anchor="start">flat base after printing. Its hole opens</text>
+<text x="462.0" y="638.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#3d5560" text-anchor="start">at the bed side of the tail.</text>
+<text x="462.0" y="742.5" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#1f6b70" text-anchor="start">one M3 × 6 from inside the lid, reachable with the</text>
+<text x="462.0" y="757.5" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#1f6b70" text-anchor="start">lid off. Glue is the no-screw alternative.</text>
+</svg>

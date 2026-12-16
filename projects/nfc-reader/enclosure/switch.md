@@ -7,6 +7,7 @@ The winged switch mounts on the left wall near the USB-C end. Its mounting pocke
 | Overall wing span | **19.6 mm** |
 | Body width × height | **10.5 × 5.8 mm** |
 | Wing thickness | **0.50 mm** |
+| Wing holes | One **Ø2.4 mm** hole in each wing, **1.1 mm** from the wing's side edge (owner, 2026-12-16). Confirm whether 1.1 mm is to the hole edge or its centre. |
 | Slider width × height | **2.9 × 2.9 mm** |
 | Slider projection from metal face | **4 mm** |
 | Side readings to slider | **7 mm** and **10.3 mm**. Use both actual end positions to confirm the final aperture. |

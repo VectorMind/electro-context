@@ -25,6 +25,8 @@ Keep the facts independent. A sensor can be registered, have an incomplete inter
 
 ## Recovery in the app after the read-only release
 
+The [heating Health handoff](../../10/heating-panel-and-recovery/heating-health-handoff.md) defines the heater warning and confirmed manual close action, which also appears in Heat Info.
+
 1. **Check the service and test the feature.** For a registered sensor, start with a short guided check and show fresh evidence as it arrives. Preserve useful feature evidence through incomplete discovery.
 2. **Retry discovery while the device is registered.** Use one targeted interview with joining closed. Time it to a natural wake event where possible, or show the model-specific short-press instruction and run one coordinated attempt. Track descriptor completeness separately from the bridge acknowledgement. A LUMI fallback or missing expected metadata leaves discovery incomplete even when the bridge returns `ok`. For MCCGQ11LM, skip manual contact reporting configuration because working peers send unsolicited contact events.
 3. **Guide a join when needed.** Offer a user-initiated, time-limited permit window for the coordinator or a selected router. For a known device, show the location and expected IEEE before the long press. Match acknowledgement, expected device join or announce, interview, and feature check in that order. Show a different IEEE as unexpected. If no join event arrives, say which bridge events were missing and use RF evidence only where collected. Show the permit expiry and close the window when the session no longer needs it.

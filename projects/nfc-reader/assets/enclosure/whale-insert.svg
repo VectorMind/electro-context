@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 640" width="1080" height="640">
+<title>Insert boss detail</title>
+<rect width="1080" height="640" fill="#fbf8f2"/>
+<text x="30.0" y="44.0" font-family="Segoe UI,Arial,sans-serif" font-size="26" font-weight="700" fill="#17313a" text-anchor="start">Press-in insert · M3 × Ø5 × 4</text>
+<text x="30.0" y="72.0" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#3d5560" text-anchor="start">Insert in the teal lid, entering from the open rim side. The screw comes up through the white tray from the underside.</text>
+<polygon points="336.00,430.00 504.00,430.00 504.00,304.00 336.00,304.00" fill="#f6f1e6" stroke="#9a8f7a" stroke-width="2" />
+<polygon points="377.30,431.40 462.70,431.40 462.70,374.00 443.10,374.00 443.10,303.30 396.90,303.30 396.90,374.00 377.30,374.00" fill="#fbf8f2" stroke="#9a8f7a" stroke-width="1.5" />
+<polygon points="357.00,304.00 483.00,304.00 483.00,178.00 357.00,178.00" fill="#2f8f95" stroke="#1f6b70" stroke-width="2" />
+<polygon points="387.80,304.70 452.20,304.70 452.20,239.60 443.10,239.60 443.10,206.00 396.90,206.00 396.90,239.60 387.80,239.60" fill="#fbf8f2" stroke="#1f6b70" stroke-width="1.5" />
+<rect x="385.0" y="248.0" width="14.0" height="56.0" fill="#c9a24a" stroke="#8a6d2b"/>
+<rect x="441.0" y="248.0" width="14.0" height="56.0" fill="#c9a24a" stroke="#8a6d2b"/>
+<rect x="385.7" y="374.0" width="68.60000000000001" height="28.0" fill="#8a96a0" opacity="0.85"/>
+<rect x="399.7" y="253.6" width="40.6" height="148.4" fill="#8a96a0" opacity="0.55"/>
+<path d="M252.0 304.0H588.0" stroke="#b1594b" stroke-dasharray="6 4"/>
+<text x="596.0" y="309.0" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="600" fill="#b1594b" text-anchor="start">seam</text>
+<text x="596.0" y="220.0" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#1f6b70" text-anchor="start">teal lid boss Ø9, printed rim-up:</text>
+<text x="596.0" y="236.2" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#1f6b70" text-anchor="start">the insert hole is open at the top</text>
+<text x="596.0" y="252.5" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#1f6b70" text-anchor="start">of the print, so no overhang</text>
+<text x="596.0" y="374.0" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#6f6650" text-anchor="start">white tray column, printed floor-down:</text>
+<text x="596.0" y="390.2" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#6f6650" text-anchor="start">head well opens at the bed. Well depth</text>
+<text x="596.0" y="406.5" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#6f6650" text-anchor="start">varies with the seam so one screw</text>
+<text x="596.0" y="422.8" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#6f6650" text-anchor="start">length (M3 × 10) works everywhere</text>
+<text x="244.0" y="269.0" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="600" fill="#6d5520" text-anchor="end">press hole Ø4.5–4.6,</text>
+<text x="244.0" y="285.2" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="600" fill="#6d5520" text-anchor="end">4.6 deep (0.6 for chips)</text>
+<text x="244.0" y="217.2" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="end">Ø3.3 tip relief</text>
+<text x="244.0" y="402.0" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="end">Ø6.1 head well</text>
+<text x="244.0" y="418.2" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="end">Ø3.3 clearance</text>
+<text x="30.0" y="540.0" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#3d5560" text-anchor="start">Pull-out depends on the knurl grip, because a screw pulling the lid off loads the insert toward its open end.</text>
+<text x="30.0" y="557.5" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#3d5560" text-anchor="start">Print a coupon first: holes Ø4.4 / 4.5 / 4.6 / 4.7, hammer each insert in, then pull on a screw by hand.</text>
+<text x="30.0" y="575.0" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#3d5560" text-anchor="start">Use the tightest hole that seats square without splitting the boss. Print bosses with ≥ 4 perimeters.</text>
+<text x="30.0" y="592.5" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#3d5560" text-anchor="start">A soldering-iron heat-set in a Ø4.2 hole grips better, if hammering proves weak.</text>
+</svg>

@@ -23,6 +23,33 @@ Zigbee2MQTT polls electrical measurements on `TS011F_plug_3` and configures devi
 
 The stored fields describe what InfluxDB can query for charts and statistics. The `socket` measurement stores power in W. Its Zigbee rows also carry current, voltage and link quality. Energy counters are in kWh for Zigbee and watt-minutes for Shelly. Relay state is available on MQTT. Zigbee2MQTT MQTT payloads can repeat cached readings, so a new Influx timestamp establishes receipt of a payload and individual measurements may be older.
 
+## Influx write cadence on December 16
+
+These are median gaps between stored points in a rolling 24-hour sample on Silent. They describe database writes. In the Zigbee rows the current, voltage and link quality counts track the power count because the writer stores the merged payload. Shelly writes power and energy from separate topics. Home socket history queries the hourly maximum of power and the last cumulative energy value of each hour.
+
+| Socket | Power samples / median gap | Energy samples / median gap |
+| --- | ---: | ---: |
+| Washing machine | 3,080 / 25.2 s | 3,080 / 25.2 s |
+| Dryer | 4,688 / 2.9 s | 4,688 / 2.9 s |
+| Dishwasher | 3,129 / 30.0 s | 4,569 / 20.9 s |
+| Fridge/Freezer | 1,598 / 34.0 s | 1,540 / 35.3 s |
+| Microwave | 2,932 / 30.0 s | 4,335 / 20.7 s |
+| TV | 15,011 / 5.0 s | 15,011 / 5.0 s |
+| Sonos Front | 1,790 / 11.0 s | 1,790 / 11.0 s |
+| Sonos Rear | 3,044 / 25.7 s | 3,044 / 25.7 s |
+| Wi-Fi mesh | 1,782 / 11.0 s | 1,782 / 11.0 s |
+| Routers and servers | 7,664 / 6.9 s | 9,103 / 6.0 s |
+| PC | 2,375 / 38.4 s | 2,375 / 38.4 s |
+| LIFX lamp | 2,343 / 38.9 s | 2,343 / 38.9 s |
+| Poster Light | 1,637 / 60.1 s | 1,637 / 60.1 s |
+| Entrance socket | 1,784 / 11.0 s | 1,784 / 11.0 s |
+
+Total was 227,465 socket field values, including 131 fields under the Fridge/Freezer's temporary IEEE-only name. TV contributed 75,055 values, about 33% of socket writes. The Zigbee2MQTT journal shows 12,334 actual TV current reports at a median gap of 5 s, against 297 active-power reports and 299 energy reports at a median 313 s. The Dryer returned 1,397 electrical poll results at 60 s and 1,329 additional electrical reports in bursts with a 1 s median gap. PC had 1,438 actual electrical read responses at a 60 s median gap. Its faster database cadence is unsuitable for verifying the shutdown automation's source cadence. The Fridge/Freezer has no saved reporting rules and live metering is device-managed until a configurable path is demonstrated. [Zigbee reporting inventory](zigbee-reporting-inventory.md)
+
+The Home Automation repository's `telemetry-policy.yaml` names all 14 devices and sets separate collection and storage behavior. The socket storage budget is one real power maximum per 30 seconds and one real cumulative counter sample per minute, with independent relay and counter reset events. That is at most 60,480 regular socket field values per complete day across 14 meters, about 27% of the baseline. Empty windows stay absent. Core history retains existing series names and units. Continuous socket current, voltage, link quality and internal temperature are excluded. [MQTT and InfluxDB inventory](telemetry-inventory.md)
+
+Apply and compare storage policy first with the live device feeds available to their current consumers. For report-capable meters, read the existing rules, preserve the change thresholds, and verify the configured 30 s power, 60 s energy, and 600 s current and voltage minima with 3600 s maxima. On poll-driven Tuya devices, compare actual responses to the proposed 30 s polls and unsolicited reports independently. Verify that the PC cutoff still uses fresh power within its 90 s coverage limit. For Shelly, check the 30 s periodic MQTT setting and observe extra topic traffic. For each device check Influx row counts, gaps, energy coverage, power peaks and counter resets. No collection or device settings were changed for this assessment. [Zigbee2MQTT reporting API](https://www.zigbee2mqtt.io/guide/usage/mqtt_topics_and_messages.html#zigbee2mqtt-bridge-request-device-reporting-configure) · [Shelly Gen1 MQTT](https://shelly-api-docs.shelly.cloud/gen1/#mqtt)
+
 ## Fridge/Freezer on 2026-12-15
 
 The SONOFF monitor appears under Kitchen with socket ID `fridge-freezer`. Home Console shows its switch as on and disabled because the monitor has no relay. Live power and Influx history use the case-sensitive topic `lzig/Fridge freezer sense`. The Influx writer maps this meter's cumulative consumption field `total_energy` in kWh to the standard `socket.energy` field.

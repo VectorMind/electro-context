@@ -12,3 +12,5 @@ The first pass inventories Silent's saved reporting rules and version-pinned con
 - [ ] Establish recurring, report-only monitoring in Home Automation. The [handoff](handoff.md) defines the first checks.
 
 The assessment uses existing logs, the retained device registry and installed converter code. Any follow-on radio writes or automatic repair require a separate implementation decision.
+
+The [socket write audit](../../../../projects/home-automation/socket-inventory.md#influx-write-cadence-on-december-16) and Home Automation's `telemetry-policy.yaml` define per-device storage targets and reporting checks. The [rollout record](telemetry-rollout.md) tracks live collection and reporting verification.

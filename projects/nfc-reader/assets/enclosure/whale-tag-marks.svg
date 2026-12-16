@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 900" width="1080" height="900">
+<title>Whale tag mark proposals</title>
+<rect width="1080" height="900" fill="#fbf8f2"/>
+<text x="30.0" y="44.0" font-family="Segoe UI,Arial,sans-serif" font-size="26" font-weight="700" fill="#17313a" text-anchor="start">Tag mark proposals · centred over the PN532</text>
+<text x="30.0" y="72.0" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#3d5560" text-anchor="start">Engraved 0.6 mm into the tap face (it is the bed side of the lid, so the recess prints first and needs no support).</text>
+<text x="30.0" y="94.0" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#3d5560" text-anchor="start">Paint-fill or leave as texture. The dashed circle marks the reader zone (not to scale, not printed).</text>
+<ellipse cx="180" cy="250" rx="150" ry="104" fill="#2f8f95" stroke="#1f6b70" stroke-width="3"/>
+<circle cx="180" cy="250" r="78" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-dasharray="5 6"/>
+<g transform="translate(180,250) scale(1.25)"><path d="M0 30 C0 5 -6 -12 -26 -20 M0 30 C0 0 0 -15 0 -32 M0 30 C0 5 6 -12 26 -20" fill="none" stroke="#f6f1e6" stroke-width="6" stroke-linecap="round"/><circle cx="-34" cy="-26" r="5" fill="#f6f1e6"/><circle cx="34" cy="-26" r="5" fill="#f6f1e6"/><circle cx="0" cy="-44" r="5" fill="#f6f1e6"/></g>
+<text x="30.0" y="382.0" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#17313a" text-anchor="start">1 · Spout</text>
+<text x="30.0" y="404.0" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">The whale blows where the</text>
+<text x="30.0" y="420.2" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">tag goes. Replaces the</text>
+<text x="30.0" y="436.5" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">screen of the picture.</text>
+<ellipse cx="530" cy="250" rx="150" ry="104" fill="#2f8f95" stroke="#1f6b70" stroke-width="3"/>
+<circle cx="530" cy="250" r="78" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-dasharray="5 6"/>
+<g transform="translate(530,250) scale(1.25)"><path d="M-30 0 C-14 -22 18 -22 26 0 C18 22 -14 22 -30 0 Z M26 0 L42 -16 L40 0 L42 16 Z" fill="#f6f1e6"/><circle cx="-14" cy="-4" r="4" fill="#fbf8f2"/></g>
+<text x="380.0" y="382.0" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#17313a" text-anchor="start">2 · Little fish</text>
+<text x="380.0" y="404.0" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">Feed the whale. Reads well</text>
+<text x="380.0" y="420.2" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">for a child, single closed</text>
+<text x="380.0" y="436.5" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">shape, easy to engrave.</text>
+<ellipse cx="880" cy="250" rx="150" ry="104" fill="#2f8f95" stroke="#1f6b70" stroke-width="3"/>
+<circle cx="880" cy="250" r="78" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-dasharray="5 6"/>
+<g transform="translate(880,250) scale(1.25)"><path d="M0 -40 C 18 -14 30 2 30 16 A30 30 0 0 1 -30 16 C-30 2 -18 -14 0 -40 Z" fill="#f6f1e6"/></g>
+<text x="730.0" y="382.0" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#17313a" text-anchor="start">3 · Drop</text>
+<text x="730.0" y="404.0" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">Simplest. One clean shape,</text>
+<text x="730.0" y="420.2" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">no thin lines.</text>
+<ellipse cx="180" cy="580" rx="150" ry="104" fill="#2f8f95" stroke="#1f6b70" stroke-width="3"/>
+<circle cx="180" cy="580" r="78" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-dasharray="5 6"/>
+<g transform="translate(180,580) scale(1.25)"><circle cx="-12" cy="14" r="20" fill="none" stroke="#f6f1e6" stroke-width="6"/><circle cx="20" cy="-12" r="12" fill="none" stroke="#f6f1e6" stroke-width="6"/><circle cx="-4" cy="-32" r="7" fill="none" stroke="#f6f1e6" stroke-width="5"/></g>
+<text x="30.0" y="712.0" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#17313a" text-anchor="start">4 · Bubbles</text>
+<text x="30.0" y="734.0" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">Playful, round. Thin rings</text>
+<text x="30.0" y="750.2" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">are harder to paint.</text>
+<ellipse cx="530" cy="580" rx="150" ry="104" fill="#2f8f95" stroke="#1f6b70" stroke-width="3"/>
+<circle cx="530" cy="580" r="78" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-dasharray="5 6"/>
+<g transform="translate(530,580) scale(1.25)"><path d="M0 -38 L10 -12 L37 -12 L15 5 L23 32 L0 16 L-23 32 L-15 5 L-37 -12 L-10 -12 Z" fill="#f6f1e6" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round"/></g>
+<text x="380.0" y="712.0" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#17313a" text-anchor="start">5 · Starfish</text>
+<text x="380.0" y="734.0" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">Sea theme, strong outline.</text>
+<text x="380.0" y="750.2" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">Also fits the earlier manta.</text>
+<ellipse cx="880" cy="580" rx="150" ry="104" fill="#2f8f95" stroke="#1f6b70" stroke-width="3"/>
+<circle cx="880" cy="580" r="78" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-dasharray="5 6"/>
+<g transform="translate(880,580) scale(1.25)"><path d="M0 34 C-40 6 -36 -30 -14 -30 C-4 -30 0 -20 0 -16 C0 -20 4 -30 14 -30 C36 -30 40 6 0 34 Z" fill="#f6f1e6"/></g>
+<text x="730.0" y="712.0" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#17313a" text-anchor="start">6 · Heart</text>
+<text x="730.0" y="734.0" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">“Give it a cuddle”.</text>
+<text x="730.0" y="750.2" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">Not sea themed.</text>
+</svg>

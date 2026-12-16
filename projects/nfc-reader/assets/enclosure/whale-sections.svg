@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 660" width="1080" height="660">
+<title>Whale V2 part split and print orientation</title>
+<rect width="1080" height="660" fill="#fbf8f2"/>
+<text x="30.0" y="44.0" font-family="Segoe UI,Arial,sans-serif" font-size="26" font-weight="700" fill="#17313a" text-anchor="start">Whale V2 · part split and print orientation</text>
+<text x="30.0" y="72.0" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#3d5560" text-anchor="start">Teal lid and teal tail, white belly tray. Every face that grows outward during printing stays at or above 45°.</text>
+<text x="30.0" y="115.0" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#17313a" text-anchor="start">A · Side view from the face side</text>
+<text x="30.0" y="135.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#6f6650" text-anchor="start">Print-safe envelope. The CAD rounds the shape within it.</text>
+<polygon points="480.00,221.50 515.00,221.50 535.00,175.00 560.00,130.00 520.00,140.00 500.00,170.00" fill="#2f8f95" stroke="#1f6b70" stroke-width="2" />
+<polygon points="70.00,300.00 81.72,300.05 93.45,300.18 105.17,300.40 116.90,300.70 128.62,301.07 140.35,301.52 152.07,302.03 163.80,302.60 175.52,303.23 187.25,303.91 198.97,304.63 210.70,305.40 222.42,306.21 234.15,307.04 245.88,307.91 257.60,308.80 269.32,309.71 281.05,310.63 292.77,311.56 304.50,312.50 316.22,313.44 327.95,314.37 339.68,315.29 351.40,316.20 363.12,317.09 374.85,317.96 386.57,318.79 398.30,319.60 410.02,320.37 421.75,321.09 433.47,321.77 445.20,322.40 456.93,322.97 468.65,323.48 480.38,323.93 492.10,324.30 503.82,324.60 515.55,324.82 527.27,324.95 539.00,325.00 539.00,340.00 519.00,360.00 85.00,360.00 70.00,345.00" fill="#f6f1e6" stroke="#9a8f7a" stroke-width="2" />
+<polygon points="70.00,300.00 70.00,265.00 116.00,219.00 493.00,219.00 539.00,265.00 539.00,325.00 527.27,324.95 515.55,324.82 503.82,324.60 492.10,324.30 480.38,323.93 468.65,323.48 456.92,322.97 445.20,322.40 433.48,321.77 421.75,321.09 410.02,320.37 398.30,319.60 386.57,318.79 374.85,317.96 363.12,317.09 351.40,316.20 339.68,315.29 327.95,314.37 316.22,313.44 304.50,312.50 292.77,311.56 281.05,310.63 269.32,309.71 257.60,308.80 245.88,307.91 234.15,307.04 222.43,306.21 210.70,305.40 198.98,304.63 187.25,303.91 175.53,303.23 163.80,302.60 152.07,302.03 140.35,301.52 128.62,301.07 116.90,300.70 105.17,300.40 93.45,300.18 81.72,300.05 70.00,300.00" fill="#2f8f95" stroke="#1f6b70" stroke-width="2" />
+<ellipse cx="180.0" cy="262.5" rx="9" ry="11" fill="#17313a"/><circle cx="183.0" cy="258.5" r="3" fill="#fff"/>
+<ellipse cx="222.0" cy="276.5" rx="13" ry="7" fill="#e79a8f" opacity="0.8"/>
+<path d="M230.0 282.5 q14 14 30 0" fill="none" stroke="#17313a" stroke-width="3" stroke-linecap="round"/>
+<rect x="66.0" y="315.5" width="8" height="15.5" rx="3" fill="#33414a"/>
+<text x="82.0" y="371.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#33414a" text-anchor="start">USB-C in the white chin</text>
+<text x="300.0" y="336.1" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#6f6650" text-anchor="middle">seam = belly line, high at the chin, low at the tail</text>
+<text x="136.0" y="206.5" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#1f6b70" text-anchor="start">flat tap plateau (bed side of the lid)</text>
+<text x="550.0" y="130.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#1f6b70" text-anchor="start">tail: separate smooth piece,</text>
+<text x="550.0" y="145.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#1f6b70" text-anchor="start">printed standing up</text>
+<text x="640.0" y="115.0" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#17313a" text-anchor="start">B · Section across the reader</text>
+<polygon points="658.50,312.14 1001.50,312.14 1009.00,322.14 1009.00,320.00 969.00,360.00 691.00,360.00 651.00,320.00 651.00,322.14" fill="#e4dccb" stroke="#9a8f7a" stroke-width="2" />
+<polygon points="658.50,312.14 651.00,265.00 651.17,261.08 651.68,257.19 652.53,253.35 653.71,249.61 655.22,245.98 657.03,242.50 659.14,239.19 661.53,236.07 664.18,233.18 678.36,219.00 981.64,219.00 995.82,233.18 998.47,236.07 1000.86,239.19 1002.97,242.50 1004.78,245.98 1006.29,249.61 1007.47,253.35 1008.32,257.19 1008.83,261.08 1009.00,265.00 1001.50,312.14" fill="#2f8f95" stroke="#1f6b70" stroke-width="2" />
+<polygon points="660.00,322.14 660.00,265.00 659.00,265.00 659.17,261.08 659.68,257.19 660.53,253.35 661.71,249.61 663.22,245.98 665.03,242.50 667.14,239.19 669.53,236.07 672.18,233.18 679.86,225.50 980.14,225.50 987.82,233.18 990.47,236.07 992.86,239.19 994.97,242.50 996.78,245.98 998.29,249.61 999.47,253.35 1000.32,257.19 1000.83,261.08 1001.00,265.00 1000.00,265.00 1000.00,317.00 967.00,352.00 693.00,352.00 660.00,317.00" fill="#fbf8f2" stroke="none" stroke-width="0" />
+<rect x="700.0" y="302.0" width="260.0" height="50.0" fill="#fff0d3" stroke="#ad7938" stroke-width="1.5"/>
+<rect x="728.5" y="263.0" width="203.0" height="7.5" fill="#d9534f" stroke="#9b3d32" stroke-width="1.5"/>
+<rect x="735.0" y="225.5" width="15.0" height="37.5" fill="#2f8f95" stroke="#1f6b70"/>
+<rect x="910.0" y="225.5" width="15.0" height="37.5" fill="#2f8f95" stroke="#1f6b70"/>
+<text x="830.0" y="404.0" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="400" fill="#6f6650" text-anchor="middle">teal pads press the reader; its floor posts stand at the head and tail ends, outside this cut</text>
+<text x="830.0" y="332.5" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#8b5f25" text-anchor="middle">battery</text>
+<text x="830.0" y="254.0" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="600" fill="#9b3d32" text-anchor="middle">PN532 · 7.4 mm under the face</text>
+<text x="830.0" y="386.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#6f6650" text-anchor="middle">belly tucks in at 45° · eyes sit on the upper shoulder</text>
+<text x="30.0" y="470.0" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#17313a" text-anchor="start">C · How each part sits on the bed</text>
+<rect x="30" y="486" width="325" height="150" rx="12" fill="#ffffff" stroke="#d6cdb8"/>
+<text x="46.0" y="514.0" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#1f6b70" text-anchor="start">Teal lid · tap face down</text>
+<text x="46.0" y="540.0" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">Plateau on the bed, 45° shoulder grows</text>
+<text x="46.0" y="556.2" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">outward, then the wall leans back in to the</text>
+<text x="46.0" y="572.5" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">seam. Insert bosses, reader pads and ribs</text>
+<text x="46.0" y="588.8" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">rise straight up. No supports.</text>
+<rect x="375" y="486" width="325" height="150" rx="12" fill="#ffffff" stroke="#d6cdb8"/>
+<text x="391.0" y="514.0" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#6f6650" text-anchor="start">White belly tray · floor down</text>
+<text x="391.0" y="540.0" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">Belly flares out at 45° at most. Posts,</text>
+<text x="391.0" y="556.2" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">switch guides and battery walls rise from</text>
+<text x="391.0" y="572.5" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">the floor. Screw wells open at the bed.</text>
+<text x="391.0" y="588.8" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">Only overhang: 1.4 mm head-seat ring.</text>
+<rect x="720" y="486" width="325" height="150" rx="12" fill="#ffffff" stroke="#d6cdb8"/>
+<text x="736.0" y="514.0" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#1f6b70" text-anchor="start">Teal tail · standing up</text>
+<text x="736.0" y="540.0" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">Printed as it stands, flat base on the bed.</text>
+<text x="736.0" y="556.2" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">Fluke and stalk undersides stay at 45° or</text>
+<text x="736.0" y="572.5" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">steeper. One M3 from inside the lid into</text>
+<text x="736.0" y="588.8" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">an insert in its base, or glue.</text>
+</svg>

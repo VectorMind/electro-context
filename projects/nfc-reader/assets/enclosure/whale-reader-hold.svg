@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 640" width="1080" height="640">
+<title>Reader hold detail</title>
+<rect width="1080" height="640" fill="#fbf8f2"/>
+<text x="30.0" y="44.0" font-family="Segoe UI,Arial,sans-serif" font-size="26" font-weight="700" fill="#17313a" text-anchor="start">Reader hold · no screw, located from the lid</text>
+<text x="30.0" y="72.0" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#3d5560" text-anchor="start">Turn the PN532 by 180° so its I²C pads face the ESP32. Two lid pins drop through its mounting holes. Four floor posts carry its edges.</text>
+<text x="30.0" y="115.0" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#17313a" text-anchor="start">A · Top view</text>
+<rect x="213.6" y="224.0" width="200.4" height="312.0" rx="3" fill="#fff0d3" stroke="#ad7938" stroke-width="2" />
+<rect x="37.2" y="323.0" width="176.4" height="114.0" rx="3" fill="#e2ebfb" stroke="#627fa0" stroke-width="2" />
+<rect x="450.0" y="308.0" width="108.0" height="144.0" rx="3" fill="#e1f1f0" stroke="#50827f" stroke-width="2" />
+<rect x="171.6" y="258.2" width="256.8" height="243.6" rx="5" fill="#d9534f" stroke="#b1594b" stroke-width="2.5" fill-opacity="0.15"/>
+<circle cx="174.0" cy="306.8" r="10.8" fill="#9b3d32"/>
+<circle cx="174.0" cy="453.2" r="10.8" fill="#9b3d32"/>
+<circle cx="426.0" cy="290.0" r="10.8" fill="#9b3d32"/>
+<circle cx="426.0" cy="470.0" r="10.8" fill="#9b3d32"/>
+<circle cx="384.6" cy="455.0" r="18.0" fill="#2f8f95" fill-opacity="0.35" stroke="#1f6b70" stroke-width="1.5"/><circle cx="384.6" cy="455.0" r="7.800000000000001" fill="#1f6b70"/>
+<circle cx="216.6" cy="302.0" r="18.0" fill="#2f8f95" fill-opacity="0.35" stroke="#1f6b70" stroke-width="1.5"/><circle cx="216.6" cy="302.0" r="7.800000000000001" fill="#1f6b70"/>
+<rect x="405.4" y="402.0" width="10" height="10" fill="#e0b64a" stroke="#8a6d2b"/>
+<rect x="405.4" y="387.0" width="10" height="10" fill="#e0b64a" stroke="#8a6d2b"/>
+<rect x="405.4" y="372.0" width="10" height="10" fill="#e0b64a" stroke="#8a6d2b"/>
+<rect x="405.4" y="357.0" width="10" height="10" fill="#e0b64a" stroke="#8a6d2b"/>
+<text x="398.4" y="347.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#8a6d2b" text-anchor="end">I²C pads</text>
+<text x="216.0" y="252.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#1f6b70" text-anchor="start">lid pin + press pad</text>
+<text x="300.0" y="524.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#8b5f25" text-anchor="middle">battery under the reader</text>
+<text x="42.0" y="308.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#627fa0" text-anchor="start">charger</text>
+<text x="456.0" y="296.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#50827f" text-anchor="start">ESP32</text>
+<text x="174.0" y="272.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#9b3d32" text-anchor="middle">floor posts</text>
+<text x="600.0" y="115.0" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#17313a" text-anchor="start">B · Section through a mounting hole</text>
+<polygon points="540.00,454.00 980.00,454.00 980.00,470.00 540.00,470.00" fill="#e4dccb" stroke="#9a8f7a" stroke-width="1.5" />
+<polygon points="540.00,188.00 980.00,188.00 980.00,201.00 540.00,201.00" fill="#2f8f95" stroke="#1f6b70" stroke-width="1.5" />
+<polygon points="620.00,454.00 940.00,454.00 940.00,354.00 620.00,354.00" fill="#fff0d3" stroke="#ad7938" stroke-width="1.5" />
+<polygon points="550.00,291.00 970.00,291.00 970.00,276.00 550.00,276.00" fill="#d9534f" stroke="#9b3d32" stroke-width="1.5" />
+<polygon points="730.00,201.00 790.00,201.00 790.00,275.00 773.00,275.00 773.00,306.00 747.00,306.00 747.00,275.00 730.00,275.00" fill="#2f8f95" stroke="#1f6b70" stroke-width="1.5" />
+<rect x="744.5" y="276.0" width="31.0" height="15.0" fill="#fbf8f2" opacity="0.35"/>
+<text x="800.0" y="240.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#1f6b70" text-anchor="start">Ø6 pad presses the board</text>
+<text x="800.0" y="255.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#1f6b70" text-anchor="start">around its hole</text>
+<text x="780.0" y="314.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#1f6b70" text-anchor="start">Ø2.6 pin locates it in the Ø3.1 hole</text>
+<text x="630.0" y="328.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#3d5560" text-anchor="start">pin tip stays 4.8 mm above the battery</text>
+<text x="760.0" y="410.0" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#8b5f25" text-anchor="middle">battery</text>
+<text x="30.0" y="560.0" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#3d5560" text-anchor="start">Both pins hang from the tap face. In the face-down lid print they grow straight up, so they need no support.</text>
+<text x="30.0" y="577.5" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#3d5560" text-anchor="start">Nothing is fixed to the floor under the battery, so the battery lifts out once the lid is off.</text>
+<text x="30.0" y="595.0" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#3d5560" text-anchor="start">The reader can still slide up off the posts when the lid is open. Closing the lid locks it.</text>
+</svg>
