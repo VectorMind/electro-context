@@ -121,6 +121,32 @@ After ten seconds Silent logged `nodeDescRsp` timeout. The LUMI fallback again r
 
 The original is `sniffer:/home/wass/capture/20261215T112301Z-balcony-left-remote-interview-ch11.pcap`, SHA-256 `f58ecf546f330313084c021cf7dd34faac69b107c5eb5df82c98c2a72e234b8e`. The private device Drive copy was verified against that hash. [Remote interview API](https://www.zigbee2mqtt.io/guide/usage/mqtt_topics_and_messages.html#zigbee2mqtt-bridge-request-device-interview)
 
+## 2026-12-17 · Left reported open while closed
+
+The operator reported that Balcony left shows open while the window is closed. Read-only checks on Silent at 14:41 UTC found Zigbee2MQTT 2.14.4 active. Left was still `0x40c6` and interview `SUCCESSFUL`. Endpoint 1 now lists `genOnOff` like the door and right, which replaces the empty lists recorded after the December 15 reinterview. Right had moved from `0xcad0` to `0x4536`, so it rejoined at some point after December 15. The journal does not yet show when.
+
+From December 15 11:00 UTC through December 17 15:14 CET, the journal has 66 Basic attribute reports and 9 Basic read responses from left. It has zero `genOnOff` reports. Every Basic report carries the Xiaomi `0xFF01` struct with key `100` = `1`, which the converter decodes as `contact=false`. Key `10` = `24620` (`0x602c`) names Sonos Front as parent. The device itself therefore reports its reed input as open at each check-in. Zigbee2MQTT is not replaying a stale value. Check-ins arrive about every 50 minutes with LQI 129 to 147. Voltage was 3235 mV at the latest check-in. The power-outage counter changed from 282 to 283 between 12:06 and 12:57 CET on December 15. No `contact=true` was published in the period.
+
+The `bridge/health` device counters cover only a short recent window: left was absent and the door showed one message. Use journal counts by IEEE, message type and cluster for before-and-after comparisons.
+
+## 2026-12-17 · Wake and window transitions at the installed position
+
+The channel 11 capture started at 14:55:33 UTC and ran with joining closed. The operator woke Balcony left with a short press, then opened and closed the window twice, about 5 s between actions. The trace has 736 frames when read at 14:57 UTC. All 12 frames involving `0x40c6` come from the wake press. Frames 188, 204 and 249 at 14:56:13.83, 14:56:16.57 and 14:56:19.48 UTC are Basic attribute reports with sequence numbers 71 to 73. Sonos Front `0x602c` forwarded each to the coordinator within 8 ms in frames 190, 206 and 251. MAC data polls follow. Silent logged all three, each with `100: 1`, and published `contact=false`. No frame from `0x40c6` follows the wake sequence. Silent logged no `genOnOff` report.
+
+The radio path from the sensor through Sonos Front to Silent worked during the test. The window transitions produced no transmission. At the installed position, the sensor does not detect a change in its reed input. That points to magnet position or gap, or to the reed switch or its input. The next check holds the magnet directly against the sensor's marked side, off the window.
+
+The original is `sniffer:/home/wass/capture/20261217T145533Z-balcony-left-wake-open-close-ch11.pcap`. Archive it to private Drive with its SHA-256.
+
+## 2026-12-17 · Magnet test off the window
+
+No capture was used. The operator removed the sensor and moved the magnet around it in all directions. Silent's journal logged 34 `genOnOff` attribute reports from Balcony left between 15:04:06 and 15:04:49 UTC. They alternated `onOff` 0 and 1, about one per second. The last report, at 15:04:49, was `onOff: 0`, which published `contact=true`. These were the first contact reports from this sensor since it joined on December 15.
+
+The reed switch, sensor input and contact reporting path work. The failure on the window is mechanical: at the installed position, the magnet does not reach the reed switch. Remount the sensor and magnet with their marks aligned and the gap within the specified range. Verify one window open and close on `lzig/balcony window left`.
+
+## 2026-12-17 · Installed test after remounting
+
+After the operator remounted the sensor and magnet, they opened and closed the window twice. Silent logged alternating `genOnOff` reports at 15:27:21 (`1`, open), 15:27:24 (`0`, closed), 15:27:26 (`1`) and 15:27:29 (`0`) UTC. A fifth report at 15:27:32 UTC, `onOff: 1`, published `contact=false`. At 15:27:35 UTC, `onOff: 0` followed when the operator closed the window again. Silent finished on `contact=true` with the window closed. Three open and close cycles were verified at the installed position. Confirm the next hourly check-in reports `100: 0`.
+
 ## Test log
 
 | Trial | UTC window and operator actions | Sensor, cell and location | Capture reference and SHA-256 | Frames, Silent logs and fresh contact state | Finding and next check |

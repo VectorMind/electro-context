@@ -23,6 +23,27 @@ This page covers the Eurotronic Spirit Zigbee SPZB0001 heads on Zigbee2MQTT 2.14
 4. **Treat force-close as a manual action that needs a follow-up.** Force-close sets mode `1`, then position `255`, waits until a demand report near `255` arrives (13 s on Living), then sets position `0` and waits for a demand report of `0`. If no demand report arrives, the close is unconfirmed. The Home API Health action has implemented this since December 16 at 19:05, in `home-automation` commit `352c65f`. It runs the full stroke even when the head already reads position `0`. It always sends the close once the open is out, retrying the publish up to three times. It reports `verified` only with the read-back and a fresh demand `0`. The `motor` field of the action records `opened`, `closed` and, if every close publish failed, `leftOpen`. A verified close can be run again once the radiator is reported `still_warm` after the cooldown. On Living the first live run took 34 s: 14 s for the open demand and 13 s for the close demand, including waits for the head's 6-second poll. Home Console 0.8.18 (`home-console` commit `47d9115`) explains the open-then-close in its confirmation and offers **Force valve closed again** in that case. Afterwards the head stays in direct mode with no regulation. The user must be told that the valve stays shut until restored. Restoring needs a proven path for that head: a remote write of automatic mode where it works, or a battery power-cycle.
 5. **Escalate when heat continues after a verified close.** If the radiator stays hot past its cooldown time after position `0` reads back, suspect incomplete mechanical closure. Causes include the adapter, a sticking pin, the seal or the closing point. Inspect, refit and readapt the head as the manual describes before it goes back to unattended duty.
 
+## Calibration from a year of history
+
+Influx history from 17 December 2025 to 17 December 2026 for the three rooms with a radiator sensor. A commanded start is valve demand rising from 5 % or less to 50 % or more. Many commanded starts warmed nothing, most likely because the boiler was not supplying hot water.
+
+| Room | Commanded starts that warmed the radiator | Radiator +5 °C after the start | Rises of 1.5 °C or more in one report while the valve confirmed demand ≤ 2 % |
+| --- | --- | --- | --- |
+| Living, sensor on the back of the radiator | 45 of 106 | median 16 min, 90 % within 20 min | 16, all in January and February, before the room sensor existed |
+| Bedroom | 66 of 81 | median 7 min, 90 % within 10 min | 54, peaks 35–46 °C, typically about 55 min at 5 °C or more above the room |
+| Office, sensor on the metal | 38 of 57 | median 7.5 min, 90 % within 9 min | none |
+
+A further 11 Living and 37 Bedroom rises happened while the valve sent nothing for 45 minutes, so their demand is unknown. The history comes from the merged Zigbee2MQTT payload, so "demand ≤ 2 %" means the valve never reported opening, not that it was read. The 45-minute rule would have flagged 51 of the 54 Bedroom cases, but only after 45 minutes, near the end of a typical episode. The Living cases cannot be replayed without a room reading.
+
+The Home API therefore adds a fast rule beside the 45-minute one. It raises a warning of kind `rising` when all of these hold:
+
+- the radiator rises by the room's `fast_rise_c` within 11 minutes: 1.5 °C by default, 1.0 °C for Living because of its sensor placement,
+- the radiator is at least 5 °C above the room,
+- the valve's fresh readings say it asks for no heat,
+- there has been no demand above 2 % and no command or change at the valve for 90 minutes.
+
+A target the valve reports changing by itself counts as a change at the valve, because someone turned its knob. The API has no away state, so the rule does not watch more closely when nobody is home.
+
 ## Radiator sensor choice
 
 A Tuya WSD500A placed near a radiator reports every 30 minutes, does not accept reporting configuration and probably measures air near the radiator rather than the metal. The SONOFF SNZB-02 family uses standard ZCL temperature reporting that Zigbee2MQTT can configure. Zigbee2MQTT already holds a saved SNZB-02B temperature reporting rule with a 10 s minimum, a 3,600 s maximum and a 1 °C change. For a radiator, the SNZB-02LD is the best fit. It is the waterproof LCD unit with a 1.5 m DS18B20 probe rated to about 115 °C. Tape the probe to the radiator metal on the far side from the valve, and place the base away from the heat. Its Zigbee2MQTT converter has existed since 2.3.0. [Zigbee2MQTT SNZB-02LD](https://www.zigbee2mqtt.io/devices/SNZB-02LD.html) · [SNZB-02WD/02LD review](https://smarthomescene.com/reviews/sonoff-temperature-and-humidity-snzb-02wd-snzb-02ld-review/)
