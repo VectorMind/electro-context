@@ -14,7 +14,7 @@ Use hookup wire, heat-shrink, a removable connector for the ESP32 5V lead, and a
 
 ## Switch and charging
 
-**Current prototype decision.** Use the new smaller winged switch in series with the battery positive lead. The owner reported apparent power-up when touching the PN532 with the earlier wired EN setup. The observation establishes an intermittent symptom and leaves its cause open. The [winged switch mount](enclosure/switch.md) records the mechanical interface. The EN circuit below documents the first build.
+**Current prototype decision.** Use the new smaller winged switch in series with the battery positive lead. The owner reported apparent power-up when touching the PN532 with the earlier wired EN setup. The observation establishes an intermittent symptom and leaves its cause open. The [winged switch](enclosure/switch.md) records its measurements, and the [V2 box](enclosure/archive/01-v2-box.md#winged-switch-side-mount) its first side mount. The EN circuit below documents the first build.
 
 **Bench incident, 2026-12-14.** The owner reported flickering when touching the slide switch in OFF and smoke from the charger board after two switch cycles. The photo shows the switch harness at the charger header. It does not establish solder-joint condition, pad continuity or whether USB was connected during the incident. Retire this charger board from powered testing and keep the battery disconnected from it. Root cause remains open. The EN circuit below and the diagram document the first build. Use a replacement charger and a verified battery-positive cutoff for the next battery-powered build after checking the harness.
 
@@ -61,7 +61,7 @@ Leave the charger `BAT` breakout pad unused in the harness. It remains live with
 
 ## Board and battery placement
 
-See the [current enclosure layout](enclosure/README.md) and [hardware measurements](enclosure/measurements.md).
+See the [V2 box layout](enclosure/archive/01-v2-box.md), the [whale enclosure](enclosure/README.md) and [hardware measurements](enclosure/measurements.md).
 
 - Face the ESP32 USB toward the interior and its antenna end toward a clear outer edge. Keep the antenna away from the pouch, other boards and wiring. Leave room to unplug the ESP32 5V feed before plugging in service USB. [SuperMini reference schematic](https://dl.artronshop.co.th/ESP32-C3%20SuperMini%20datasheet.pdf) · [Espressif antenna placement guidance](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c3/pcb-layout-design.html)
 - Keep solder joints, screws and board weight clear of the pouch. Run the short I²C bundle off the PN532 edge across the coil trace at roughly 90°, and keep the charger and power wiring out of the coil footprint. [Elechouse module manual](https://www.elechouse.com/elechouse/images/product/PN532_module_V3/PN532_%20Manual_V3.pdf)

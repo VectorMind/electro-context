@@ -2,7 +2,7 @@
 
 Build a battery-powered NFC reader around the pictured 2000 mAh pack, charger/5 V boost, ESP32-C3, PN532 and slide switch. Use the [V2 working record](../../../../projects/nfc-reader/version-2.md) at the bench. Inputs are the owner's 2026-12-14 component photo, the V1 hardware measurements, the supplier references linked in the working record and the BLE firmware checkout.
 
-Expose only the charger USB-C. The owner chose the compact stack for the first mechanical fit. Use the [current enclosure layout](../../../../projects/nfc-reader/enclosure/README.md). Compare the battery under the PN532 with the battery beside it before fixing the full enclosure layout.
+Expose only the charger USB-C. The owner chose the compact stack for the first mechanical fit. Use the [current enclosure layout](../../../../projects/nfc-reader/enclosure/archive/01-v2-box.md). Compare the battery under the PN532 with the battery beside it before fixing the full enclosure layout.
 
 ## Exit checks
 

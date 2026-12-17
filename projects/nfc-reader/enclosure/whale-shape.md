@@ -1,8 +1,8 @@
 # Whale outer shape study
 
-**2026-12-16 · Outer shape accepted with the sketch tail.** This study models only the outer skin: the teal top with its tail as one part, and the white belly. The tail attempts that led here are in the [archive](whale-shape-archive.md). The inside continues in the [inside design](whale-inside.md).
+**2026-12-17 · Accepted.** The outer skin of the whale: the teal top with its tail as one part, a flat tap face with a bubble ring, and the white belly. Earlier attempts are in the [archive](archive/README.md). The inside is in the [inside design](whale-inside.md).
 
-![Three-quarter render of a teal whale with a domed top, a raised tail in one piece with the top, a white belly band, painted eye, smile and blush, a spout mark on top and USB-C in the white band at the head.](../assets/enclosure/whale-shape-hero.png)
+![Three-quarter render of a teal whale with a domed top, a raised tail in one piece with the top, a white belly band, painted eye, smile and blush, a flat top with a ring of bubbles and USB-C in the white band at the head.](../assets/enclosure/whale-shape-hero.png)
 
 ## Shape
 
@@ -10,29 +10,29 @@
 
 | Feature | Study value |
 | --- | --- |
-| Overall | **110 × 72 × 44 mm** including the tail. The dome is **33 mm** high. |
-| Body | A rounded dome with a blunt head that narrows toward the tail. It is widest at the seam. |
-| Tail | Part of the teal top, copied from the sketch. A short thick stock blends into the back, and two broad round flukes spread almost level in a **16°** V, about **49 mm** across. |
+| Overall | **110 × 72 × 44 mm** including the tail. The dome is **31 mm** high, with a flat top about 53 × 40 mm. |
+| Body | A rounded dome, flat on top, with a blunt head that narrows toward the tail. It is widest at the seam. |
+| Tail | Part of the teal top. A short thick stock blends into the back, and two broad round flukes spread almost level in a **16°** V, about **49 mm** across. |
 | Belly | A white band that drops straight down from the seam. A small chamfer at the table edge stays steeper than 45°. |
-| Seam | A flat plane, tilted slightly: about **11.5 mm** high at the chin, falling toward the tail. |
-| Face and mark | Eye, smile, blush and the spout mark are painted in the render only, to judge placement. They are not modelled yet. |
+| Seam | Level, at **9.5 mm**. |
+| Face and mark | Eye, smile, blush and the bubble-ring tag mark are painted in the render only, to judge placement. They are not modelled yet. |
 
-![Top view: the dome with the spout mark near the middle and the tail flukes at the back.](../assets/enclosure/whale-shape-top.png)
+![Top view: the flat top with the bubble ring around the tap area and the tail flukes at the back.](../assets/enclosure/whale-shape-top.png)
 
 ## How the tail stays in one part
 
 The tail cannot rise above the tap face if the top prints tap-face down. In this study the top prints **rim down** instead:
 
-- The seam is a flat plane, so the rim sits flat on the bed. The part is tilted by about 2.6°, which the slicer handles.
+- The seam is level, so the rim sits flat on the bed.
 - The seam runs at the widest point of the body. Above the bed, the dome curves inward, so its outside needs no support.
-- The stock leans back gently. The flukes spread almost level, so their undersides overhang, which the owner accepted for the sketch look.
+- The stock leans back gently. The flukes spread almost level, so their undersides overhang, which the owner accepted for the look.
 
-![Overhang map: the top part as printed rim down and the belly as printed floor down. Red marks faces past 45°, orange 35–45°.](../assets/enclosure/whale-shape-overhang.png)
+![Overhang map from four sides, the top as printed rim down and the belly floor down. Red marks faces past 45° under the fluke lobes and at the belly's bottom edge toward the tail, orange 35–45°.](../assets/enclosure/whale-shape-overhang.png)
 
 | Part | Faces past 45° | Where |
 | --- | --- | --- |
-| Teal top with tail | **90 mm²** of 11 300 mm² | Under the fluke lobes, outside. A small support or tree handles it. |
-| White belly | **116 mm²** of 7 800 mm² | Short lengths of the bottom edge chamfer toward the tail. Steepening the chamfer there removes them. |
+| Teal top with tail | **99 mm²** of 11 250 mm² | Under the fluke lobes, outside. A small support or tree handles it. |
+| White belly | **127 mm²** of 7 840 mm² | Short lengths of the bottom edge chamfer toward the tail. Steepening the chamfer there removes them. |
 
 These numbers come from the mesh of this study. They cover the outside only.
 
@@ -42,7 +42,13 @@ These numbers come from the mesh of this study. They cover the outside only.
 
 The seam is **level**, at **9.5 mm**, so the blue top's rim lies flat on the bed. The blue top prints rim down, smooth side up. The white belly prints floor down, so its floor is not a ceiling. The [inside design](whale-inside.md) has the parts and their supports.
 
-The first shape had a seam rising **2.6°** toward the chin, with an **11.5 mm** belly band there. It was dropped to keep the rim flat on the bed.
+## Flat top and tag mark
+
+**Flat.** The dome top is cut level at **z = 31**, which gives a flat about **53 × 40 mm** (17 cm²), about the size of the reader board (42.8 × 40.6). The edge is softened over about 0.5 mm. The reader top sits about **11 mm** below it.
+
+**Tag mark.** A ring of sixteen bubbles on an oval round the tap area, growing in size round the ring. It is painted in the render only.
+
+`params.json` holds `flat_top: 31` and `mark: bubbles`.
 
 ## Open questions
 

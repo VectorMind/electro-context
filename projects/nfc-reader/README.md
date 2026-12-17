@@ -6,7 +6,7 @@ The [Manta tag-to-sound concepts](audio-concept.md) compare four ways to connect
 
 The [V2 battery prototype](version-2.md) tracks the charger and switch wiring, board placement and bench measurements.
 
-The [V2 enclosure folder](enclosure/README.md) contains the current two-part layout, hardware dimensions and winged switch mount.
+The [V2 enclosure folder](enclosure/README.md) contains the whale enclosure, hardware dimensions and switch measurements. The first two-part box is in its [archive](enclosure/archive/01-v2-box.md).
 
 The [Manta melody library](melodies/README.md) records the instrumental versions, source scores and how to revise an arrangement.
 

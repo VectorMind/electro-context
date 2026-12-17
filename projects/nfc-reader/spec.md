@@ -67,7 +67,7 @@ The owner reports working Jewel detection. The firmware implementation record co
 
 ## V2 battery prototype
 
-V2 uses a 2000 mAh single-cell battery, a USB-C charger with a 5 V boost, and a displayless ESP32-C3 SuperMini. The PN532 uses hardware I²C on GPIO4 SDA and GPIO3 SCL at 100 kHz and address `0x24`. Expose only the charger USB-C and keep the ESP32 USB-C inside for bench service. Measure the soldered harness, NFC read performance and battery current before designing the enclosure. See the [V2 working record](version-2.md) for wiring and placement.
+V2 uses a 2000 mAh single-cell battery, a USB-C charger with a 5 V boost, and a displayless ESP32-C3 SuperMini. The PN532 uses hardware I²C on GPIO4 SDA and GPIO3 SCL at 100 kHz and address `0x24`. Expose only the charger USB-C and keep the ESP32 USB-C inside for bench service. Measure the soldered harness, NFC read performance and battery current before designing the enclosure. See the [V2 working record](version-2.md) for wiring and placement. The enclosure shows the PN532 power LED through a Ø3 mm light channel that stops 1 mm under the outer surface of the top. [Light channel](enclosure/whale-inside.md#light-channel)
 
 ## ESP32-S2 Cucumber reference
 
