@@ -2,6 +2,7 @@
 
 | Packet | Owner | Next action |
 | --- | --- | --- |
+| [Home 3D revival on Silent](2026-12/17/home-3d-revival/plan.md) | Home Automation | Operator click and dim checks on http://10.0.0.91:8093/, then the home geometry file |
 | [Office PC button](2026-12/16/pc-button/plan.md) | Home Automation | Trace the missed physical presses and verify automatic cutoff during a coordinated PC shutdown |
 | [Retro curve phone trial](2026-12/15/retro-curve/plan.md) | Home Automation and Home Console | Add the confirmed dimmer curve and verify the updated launcher APK on the Galaxy |
 | [Office retro light recovery](2026-12/15/retro-light/plan.md) | Home Automation and ESP32 firmware | Verify STM32 UART status and map channels to lamps after the Atom's successful DNS reflash |
