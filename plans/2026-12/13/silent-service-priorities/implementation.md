@@ -1,5 +1,7 @@
 Status: Open
 
+Reopened 2026-12-17 and narrowed to the user service cutover. The CPU weight trial is dropped. The earlier closing note said the heap failures predate the 2.14.4 migration, and none have recurred.
+
 ## Baseline on 2026-12-13
 
 Silent had four logical CPUs, 4.2 GiB available memory, and 132 GiB free on the root filesystem. InfluxDB reported 7.28 GB of shard data and 36 MB of WAL data. A 30-second systemd cgroup sample measured 15.49% of one logical CPU for Zigbee2MQTT, 11.71% for InfluxDB, 0.10% for Hue automation, and 0.78% for Mosquitto. The 60-second CPU pressure reading was 1.88%, and memory and I/O pressure were zero in the baseline snapshot.

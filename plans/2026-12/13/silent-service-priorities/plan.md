@@ -1,13 +1,24 @@
-# Silent service responsiveness and priorities
+# Silent user service cutover
 
-Opened 2026-12-13. Establish the baseline for adding Home history and try giving Zigbee2MQTT and Hue automation more CPU time when services compete. Home Automation owns the deployment.
+Opened 2026-12-13 as a service priority study. Reopened 2026-12-17 and narrowed to moving the remaining Home Automation app services from Silent's system manager to the `wass` user manager, so they can be restarted and deployed without sudo. Home Automation owns the deployment.
 
-Start with runtime CPU weights of 300 for `zigbee2mqtt.service` and `hue.service`, 50 for `influxdb.service`, and the default 100 for other services. Silent uses cgroup v2. These weights apply to sibling services under contention. InfluxDB shares its process across writes, queries and maintenance, so lowering its weight affects all three. Keep I/O settings at baseline while observed pressure is low and verify history requests and ingest alongside control responsiveness.
+## Scope
 
-Investigate Zigbee2MQTT's Node heap failures separately. Record process and heap growth between restarts and compare it with extension activity before changing the heap limit.
+Move PC Power, Bathroom, Heat Cut, Watchbots and Astro, one unit at a time, with the staged units and the [cutover script](move-home-service-to-user.sh). The [cutover record](user-service-cutover.md) gives the staging location on Silent, the checks the script runs and its rollback. Each move needs one privileged `systemctl disable --now` of the system unit, and `enable --now` on rollback. Ask for consent before each one, following the repo's privileged host rules.
 
-Before adding lighting history, estimate daily change counts from the existing observation feeds, use stable device identifiers, and account for retention. The first storage slice would record state and brightness changes rather than polling every light at a fixed interval.
+On 2026-12-17 all five still ran under the system manager, and the staged files were still in `~/.local/share/home-automation-user-cutover.X65zEC/` on Silent. Zigbee2MQTT's post-upgrade observation window, which held the cutover back, ended on December 15.
 
-Exit when the owner has measured before and after the runtime trial, checked control responsiveness during ordinary history activity, and decided which weights to retain. Measure end-to-end control with an agreed light or sensor action.
+## Out of scope
 
-[Owner handoff](handoff.md) · [Baseline and status](implementation.md)
+- The CPU weight trial is dropped. No weights were ever applied, and Hue already runs at real-time FIFO priority 90.
+- Hue and Zigbee2MQTT stay on the system manager. Hue would lose its real-time priority under the user manager. Zigbee2MQTT can move later in its own packet.
+- The Zigbee2MQTT heap failures predate the 2.14.4 migration and have not recurred. Reopen a separate packet if they return.
+
+## Exit checks
+
+- Each of the five units runs under `systemctl --user` as `wass`, is enabled there, and its system instance is disabled.
+- Each passes the script's owner check and its MQTT connection or Astro HTTP check after the move.
+- Heat Cut is down only briefly, and one physical window open-and-close cycle is confirmed after its move.
+- The Services dashboard and the Home Automation repository's unit files match the new placement.
+
+[Baseline and history](implementation.md)
