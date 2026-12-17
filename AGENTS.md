@@ -8,6 +8,10 @@ Resolve machine paths using [config/README.md](config/README.md). Keep original 
 
 Leave Git history changes, flashing and publication to tasks that explicitly call for them.
 
+## Diagrams
+
+Draw diagrams as hand-written SVG files stored next to the document, and reference them as images with descriptive alt text. Do not use Mermaid. Lay out components deliberately: group them into bands or columns that follow the flow, keep connections from crossing, and leave room for labels. Use flat fills with no gradients, a light background of its own so the diagram stays readable on dark pages, and system fonts at 12 px or larger. Render the SVG to PNG and check it before committing. [The home-automation system overview](projects/home-automation/system-overview.svg) shows the house style.
+
 ## Privileged host operations
 
 Before any sudo action on a shared host, tell the user which host and command need elevation, what will change, the expected service impact, and how to roll it back. Wait for explicit consent for that action. A request to investigate or prepare a change authorizes read-only checks and preparation. Use `sudo -n` with an administrator-managed command allowlist when available. Keep passwords and private keys out of this repo, tool inputs, and chat.
