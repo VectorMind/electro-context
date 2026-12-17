@@ -24,6 +24,12 @@ Measured on 2026-12-17 from Windows:
 - Headless Edge render (Playwright, SwiftShader): model loaded from the `MainCamera` view with no page errors; Hallway Entrance 1–2 and Kitchen lit, living room and bedroom lights dark, matching `/state`; living room heater tinted at 13 % demand; floors tinted; gateway models hidden.
 - Dashboard at http://10.0.0.91/ serves the `http://10.0.0.91:8093/` link, and the target answers 200.
 
+### Fix: blank viewer when opened from the dashboard (b0b0777)
+
+The operator reported that the direct link worked, but opening it from the dashboard showed every light black and the Hue and MQTT gateway models visible. `main.js` imported `home_api_app.js` lazily after starting the model load. A cached model then announced `three_list` before the client listened, so no light, heater or hide event was applied. `main.js` now imports the client statically and starts it before `home.init()`. The script query is bumped to `v=home-api-2`. Deployed with `serve/deploy-silent.sh` and pushed on `home-api`.
+
+Measured with Playwright and Edge in one browser context: clicking the dashboard's Home 3D card first with an empty cache, then with the model cached, both showed the gateway models hidden and 3 of 19 model lights lit (Kitchen, Entrance White 1–2). This matched `/state`. `Bathroom main` reads on in `/state` but its model bulb stayed dark. Not yet investigated.
+
 Unverified: a real light toggle and dimming from a click (left to the operator so no light switched during testing), touch on a phone, and behavior after an API restart (EventSource reconnects by browser default).
 
 ## Known gaps
