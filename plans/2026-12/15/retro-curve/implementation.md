@@ -1,4 +1,6 @@
-Status: Open
+Status: Closed
+
+Closed 2026-12-17: working on the Galaxy with 0.8.5. Reopen on demand.
 
 # Retro light curve phone trial
 

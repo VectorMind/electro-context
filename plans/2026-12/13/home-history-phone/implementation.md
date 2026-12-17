@@ -1,4 +1,6 @@
-Status: Open
+Status: Closed
+
+Closed 2026-12-17: Level 1 timeline deployed in 0.8.15 and shown on live data. The timed transition check is verification only.
 
 The selected HTML fixture in the Home Automation project cache now presents humidity above red temperature, then heating demand, then blue opening tracks. The opening summary expands to the contact report. The optional `?phone` query shows only the selected layout at phone width.
 

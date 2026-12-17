@@ -1,4 +1,6 @@
-Status: Open
+Status: Closed
+
+Closed 2026-12-17: deployed in 0.8.0. Later builds show live open and closed contact states.
 
 The design and heat-cut contact mapping were selected on 2026-12-12.
 

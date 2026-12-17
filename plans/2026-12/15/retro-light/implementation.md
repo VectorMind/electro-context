@@ -1,4 +1,6 @@
-Status: Open
+Status: Closed
+
+Closed 2026-12-17: MQTT-to-UART command and STM32 readback verified. Reopen on demand.
 
 # Office retro light recovery record
 

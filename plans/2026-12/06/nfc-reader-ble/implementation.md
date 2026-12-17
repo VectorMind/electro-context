@@ -1,3 +1,7 @@
+Status: Closed
+
+Closed 2026-12-17: implemented and BLE scans verified on the A13. The USB transport belongs to the deprecated V1 reader, and V2 continues on BLE in nfc-reader-v2.
+
 # USB and BLE implementation
 
 **Implementation** Done for the firmware and Android prototype. **Validation** Partial, both firmware environments and the Android debug APK build, Android JVM tests pass, and the app cold-launches on the A13. **Deployment** Owner reported flashing the ESP32. The APK upgrade succeeded over ADB on the A13.

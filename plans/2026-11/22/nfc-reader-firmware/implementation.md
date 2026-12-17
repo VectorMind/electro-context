@@ -1,3 +1,7 @@
+Status: Closed
+
+Closed 2026-12-17: the V1 C3 OLED bench checks are dropped with the deprecated V1 reader. V2 bring-up continues in nfc-reader-v2.
+
 # NFC reader integration record
 
 ## Current C3 I²C and Jewel configuration

@@ -1,4 +1,6 @@
-Status: Open
+Status: Closed
+
+Closed 2026-12-17: the ON-only rule is deployed and replay-verified. The remaining physical press and shutdown checks need no code change. Reopen if presses go missing again.
 
 Read-only inspection of Silent on Dec 16, 2026. All times below are CET. `pc_power.service` has run since Dec 14 at 14:01:51. Its on-disk `pc.js` matched the local Home Automation checkout SHA-256 `7db4f2bc90c8063097e70733121d9610f8f060d2d3051b7b3a5d157b1f984420`. The process launched `/home/wass/raspi/js/pc_control/pc.js`. The handler toggles the relay by its last reported state. Its manual OFF branch has no PC power check.
 

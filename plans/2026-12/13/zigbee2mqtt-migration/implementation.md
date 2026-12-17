@@ -1,4 +1,6 @@
-Status: Open
+Status: Closed
+
+Closed 2026-12-17: running on 2.14.4 with about 216 MB process memory against 1.48 GiB before. Remaining physical and soak checks need no code change.
 
 On 2026-12-13, read the running version from `lzig/bridge/info` and the installation manifest. Silent runs Zigbee2MQTT 1.37.1 at `cda867a3` in `/opt/zigbee2mqtt`, Node 20.11.0, and pnpm 8.14.1. The coordinator reports `zStack3x0` with firmware revision `20210708`. The current checkout modifies `data/configuration.yaml`. The coordinator backup, device database and cache exist. Only field names and file presence were inspected for the private configuration.
 

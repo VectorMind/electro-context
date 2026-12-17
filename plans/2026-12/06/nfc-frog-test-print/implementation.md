@@ -1,3 +1,7 @@
+Status: Closed
+
+Closed 2026-12-17: models are sliced and ready. Printing and tap checks need no code change.
+
 # NFC frog test-print implementation
 
 The CAD model scales the lily pad to 45 mm, thickens it by 0.7 mm, joins the source shells and applies a build123d pocket cutter. The editable source and rebuild instructions are in `model-projects/nfc-reader/prototypes/nfc-frog`. The device Drive home contains both STLs under `NFC frog test print`.

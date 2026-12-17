@@ -1,3 +1,7 @@
+Status: Closed
+
+Closed 2026-12-17: SQLite and file-by-file sync deployed and verified on the A13. The offline tap check is verification only.
+
 # SQLite and file-by-file playback deployment
 
 Deployed to `silent` and the connected Samsung A13 on 2026-12-06. The Media Library remains available at `http://10.0.0.91:4322/`. The user systemd app service is enabled at boot and uses the existing rclone Drive mount.

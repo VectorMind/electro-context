@@ -1,3 +1,7 @@
+Status: Closed
+
+Closed 2026-12-17: superseded by the deployed SQLite and file-by-file sync in nfc-reader-library-files.
+
 # Integration observations
 
 The first owner export on 2026-12-05 contained two eight-digit UIDs with repeated observations. The owner reported presenting five tags. Reading the phone's SQLite register over the debug connection confirmed the same two UIDs. Keep the original export in the Audio Context Drive library.

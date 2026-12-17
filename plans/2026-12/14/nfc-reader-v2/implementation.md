@@ -1,4 +1,6 @@
-Status: Open
+Status: Closed
+
+Closed 2026-12-17 at the owner's request. The enclosure is ready to print. Remaining bench and fit checks need no code change. Reopen on demand.
 
 # NFC reader V2 implementation
 

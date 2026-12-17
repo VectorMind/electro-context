@@ -1,4 +1,6 @@
-Status: Open
+Status: Closed
+
+Closed 2026-12-17: Balcony left reported a real contact change on 2026-12-17 16:27. Remaining spare and follow-up tests are physical checks with no code change.
 
 # Balcony window contact investigation record
 

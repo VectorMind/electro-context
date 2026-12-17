@@ -1,6 +1,6 @@
 # NFC reader firmware bring-up
 
-**Owner** ESP32 firmware workspace. **State** Open for final C3 bench verification.
+**Owner** ESP32 firmware workspace. **State** Closed 2026-12-17 with the deprecated V1 reader.
 
 The owner selected WhizTags Topaz 512 and confirmed Jewel detection. The default `esp32c3` build uses the PN532 on hardware I²C with separate software I²C for the OLED. The current Jewel-only configuration starts scans back-to-back and debounces removal for 250 ms. The [device specification](../../../../projects/nfc-reader/spec.md#selected-interface) owns the electrical interface. The [implementation record](implementation.md) separates build results and physical observations.
 

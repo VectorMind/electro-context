@@ -1,4 +1,6 @@
-Status: Open
+Status: Closed
+
+Closed 2026-12-17: inventory complete. Report-only monitoring is implemented through telemetry-policy.yaml and Health. Remaining reachability and configuration checks are verification only.
 
 On 2026-12-13, inspected the Reporting widgets served by Zigbee2MQTT and the retained `lzig/bridge/devices` registry, plus the installed 26.139.0 converter definitions. Compared the saved attributes with direct receive events covering 11:27:12–15:18:00 CET, across both rotations of Silent's post-cutover log. The [inventory](../../../../projects/home-automation/zigbee-reporting-inventory.md) records the version, endpoint evidence and cadence results. The labelling of endpoint capability is based on saved rules, device descriptors, converter sources and received traffic. No on-air configuration read-back or writes were issued during the assessment.
 

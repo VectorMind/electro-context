@@ -1,3 +1,7 @@
+Status: Closed
+
+Closed 2026-12-17: humidity, compact cards, valve recovery, force close and Restore Auto are deployed. Tablet and next-incident checks are verification only. Window setback continues in window-heating-protection and guided device recovery in home-device-health.
+
 # Heating panel implementation
 
 The Home Automation and Home Console source changes are in their owning checkouts. The backend adds `humidityPct` to the room snapshot and existing snapshot stream. It validates the range and records humidity from the configured ambient topic. Android has an optional decoder so it can still display rooms served by the older API.
