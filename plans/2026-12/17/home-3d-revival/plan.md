@@ -8,14 +8,14 @@ Silent serves the viewer at http://10.0.0.91:8093/, linked from the [Silent dash
 
 ## Inputs
 
-- Viewer `home-api` branch: model `3d_models/home.gltf` (Blender custom properties in glTF `extras`), Home API client `src/home_api_app.js`, server and unit under `serve/`.
+- Viewer `main` branch: model `3d_models/home.gltf` (Blender custom properties in glTF `extras`), Home API client `src/home_api_app.js`, server and unit under `serve/`.
 - Home API on Silent at `127.0.0.1:8077`: `/state`, `/events` (SSE), `/lighting/commands`. Lighting writes are enabled; the API accepts requests with no `Origin` or with its configured HTTPS origin.
 
 ## Decisions
 
 | Decision | State |
 | --- | --- |
-| Keep `master` on the original browser clients because it feeds the public GitHub Pages demo; Silent runs the `home-api` branch | Closed |
+| The Home API viewer is the main line: `home-api` was fast-forwarded into `main` (renamed from `master`) on 2026-12-17. The public GitHub Pages demo cannot reach a Home API, so it shows the model without live state once Pages serves `main` | Closed |
 | Serve from a `wass` user service (`home-3d.service`, port 8093) that also proxies the API routes the viewer uses, so the browser stays same-origin and the Home API is unchanged | Closed |
 | Forward only `GET` state, events, command status and `POST` lighting commands. Refuse commands whose `Origin` is not the viewer's own | Closed |
 | Load `home.gltf` rather than `home_s.gltf`: only `home.gltf` tags the light groups and carries the `MainCamera` view. It lacks the retired UWB tag | Closed |

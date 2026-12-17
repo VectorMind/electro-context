@@ -43,7 +43,7 @@ Home history and Wear OS share the same test handset. Use the exclusive test lea
 
 ## Home 3D
 
-Silent serves the Home 3D viewer at http://10.0.0.91:8093/, linked from the [Web apps dashboard](http://10.0.0.91/). The `wass` user service `home-3d.service` serves the viewer's `home-api` branch and forwards the state, event stream and lighting commands to the Home API on the same origin. The browser needs no Hue bridge pairing or MQTT broker. Lights show and switch through the Home API. Heaters are coloured by valve demand and floors by room temperature. [Revival plan and gaps](../../plans/2026-12/17/home-3d-revival/plan.md)
+Silent serves the Home 3D viewer at http://10.0.0.91:8093/, linked from the [Web apps dashboard](http://10.0.0.91/). The `wass` user service `home-3d.service` serves the viewer's `main` branch and forwards the state, event stream and lighting commands to the Home API on the same origin. The browser needs no Hue bridge pairing or MQTT broker. Lights show and switch through the Home API. Heaters are coloured by valve demand and floors by room temperature. [Revival plan and gaps](../../plans/2026-12/17/home-3d-revival/plan.md)
 
 The viewer repository holds the editable Blender model at `3d_models/home.blend` and the exported model at `3d_models/home.gltf`. Its `master` branch keeps the original browser Hue and MQTT clients for the [public GitHub Pages demo](https://homesmartmesh.github.io/smart_home_3d_webapp/). [Model sources](https://github.com/HomeSmartMesh/smart_home_3d_webapp/tree/master/3d_models) · [Silent deployment](https://github.com/HomeSmartMesh/smart_home_3d_webapp/tree/home-api/serve)
 

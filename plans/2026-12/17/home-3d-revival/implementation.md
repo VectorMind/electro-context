@@ -4,7 +4,7 @@ Status: Open
 
 ## 2026-12-17 deployment
 
-Viewer repository `HomeSmartMesh/smart_home_3d_webapp`, branch `home-api`: [2deb82d](https://github.com/HomeSmartMesh/smart_home_3d_webapp/commit/2deb82d) (code, server, unit, deploy script) and [9e0158b](https://github.com/HomeSmartMesh/smart_home_3d_webapp/commit/9e0158b) (ignore bytecode only). `master` is unchanged.
+Viewer repository `HomeSmartMesh/smart_home_3d_webapp`, originally on branch `home-api`, now on `main`: [2deb82d](https://github.com/HomeSmartMesh/smart_home_3d_webapp/commit/2deb82d) (code, server, unit, deploy script) and [9e0158b](https://github.com/HomeSmartMesh/smart_home_3d_webapp/commit/9e0158b) (ignore bytecode only). On 2026-12-17 `home-api` was fast-forwarded into a new `main` branch (renamed from `master`, head `b0b0777`). `origin/master` still points at `ad5ac0e` until the operator switches the GitHub default branch and the Pages source.
 
 - `src/home_api_app.js` replaces `hue_app.js` and `mqtt_app.js` in the default path. It opens `EventSource /api/home/v1/events` and re-emits API lights as the Hue-shaped `hue_all_lights` and `hue_light_state` events that `home_app.js` already renders (on, brightness ×2.55, `available` as reachable). Model lights match API lights by name, ignoring case. A model light group maps to the API group with exactly its lights, otherwise to the room holding them. Click toggles `on` (any light on → off). Hold-and-slide sends `brightness` 1–100 or `on: false` at zero, one command at a time, latest value first. Heaters take `sqrt(valveDemandPct/100)` through the `config.js` topic → heating room map. Floors take `(temperatureC − 15)/28` through the floor object → climate room map. The `Hue` and `MQTT` gateway models are hidden.
 - `config.js`: `home_api` section added, `hue.enabled` and `mqtt.enabled` false, model `home.gltf`. `main.js` imports the legacy clients only when enabled.
@@ -26,7 +26,7 @@ Measured on 2026-12-17 from Windows:
 
 ### Fix: blank viewer when opened from the dashboard (b0b0777)
 
-The operator reported that the direct link worked, but opening it from the dashboard showed every light black and the Hue and MQTT gateway models visible. `main.js` imported `home_api_app.js` lazily after starting the model load. A cached model then announced `three_list` before the client listened, so no light, heater or hide event was applied. `main.js` now imports the client statically and starts it before `home.init()`. The script query is bumped to `v=home-api-2`. Deployed with `serve/deploy-silent.sh` and pushed on `home-api`.
+The operator reported that the direct link worked, but opening it from the dashboard showed every light black and the Hue and MQTT gateway models visible. `main.js` imported `home_api_app.js` lazily after starting the model load. A cached model then announced `three_list` before the client listened, so no light, heater or hide event was applied. `main.js` now imports the client statically and starts it before `home.init()`. The script query is bumped to `v=home-api-2`. Deployed with `serve/deploy-silent.sh` and pushed on `home-api`, now part of `main`.
 
 Measured with Playwright and Edge in one browser context: clicking the dashboard's Home 3D card first with an empty cache, then with the model cached, both showed the gateway models hidden and 3 of 19 model lights lit (Kitchen, Entrance White 1–2). This matched `/state`. `Bathroom main` reads on in `/state` but its model bulb stayed dark. Not yet investigated.
 
