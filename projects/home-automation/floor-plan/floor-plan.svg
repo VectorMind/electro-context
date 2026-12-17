@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="600" viewBox="0 0 1020 600" role="img" aria-labelledby="title description">
+  <title id="title">Flat floor plan measured by the robot vacuum</title>
+  <desc id="description">Plan view in the Home 3D viewer orientation. Kitchen and hallway along the top, bedroom top right, living room bottom left with the balcony beyond it, WC and bathroom in the middle, corridor and office on the right. Each room shows its robot-measured inner size with the 3D model size in brackets.</desc>
+  <rect x="1" y="1" width="1018" height="598" rx="18" fill="#f3f5ef" stroke="#d7dfd7"/>
+
+  <!-- walls: one dark slab, rooms cut out of it; scale 60 px per metre, origin x 207 y 90 -->
+  <rect x="188" y="72" width="780" height="444" fill="#5d6b62"/>
+
+  <!-- balcony (model only) -->
+  <rect x="50" y="259" width="138" height="222" fill="#e8eee4" stroke="#9aa99e" stroke-dasharray="6 4"/>
+
+  <g fill="#ffffff">
+    <rect x="207" y="90" width="224" height="139"/>   <!-- kitchen 0..3.73 x 0..2.32 -->
+    <rect x="437" y="90" width="274" height="125"/>   <!-- hallway 3.83..8.39 x 0..2.08 -->
+    <rect x="656" y="215" width="55" height="144"/>   <!-- corridor 7.48..8.39 x 2.08..4.49 -->
+    <rect x="207" y="235" width="310" height="263"/>  <!-- living 0..5.17 x 2.42..6.80 -->
+    <rect x="732" y="95" width="217" height="156"/>   <!-- bedroom 8.75..12.36 x 0.09..2.69 -->
+    <rect x="732" y="258" width="217" height="239"/>  <!-- office 8.75..12.36 x 2.80..6.78 -->
+    <!-- openings the robot passed or looked through -->
+    <rect x="430" y="99" width="8" height="72"/>      <!-- kitchen - hallway -->
+    <rect x="443" y="214" width="49" height="22"/>    <!-- hallway - living -->
+    <rect x="710" y="135" width="23" height="44"/>    <!-- hallway - bedroom -->
+    <rect x="710" y="312" width="23" height="44"/>    <!-- corridor - office -->
+    <rect x="437" y="71" width="132" height="20"/>    <!-- front door region -->
+  </g>
+
+  <!-- kitchen counters the robot cannot see under -->
+  <rect x="207" y="186" width="224" height="43" fill="#ece6d3"/>
+  <!-- WC and bathroom: not mapped, drawn from the model -->
+  <path d="M523 221H652V364H711V498H523Z" fill="#e6e9e2"/>
+  <g fill="none" stroke="#7b8b80" stroke-width="1.4" stroke-dasharray="6 4">
+    <rect x="535" y="253" width="115" height="81"/>
+    <rect x="535" y="366" width="176" height="132"/>
+  </g>
+  <!-- living room window bay strip from the model -->
+  <path d="M248 235V498" stroke="#9aa99e" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+  <!-- overall dimensions -->
+  <g stroke="#405b4c" stroke-width="1.2">
+    <path d="M207 44H949 M207 38V50 M949 38V50"/>
+    <path d="M990 90V498 M984 90H996 M984 498H996"/>
+  </g>
+
+  <g font-family="system-ui, 'Segoe UI', sans-serif" fill="#182c23">
+    <text x="578" y="40" font-size="14" text-anchor="middle" font-weight="600">12.36 m inner width (model 12.11)</text>
+    <text x="1004" y="294" font-size="14" text-anchor="middle" font-weight="600" transform="rotate(-90 1004 294)">6.80 m (model 6.81)</text>
+    <text x="503" y="66" font-size="12" text-anchor="middle" fill="#405b4c">front door, open in the scan</text>
+
+    <g font-size="15" font-weight="650" text-anchor="middle">
+      <text x="319" y="128">Kitchen</text>
+      <text x="574" y="140">Hallway</text>
+      <text x="840" y="160">Bedroom</text>
+      <text x="380" y="352">Living room</text>
+      <text x="840" y="365">Office</text>
+      <text x="592" y="290">WC</text>
+      <text x="623" y="420">Bathroom</text>
+      <text x="119" y="355">Balcony</text>
+    </g>
+    <g font-size="13" text-anchor="middle" fill="#182c23">
+      <text x="319" y="148">3.76 × 2.32</text>
+      <text x="574" y="160">4.59 × 2.08</text>
+      <text x="840" y="180">3.61 × 2.60</text>
+      <text x="380" y="372">5.17 × 4.38</text>
+      <text x="840" y="385">3.61 × 3.98</text>
+      <text x="683" y="270" transform="rotate(-90 683 270)">Corridor 0.90 × 2.27</text>
+    </g>
+    <g font-size="12" text-anchor="middle" fill="#56705f">
+      <text x="319" y="165">(3.61 × 2.23)</text>
+      <text x="574" y="177">(4.47 × 2.23)</text>
+      <text x="840" y="197">(3.60 × 2.85)</text>
+      <text x="380" y="389">(5.30 × 4.48)</text>
+      <text x="840" y="402">(3.60 × 3.85)</text>
+      <text x="592" y="307">(1.71 × 1.35)</text>
+      <text x="623" y="437">(2.71 × 2.10)</text>
+      <text x="119" y="372">(2.30 × 3.70)</text>
+      <text x="319" y="212">counters</text>
+      <text x="587" y="236">block 2.21 (1.96) wide</text>
+    </g>
+
+    <!-- legend and scale -->
+    <g font-size="13" fill="#405b4c">
+      <text x="50" y="540">Inner sizes in metres, width × depth, from the robot map (5 cm cells, ±0.07 m a span).</text>
+      <text x="50" y="560">Brackets: 3D model. WC and bathroom were closed during the scan, so they are drawn from the model.</text>
+      <text x="50" y="580">Same orientation as the Home 3D viewer. Openings show where the robot passed or saw through.</text>
+    </g>
+    <g stroke="#405b4c" stroke-width="1.6">
+      <path d="M829 548H949 M829 542V554 M889 545V551 M949 542V554"/>
+    </g>
+    <g font-size="12" text-anchor="middle" fill="#405b4c">
+      <text x="829" y="572">0</text>
+      <text x="889" y="572">1</text>
+      <text x="949" y="572">2 m</text>
+    </g>
+  </g>
+</svg>

@@ -47,3 +47,4 @@ Silent serves the Home 3D viewer at http://10.0.0.91:8093/, linked from the [Web
 
 The viewer repository holds the editable Blender model at `3d_models/home.blend` and the exported model at `3d_models/home.gltf`. Its `master` branch keeps the original browser Hue and MQTT clients for the [public GitHub Pages demo](https://homesmartmesh.github.io/smart_home_3d_webapp/). [Model sources](https://github.com/HomeSmartMesh/smart_home_3d_webapp/tree/master/3d_models) · [Silent deployment](https://github.com/HomeSmartMesh/smart_home_3d_webapp/tree/home-api/serve)
 
+The [floor plan check](floor-plan/README.md) compares the model with a robot vacuum lidar map and lists the measured room sizes.
