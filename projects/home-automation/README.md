@@ -6,14 +6,14 @@ Home Console is the Android entry point. Silent runs the Home Automation service
 
 | Say | Meaning | Service on Silent | Repository |
 | --- | --- | --- | --- |
-| **Home App** | The Android app, shown on the phone as Home Console | `home-app-https`, its secure entrance to the Home API | `home-console` |
+| **Home App** | The Android app | none, it uses the Home API | `home-console` |
 | **Home Webapp** | Heating and switches in the browser, http://10.0.0.91:4000 | `home-web` | `astro-home-control` |
-| **Home API** | Shared state and commands for all of them | `home-automation-api` | `home-automation` |
+| **Home API** | Shared state and commands for all of them | `home-api`, and `home-api-gateway` as its secure entrance from the LAN | `home-automation` |
 | **Home 3D** | 3D view, http://10.0.0.91:8093 | `home-3d` | `smart_home_3d_webapp` |
 | **Media Library** | Audio catalogue and NFC tags, http://10.0.0.91:4322 | `media-library` | `audio-context` |
 | **Silent start page** | Links to everything above, http://10.0.0.91 | `silent-dashboard` | none |
 
-Repositories keep their names. Records from before 2026-12-18 call the Home Webapp "Astro" or "Home Control".
+Repositories keep their names. Records from before 2026-12-18 call the Home App "Home Console", the Home Webapp "Astro" or "Home Control", and the API service `home-automation-api`. Its folders on Silent keep that name.
 
 ## Repositories
 
