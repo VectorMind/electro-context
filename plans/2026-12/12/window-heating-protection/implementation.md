@@ -36,4 +36,4 @@ Deployed to Silent on 2026-12-18 at 13:49 from home-automation `0378d28`. The li
 
 ## Closed 2026-12-18
 
-The owner closed the plan. Contact history, the calibration and the warnings for Bedroom and Office are live. Changes to sensor placement or hardware, including a finer Living Room sensor, are out of scope. The automatic heating setback was not built. Reopen the plan if the warnings prove reliable and the setback is wanted.
+The owner closed the plan. Contact history is live. Changes to sensor placement or hardware, including a finer Living Room sensor, are out of scope. The automatic heating setback was not built. Later the same day, the owner parked temperature-based detection as not reliable enough. The configured rooms were removed, so nothing is watched, and Home App 0.11.1 hides the Warnings tab. The rule and its tests stay in the code. The [spec](../../../../projects/home-automation/spec.md#window-contacts-and-emergency-setback) holds the notes for a better temperature drop model.

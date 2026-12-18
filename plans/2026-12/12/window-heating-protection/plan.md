@@ -12,7 +12,7 @@ Record a warning event with room, source readings, time, requested setpoint and 
 
 ## Status, closed 2026-12-18
 
-The sensors are at handle height in Bedroom, Office and Living Room, and the readings are collected. The calibration below is done for Bedroom and Office: 1.0 °C within 10 minutes. The warnings are live. The automatic setback was not built, and sensor improvements are out of scope. If the setback is built later, it must respect **Heat anyway**, and Living Room's Shelly valve pauses with `system_mode` off rather than a 5 °C target. [Replay results](implementation.md#2026-12-18--calibration-and-warning-only-detector)
+The sensors are at handle height in Bedroom, Office and Living Room, and the readings are collected. The calibration below is done for Bedroom and Office: 1.0 °C within 10 minutes. The warnings were deployed and turned off the same day, because temperature alone was judged not reliable enough. The notes for a better model are in the [spec](../../../../projects/home-automation/spec.md#window-contacts-and-emergency-setback). The automatic setback was not built, and sensor improvements are out of scope. If the setback is built later, it must respect **Heat anyway**, and Living Room's Shelly valve pauses with `system_mode` off rather than a 5 °C target. [Replay results](implementation.md#2026-12-18--calibration-and-warning-only-detector)
 
 ## Calibration approach
 
