@@ -23,6 +23,8 @@ bash ~/.local/share/home-automation-user-cutover.X65zEC/move-home-service-to-use
 
 The same script accepts `bathroom.service`, `heat_cut.service`, `watchbots.service` and `astro.service`. The privileged operations are the system manager's `disable --now` and, on rollback, `enable --now`. Keep Heat Cut downtime brief and verify a physical window-open and window-close cycle after the move. For future service-only restarts, use `systemctl --user restart <unit>` from the `wass` account.
 
+On 2026-12-18 the staged Heat Cut, Bathroom and PC Power units were set to restart 5 seconds after a failure. The previous copies are in `units-before-retry-fix/` in the staging directory. The Home Automation repository holds the new units in `py/heating/user/`, `py/bathroom/user/` and `js/pc_control/user/`. Watchbots is legacy and is no longer part of this cutover.
+
 ## Hue and Zigbee2MQTT
 
 Candidate units for these two services are in `later/` in the staging directory. Hue currently runs at FIFO real-time priority 90. The `wass` user manager has a real-time priority limit of zero. The candidate uses normal scheduling. Confirm that change and update the Services dashboard collection scope before moving it.
