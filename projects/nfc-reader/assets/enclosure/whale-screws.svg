@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1433" height="800" viewBox="0 0 1433 800" role="img" aria-labelledby="t d">
+<title id="t">Whale screws and inserts</title><desc id="d">Dimensions of the M3 screw, M2 screw and M3 insert, and sections of the body, reader, switch and charger joints.</desc>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1L7 4L1 7" fill="none" stroke="#b1594b" stroke-width="1.3"/></marker></defs>
+<rect width="1433" height="800" rx="16" fill="#fbf8f2"/><g font-family="system-ui, 'Segoe UI', sans-serif">
+<rect x="20" y="20" width="334" height="300" rx="12" fill="#ffffff" stroke="#ddd6c7"/><rect x="20" y="336" width="334" height="444" rx="12" fill="#ffffff" stroke="#ddd6c7"/>
+<rect x="373" y="20" width="334" height="300" rx="12" fill="#ffffff" stroke="#ddd6c7"/><rect x="373" y="336" width="334" height="444" rx="12" fill="#ffffff" stroke="#ddd6c7"/>
+<rect x="726" y="20" width="334" height="300" rx="12" fill="#ffffff" stroke="#ddd6c7"/><rect x="726" y="336" width="334" height="444" rx="12" fill="#ffffff" stroke="#ddd6c7"/>
+<rect x="1079" y="20" width="334" height="300" rx="12" fill="#ffffff" stroke="#ddd6c7"/><rect x="1079" y="336" width="334" height="444" rx="12" fill="#ffffff" stroke="#ddd6c7"/>
+<text x="38" y="50" font-size="18" font-weight="700" fill="#17313a" text-anchor="start">A · M3 × 7.5 machine screw</text>
+<text x="38" y="72" font-size="14" font-weight="400" fill="#3d5560" text-anchor="start">4 needed: 3 for the body, 1 for the reader</text>
+<path d="M157.8 235.0L216.2 235.0L216.2 115.0L157.8 115.0Z" fill="#9aa5ad" stroke="#55626b" stroke-width="1.4"/>
+<path d="M138.0 265.0L236.0 265.0L236.0 235.0L138.0 235.0Z" fill="#9aa5ad" stroke="#55626b" stroke-width="1.4"/>
+<path d="M157.8 225.0L216.2 220.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M157.8 215.0L216.2 210.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M157.8 205.0L216.2 200.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M157.8 195.0L216.2 190.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M157.8 185.0L216.2 180.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M157.8 175.0L216.2 170.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M157.8 165.0L216.2 160.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M157.8 155.0L216.2 150.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M157.8 145.0L216.2 140.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M157.8 135.0L216.2 130.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M157.8 125.0L216.2 120.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M138.0 275.0H236.0" stroke="#b1594b" stroke-width="1.4" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="187" y="293" font-size="14" font-weight="600" fill="#9c4637" text-anchor="middle">head Ø4.9</text>
+<path d="M157.8 105.0H216.2" stroke="#b1594b" stroke-width="1.4" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="187" y="98" font-size="14" font-weight="600" fill="#9c4637" text-anchor="middle">Ø2.9</text>
+<path d="M119.0 265.0V115.0" stroke="#b1594b" stroke-width="1.4" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="111" y="195" font-size="14" font-weight="600" fill="#9c4637" text-anchor="end">7.5 overall</text>
+<path d="M255.0 235.0V115.0" stroke="#b1594b" stroke-width="1.4" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="263" y="180" font-size="14" font-weight="600" fill="#9c4637" text-anchor="start">about 6</text>
+<path d="M255.0 265.0V235.0" stroke="#b1594b" stroke-width="1.4" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="263" y="255" font-size="14" font-weight="600" fill="#9c4637" text-anchor="start">about 1.5</text>
+<text x="391" y="50" font-size="18" font-weight="700" fill="#17313a" text-anchor="start">B · M2 × 4 self-tapping screw</text>
+<text x="391" y="72" font-size="14" font-weight="400" fill="#3d5560" text-anchor="start">3 needed: 2 for the switch, 1 for the charger</text>
+<path d="M520.0 204.0L560.0 204.0L560.0 124.0L520.0 124.0Z" fill="#9aa5ad" stroke="#55626b" stroke-width="1.4"/>
+<path d="M505.0 230.0L575.0 230.0L575.0 204.0L505.0 204.0Z" fill="#9aa5ad" stroke="#55626b" stroke-width="1.4"/>
+<path d="M520.0 194.0L560.0 189.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M520.0 184.0L560.0 179.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M520.0 174.0L560.0 169.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M520.0 164.0L560.0 159.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M520.0 154.0L560.0 149.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M520.0 144.0L560.0 139.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M520.0 134.0L560.0 129.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M505.0 240.0H575.0" stroke="#b1594b" stroke-width="1.4" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="540" y="258" font-size="14" font-weight="600" fill="#9c4637" text-anchor="middle">head Ø3.8 at most</text>
+<path d="M520.0 112.0H560.0" stroke="#b1594b" stroke-width="1.4" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="540" y="105" font-size="14" font-weight="600" fill="#9c4637" text-anchor="middle">Ø2</text>
+<path d="M596.0 204.0V124.0" stroke="#b1594b" stroke-width="1.4" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="604" y="169" font-size="14" font-weight="600" fill="#9c4637" text-anchor="start">4</text>
+<text x="744" y="50" font-size="18" font-weight="700" fill="#17313a" text-anchor="start">C · M3 press-in insert</text>
+<text x="744" y="72" font-size="14" font-weight="400" fill="#3d5560" text-anchor="start">4 needed: 3 for the body, 1 for the reader</text>
+<path d="M863.0 220.0L843.0 220.0L843.0 140.0L863.0 140.0Z" fill="#d3ab52" stroke="#8a6d2b" stroke-width="1.4"/>
+<path d="M923.0 220.0L943.0 220.0L943.0 140.0L923.0 140.0Z" fill="#d3ab52" stroke="#8a6d2b" stroke-width="1.4"/>
+<path d="M863.0 220.0L923.0 220.0L923.0 140.0L863.0 140.0Z" fill="#f4ead0" stroke="#8a6d2b" stroke-width="1"/>
+<path d="M843.0 230.0H943.0" stroke="#b1594b" stroke-width="1.4" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="893" y="248" font-size="14" font-weight="600" fill="#9c4637" text-anchor="middle">outside Ø5</text>
+<path d="M863.0 130.0H923.0" stroke="#b1594b" stroke-width="1.4" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="893" y="123" font-size="14" font-weight="600" fill="#9c4637" text-anchor="middle">M3</text>
+<path d="M961.0 220.0V140.0" stroke="#b1594b" stroke-width="1.4" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="969" y="185" font-size="14" font-weight="600" fill="#9c4637" text-anchor="start">4</text>
+<text x="744" y="290" font-size="14" font-weight="400" fill="#3d5560" text-anchor="start">Press hole in the print: Ø4.4</text>
+<text x="1097" y="50" font-size="18" font-weight="700" fill="#17313a" text-anchor="start">Where they go</text>
+<text x="1097" y="90" font-size="16" font-weight="700" fill="#9c4637" text-anchor="start">A ×3</text>
+<text x="1150" y="90" font-size="15" font-weight="400" fill="#3d5560" text-anchor="start">body, from below</text>
+<text x="1097" y="124" font-size="16" font-weight="700" fill="#9c4637" text-anchor="start">A ×1</text>
+<text x="1150" y="124" font-size="15" font-weight="400" fill="#3d5560" text-anchor="start">reader, into its tower</text>
+<text x="1097" y="158" font-size="16" font-weight="700" fill="#9c4637" text-anchor="start">B ×2</text>
+<text x="1150" y="158" font-size="15" font-weight="400" fill="#3d5560" text-anchor="start">switch wings</text>
+<text x="1097" y="192" font-size="16" font-weight="700" fill="#9c4637" text-anchor="start">B ×1</text>
+<text x="1150" y="192" font-size="15" font-weight="400" fill="#3d5560" text-anchor="start">charger, nose end, back side</text>
+<text x="1097" y="226" font-size="16" font-weight="700" fill="#9c4637" text-anchor="start">C ×3</text>
+<text x="1150" y="226" font-size="15" font-weight="400" fill="#3d5560" text-anchor="start">posts of the teal top</text>
+<text x="1097" y="260" font-size="16" font-weight="700" fill="#9c4637" text-anchor="start">C ×1</text>
+<text x="1150" y="260" font-size="15" font-weight="400" fill="#3d5560" text-anchor="start">top of the reader tower</text>
+<text x="38" y="366" font-size="18" font-weight="700" fill="#17313a" text-anchor="start">Body joint, three places</text>
+<text x="38" y="388" font-size="14" font-weight="400" fill="#3d5560" text-anchor="start">Screw A into insert C</text>
+<path d="M64.6 738.0L90.2 738.0L90.2 631.6L108.6 613.2L108.6 586.0L64.6 586.0Z" fill="#e6dfcf" stroke="#9a8f7a" stroke-width="1.4"/>
+<path d="M205.4 738.0L179.8 738.0L179.8 631.6L161.4 613.2L161.4 586.0L205.4 586.0Z" fill="#e6dfcf" stroke="#9a8f7a" stroke-width="1.4"/>
+<path d="M79.8 586.0L99.8 586.0L99.8 512.4L108.6 512.4L108.6 472.4L161.4 472.4L161.4 512.4L170.2 512.4L170.2 586.0L190.2 586.0L190.2 434.0L79.8 434.0Z" fill="#4d9fa4" stroke="#1f6b70" stroke-width="1.4"/>
+<path d="M111.0 586.0L95.0 586.0L95.0 522.0L111.0 522.0Z" fill="#d3ab52" stroke="#8a6d2b" stroke-width="1.4"/>
+<path d="M159.0 586.0L175.0 586.0L175.0 522.0L159.0 522.0Z" fill="#d3ab52" stroke="#8a6d2b" stroke-width="1.4"/>
+<path d="M111.6 626.0L158.4 626.0L158.4 530.0L111.6 530.0Z" fill="#9aa5ad" stroke="#55626b" stroke-width="1.4"/>
+<path d="M95.8 650.0L174.2 650.0L174.2 626.0L95.8 626.0Z" fill="#9aa5ad" stroke="#55626b" stroke-width="1.4"/>
+<path d="M111.6 618.0L158.4 614.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M111.6 610.0L158.4 606.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M111.6 602.0L158.4 598.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M111.6 594.0L158.4 590.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M111.6 586.0L158.4 582.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M111.6 578.0L158.4 574.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M111.6 570.0L158.4 566.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M111.6 562.0L158.4 558.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M111.6 554.0L158.4 550.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M111.6 546.0L158.4 542.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M111.6 538.0L158.4 534.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M190.2 450.0L216.0 450.0" stroke="#8c989e" stroke-width="1"/>
+<text x="222" y="455" font-size="13" font-weight="400" fill="#1f6b70" text-anchor="start">teal top</text>
+<path d="M161.4 485.2L216.0 485.2" stroke="#8c989e" stroke-width="1"/>
+<text x="222" y="490" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">room for the tip</text>
+<path d="M175.0 546.0L216.0 546.0" stroke="#8c989e" stroke-width="1"/>
+<text x="222" y="551" font-size="13" font-weight="400" fill="#8a6d2b" text-anchor="start">insert C</text>
+<path d="M205.4 586.0L216.0 586.0" stroke="#8c989e" stroke-width="1"/>
+<text x="222" y="591" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">seam, 9.5 high</text>
+<path d="M170.2 622.0L216.0 622.0" stroke="#8c989e" stroke-width="1"/>
+<text x="222" y="627" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">45° cone, Ø5.6 to 3.3</text>
+<path d="M179.8 674.0L216.0 674.0" stroke="#8c989e" stroke-width="1"/>
+<text x="222" y="679" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">Ø5.6 head hole</text>
+<path d="M205.4 718.8L216.0 718.8" stroke="#8c989e" stroke-width="1"/>
+<text x="222" y="724" font-size="13" font-weight="400" fill="#6f6650" text-anchor="start">white belly</text>
+<text x="391" y="366" font-size="18" font-weight="700" fill="#17313a" text-anchor="start">Reader joint, one place</text>
+<text x="391" y="388" font-size="14" font-weight="400" fill="#3d5560" text-anchor="start">Screw A from above into insert C</text>
+<path d="M425.6 738.0L425.6 522.0L452.8 522.0L452.8 595.6L461.6 595.6L461.6 635.6L514.4 635.6L514.4 595.6L523.2 595.6L523.2 522.0L550.4 522.0L550.4 738.0Z" fill="#e6dfcf" stroke="#9a8f7a" stroke-width="1.4"/>
+<path d="M463.2 522.0L395.2 522.0L395.2 498.0L463.2 498.0Z" fill="#c9695b" stroke="#7d3328" stroke-width="1.4"/>
+<path d="M512.8 522.0L580.8 522.0L580.8 498.0L512.8 498.0Z" fill="#c9695b" stroke="#7d3328" stroke-width="1.4"/>
+<path d="M464.0 586.0L448.0 586.0L448.0 522.0L464.0 522.0Z" fill="#d3ab52" stroke="#8a6d2b" stroke-width="1.4"/>
+<path d="M512.0 586.0L528.0 586.0L528.0 522.0L512.0 522.0Z" fill="#d3ab52" stroke="#8a6d2b" stroke-width="1.4"/>
+<path d="M464.6 594.0L511.4 594.0L511.4 498.0L464.6 498.0Z" fill="#9aa5ad" stroke="#55626b" stroke-width="1.4"/>
+<path d="M448.8 498.0L527.2 498.0L527.2 474.0L448.8 474.0Z" fill="#9aa5ad" stroke="#55626b" stroke-width="1.4"/>
+<path d="M464.6 586.0L511.4 582.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M464.6 578.0L511.4 574.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M464.6 570.0L511.4 566.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M464.6 562.0L511.4 558.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M464.6 554.0L511.4 550.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M464.6 546.0L511.4 542.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M464.6 538.0L511.4 534.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M464.6 530.0L511.4 526.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M464.6 522.0L511.4 518.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M464.6 514.0L511.4 510.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M464.6 506.0L511.4 502.0" stroke="#55626b" stroke-width="0.8"/>
+<path d="M395.2 442.0L580.8 442.0L580.8 424.4L395.2 424.4Z" fill="#4d9fa4" stroke="#1f6b70" stroke-width="1.4"/>
+<path d="M580.8 434.0L590.0 434.0" stroke="#8c989e" stroke-width="1"/>
+<text x="596" y="439" font-size="13" font-weight="400" fill="#1f6b70" text-anchor="start">printed teal top</text>
+<path d="M527.2 482.0L590.0 482.0" stroke="#8c989e" stroke-width="1"/>
+<text x="596" y="487" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">screw A, 2 below it</text>
+<path d="M580.8 510.8L590.0 510.8" stroke="#8c989e" stroke-width="1"/>
+<text x="596" y="516" font-size="13" font-weight="400" fill="#7d3328" text-anchor="start">PN532 board</text>
+<path d="M528.0 554.0L590.0 554.0" stroke="#8c989e" stroke-width="1"/>
+<text x="596" y="559" font-size="13" font-weight="400" fill="#8a6d2b" text-anchor="start">insert C</text>
+<path d="M514.4 616.4L590.0 616.4" stroke="#8c989e" stroke-width="1"/>
+<text x="596" y="621" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">room for the tip</text>
+<path d="M550.4 690.0L590.0 690.0" stroke="#8c989e" stroke-width="1"/>
+<text x="596" y="695" font-size="13" font-weight="400" fill="#6f6650" text-anchor="start">white belly tower</text>
+<text x="744" y="366" font-size="18" font-weight="700" fill="#17313a" text-anchor="start">Switch joint, two places</text>
+<text x="744" y="388" font-size="14" font-weight="400" fill="#3d5560" text-anchor="start">Screw B straight into the plastic</text>
+<path d="M752.6 690.0L929.4 690.0L929.4 567.8L863.1 567.8L863.1 664.0L818.9 664.0L818.9 567.8L752.6 567.8Z" fill="#e6dfcf" stroke="#9a8f7a" stroke-width="1.4"/>
+<path d="M809.8 567.8L781.2 567.8L781.2 554.8L809.8 554.8Z" fill="#b7a6d6" stroke="#5f4d8c" stroke-width="1.4"/>
+<path d="M872.2 567.8L900.8 567.8L900.8 554.8L872.2 554.8Z" fill="#b7a6d6" stroke="#5f4d8c" stroke-width="1.4"/>
+<path d="M815.0 658.8L867.0 658.8L867.0 554.8L815.0 554.8Z" fill="#9aa5ad" stroke="#55626b" stroke-width="1.4"/>
+<path d="M795.5 554.8L886.5 554.8L886.5 521.0L795.5 521.0Z" fill="#9aa5ad" stroke="#55626b" stroke-width="1.4"/>
+<path d="M886.5 534.0L944.0 534.0" stroke="#8c989e" stroke-width="1"/>
+<text x="950" y="539" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">screw B</text>
+<path d="M900.8 561.3L944.0 567.3" stroke="#8c989e" stroke-width="1"/>
+<text x="950" y="572" font-size="13" font-weight="400" fill="#5f4d8c" text-anchor="start">switch wing, 0.5</text>
+<path d="M863.1 622.4L944.0 622.4" stroke="#8c989e" stroke-width="1"/>
+<text x="950" y="627" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">Ø1.7 hole</text>
+<path d="M929.4 666.6L944.0 666.6" stroke="#8c989e" stroke-width="1"/>
+<text x="950" y="672" font-size="13" font-weight="400" fill="#6f6650" text-anchor="start">white belly</text>
+<text x="1097" y="366" font-size="18" font-weight="700" fill="#17313a" text-anchor="start">Charger joint, one place</text>
+<text x="1097" y="388" font-size="14" font-weight="400" fill="#3d5560" text-anchor="start">Screw B through the board hole</text>
+<path d="M1097.6 690.0L1260.4 690.0L1260.4 558.0L1232.1 558.0L1232.1 597.6L1186.7 597.6L1186.7 668.0L1149.3 668.0L1149.3 597.6L1119.6 597.6L1119.6 654.8L1097.6 654.8Z" fill="#e6dfcf" stroke="#9a8f7a" stroke-width="1.4"/>
+<path d="M1097.6 597.6L1140.8 597.6L1140.8 562.4L1097.6 562.4Z" fill="#8fa9c4" stroke="#48637e" stroke-width="1.4"/>
+<path d="M1195.2 597.6L1225.5 597.6L1225.5 562.4L1195.2 562.4Z" fill="#8fa9c4" stroke="#48637e" stroke-width="1.4"/>
+<path d="M1146.0 650.4L1190.0 650.4L1190.0 562.4L1146.0 562.4Z" fill="#9aa5ad" stroke="#55626b" stroke-width="1.4"/>
+<path d="M1129.5 562.4L1206.5 562.4L1206.5 533.8L1129.5 533.8Z" fill="#9aa5ad" stroke="#55626b" stroke-width="1.4"/>
+<path d="M1206.5 542.6L1274.0 528.6" stroke="#8c989e" stroke-width="1"/>
+<text x="1280" y="534" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">screw B</text>
+<path d="M1220.8 569.0L1274.0 561.0" stroke="#8c989e" stroke-width="1"/>
+<text x="1280" y="566" font-size="13" font-weight="400" fill="#48637e" text-anchor="start">charger board, 1.6</text>
+<path d="M1260.4 593.2L1274.0 593.2" stroke="#8c989e" stroke-width="1"/>
+<text x="1280" y="598" font-size="13" font-weight="400" fill="#6f6650" text-anchor="start">shelf to the wall</text>
+<path d="M1186.7 632.8L1274.0 632.8" stroke="#8c989e" stroke-width="1"/>
+<text x="1280" y="638" font-size="13" font-weight="400" fill="#3d5560" text-anchor="start">Ø1.7 hole</text>
+<path d="M1260.4 670.2L1274.0 670.2" stroke="#8c989e" stroke-width="1"/>
+<text x="1280" y="675" font-size="13" font-weight="400" fill="#6f6650" text-anchor="start">white belly</text>
+</g></svg>
