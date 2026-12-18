@@ -7,6 +7,7 @@ Home Console is the Android entry point. Silent runs the Home Automation service
 | Say | Meaning | Service on Silent | Repository |
 | --- | --- | --- | --- |
 | **Home App** | The Android app | none, it uses the Home API | `home-console` |
+| **Home MCP** | Tools that let AI agents see and control the home, http://10.0.0.91:8094/mcp | `home-mcp` | `home-automation` |
 | **Home Webapp** | Heating and switches in the browser, http://10.0.0.91:4000 | `home-web` | `astro-home-control` |
 | **Home API** | Shared state and commands for all of them | `home-api`, and `home-api-gateway` as its secure entrance from the LAN | `home-automation` |
 | **Home 3D** | 3D view, http://10.0.0.91:8093 | `home-3d` | `smart_home_3d_webapp` |
@@ -54,6 +55,10 @@ Current work is in the [heating panel and Eurotronic recovery packet](../../plan
 The proposed Wear OS companion uses the paired Android phone to reach Silent. The first test controls one Office light and checks the phone relay while the phone is locked. [Watch app overview](watch-app.md)
 
 Home history and Wear OS share the same test handset. Use the exclusive test lease and record the installed builds in the shared deployment record. [Phone test coordination](phone-test-deployment.md)
+
+## Agentic control
+
+Home MCP lets AI agents see and control the home through five tools on top of the Home API. It runs on Silent at `http://10.0.0.91:8094/mcp`. [Agentic control](agentic-control/README.md)
 
 ## Home 3D
 

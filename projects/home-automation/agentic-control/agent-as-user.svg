@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="330" viewBox="0 0 880 330" role="img" aria-labelledby="title description">
+  <title id="title">The agent is another user of the home</title>
+  <desc id="description">People use the Home App and Home Webapp. Agents use Home MCP. Both interfaces sit side by side on the same Home API, which owns state and commands for the home devices.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto-start-reverse" viewBox="0 0 6 6">
+      <path d="M1 1L5 3L1 5" fill="none" stroke="#718178" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="878" height="328" rx="18" fill="#f3f5ef" stroke="#d7dfd7"/>
+  <g font-family="system-ui, 'Segoe UI', sans-serif" fill="#182c23">
+    <g font-size="13" font-weight="600" fill="#56705f">
+      <text x="24" y="34">WHO</text><text x="196" y="34">THEIR INTERFACE</text><text x="484" y="34">ON SILENT</text><text x="708" y="34">THE HOME</text>
+    </g>
+    <g stroke="#718178" stroke-width="1.6" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)">
+      <path d="M149 108H191"/><path d="M149 242H191"/>
+      <path d="M431 108H479"/><path d="M431 242H479"/>
+      <path d="M659 175H703"/>
+    </g>
+    <rect x="24" y="72" width="120" height="72" rx="13" fill="#ffffff" stroke="#d7dfd7"/>
+    <text x="84" y="115" font-size="19" font-weight="650" text-anchor="middle">People</text>
+    <rect x="24" y="206" width="120" height="72" rx="13" fill="#ffffff" stroke="#d7dfd7"/>
+    <text x="84" y="249" font-size="19" font-weight="650" text-anchor="middle">Agents</text>
+
+    <rect x="196" y="52" width="230" height="112" rx="13" fill="#ffffff" stroke="#d7dfd7"/>
+    <text x="214" y="83" font-size="19" font-weight="650">Home App</text>
+    <text x="214" y="108" font-size="14" fill="#405b4c">Also Home Webapp, Home 3D</text>
+    <text x="214" y="129" font-size="14" fill="#405b4c">Screens, switches, sliders</text>
+    <text x="214" y="150" font-size="14" fill="#405b4c">Colours and icons for meaning</text>
+
+    <rect x="196" y="186" width="230" height="112" rx="13" fill="#f9ebdd" stroke="#dcc0a2"/>
+    <text x="214" y="217" font-size="19" font-weight="650">Home MCP <tspan font-size="13" font-weight="600" fill="#90501f">new</tspan></text>
+    <text x="214" y="242" font-size="14" fill="#405b4c">A few tools, by room</text>
+    <text x="214" y="263" font-size="14" fill="#405b4c">Short answers in plain words</text>
+    <text x="214" y="284" font-size="14" fill="#405b4c">Says what really happened</text>
+
+    <rect x="484" y="52" width="170" height="246" rx="13" fill="#e1ebe0" stroke="#b6cbb9"/>
+    <text x="502" y="122" font-size="19" font-weight="650">Home API</text>
+    <text x="502" y="149" font-size="14" fill="#405b4c">Current state</text>
+    <text x="502" y="171" font-size="14" fill="#405b4c">Commands and</text>
+    <text x="502" y="190" font-size="14" fill="#405b4c">their confirmation</text>
+    <text x="502" y="212" font-size="14" fill="#405b4c">Limits and rules</text>
+    <text x="502" y="234" font-size="14" fill="#405b4c">History</text>
+
+    <rect x="708" y="52" width="148" height="246" rx="13" fill="#ffffff" stroke="#d7dfd7"/>
+    <text x="726" y="122" font-size="19" font-weight="650">Devices</text>
+    <text x="726" y="149" font-size="14" fill="#405b4c">Radiators</text>
+    <text x="726" y="171" font-size="14" fill="#405b4c">Lights</text>
+    <text x="726" y="193" font-size="14" fill="#405b4c">Windows</text>
+    <text x="726" y="215" font-size="14" fill="#405b4c">Room sensors</text>
+    <text x="726" y="237" font-size="14" fill="#405b4c">Sockets</text>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="354" viewBox="0 0 880 354" role="img" aria-labelledby="title description">
+  <title id="title">What an agent can see and control</title>
+  <desc id="description">Home MCP: see the home and one room; control lights, heating and Away. A full-context agent handles history, energy, upkeep and repair directly through the repositories and the Home API.</desc>
+  <rect x="1" y="1" width="878" height="352" rx="18" fill="#f3f5ef" stroke="#d7dfd7"/>
+  <g font-family="system-ui, 'Segoe UI', sans-serif" fill="#182c23">
+    <text x="150" y="38" font-size="19" font-weight="650">See</text>
+    <text x="512" y="38" font-size="19" font-weight="650">Control</text>
+
+    <text x="24" y="84" font-size="17" font-weight="650">Home MCP</text>
+    <text x="24" y="104" font-size="13" fill="#56705f">5 tools</text>
+    <rect x="150" y="54" width="344" height="168" rx="13" fill="#e1ebe0" stroke="#b6cbb9"/>
+    <rect x="512" y="54" width="344" height="168" rx="13" fill="#e1ebe0" stroke="#b6cbb9"/>
+    <g font-size="15" font-weight="650">
+      <text x="168" y="84">The whole home</text><text x="168" y="154">One room</text>
+      <text x="530" y="84">Lights</text><text x="530" y="138">Heating</text><text x="530" y="192">Away</text>
+    </g>
+    <g font-size="13.5" fill="#405b4c">
+      <text x="168" y="105">Climate, heating, lights on, open windows,</text>
+      <text x="168" y="123">weather outside, what needs attention</text>
+      <text x="168" y="175">Each light and socket, heating presets,</text>
+      <text x="168" y="193">which window is open and since when</text>
+      <text x="530" y="105">Room, group or single light. On, off, brightness</text>
+      <text x="530" y="159">Room target in °C, or a preset such as Cosy</text>
+      <text x="530" y="211">All radiators to 12 °C</text>
+    </g>
+
+    <text x="24" y="268" font-size="17" font-weight="650">Full-context</text>
+    <text x="24" y="289" font-size="17" font-weight="650">agent</text>
+    <rect x="150" y="238" width="706" height="92" rx="13" fill="#ffffff" stroke="#d7dfd7"/>
+    <g font-size="14" fill="#405b4c">
+      <text x="168" y="268">History and energy use</text>
+      <text x="168" y="293">Batteries, silent sensors, services</text>
+      <text x="530" y="268">Valve recovery, Zigbee joining and repair</text>
+      <text x="530" y="293">Battery change records</text>
+      <text x="168" y="317" font-size="13" fill="#56705f">Works with the repositories and the Home API directly, not through Home MCP</text>
+    </g>
+  </g>
+</svg>

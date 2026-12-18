@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="330" viewBox="0 0 880 330" role="img" aria-labelledby="title description">
+  <title id="title">Look at the home, look at a room, act</title>
+  <desc id="description">An agent starts with the whole home, opens one room only if it needs detail, and then acts. Clear requests go straight to an action. Each action returns what changed.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" viewBox="0 0 6 6">
+      <path d="M1 1L5 3L1 5" fill="none" stroke="#718178" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="878" height="328" rx="18" fill="#f3f5ef" stroke="#d7dfd7"/>
+  <g font-family="system-ui, 'Segoe UI', sans-serif" fill="#182c23">
+    <g stroke="#718178" stroke-width="1.6" fill="none" marker-end="url(#arrow)">
+      <path d="M277 157H309"/><path d="M565 157H597"/>
+      <path d="M262 46H730V67"/>
+    </g>
+    <text x="24" y="51" font-size="14" fill="#405b4c">A clear request goes straight to 3</text>
+
+    <rect x="24" y="74" width="248" height="166" rx="13" fill="#e1ebe0" stroke="#b6cbb9"/>
+    <rect x="316" y="74" width="244" height="166" rx="13" fill="#e1ebe0" stroke="#b6cbb9"/>
+    <rect x="604" y="74" width="252" height="166" rx="13" fill="#f9ebdd" stroke="#dcc0a2"/>
+    <g font-size="19" font-weight="650">
+      <text x="42" y="106">1  Home</text><text x="334" y="106">2  Room</text><text x="622" y="106">3  Act</text>
+    </g>
+    <g font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#56705f">
+      <text x="42" y="130">get_home</text><text x="334" y="130">get_room</text><text x="622" y="130">set_lights  set_heating</text><text x="622" y="148">set_away</text>
+    </g>
+    <g font-size="14" fill="#405b4c">
+      <text x="42" y="168">“Did I leave a light on?”</text>
+      <text x="42" y="192">“Is a window open?”</text>
+      <text x="42" y="216">“Which room is coldest?”</text>
+      <text x="334" y="168">“Why is the kitchen cold?”</text>
+      <text x="334" y="192">“Is the dryer still running?”</text>
+      <text x="334" y="216">“Which lights are in here?”</text>
+      <text x="622" y="174">“Make the office cosy”</text>
+      <text x="622" y="195">“Dim the living room to 30”</text>
+      <text x="622" y="216">“We’re leaving”</text>
+    </g>
+    <rect x="604" y="258" width="252" height="50" rx="11" fill="#ffffff" stroke="#d7dfd7"/>
+    <path d="M730 242V253" stroke="#718178" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <text x="730" y="288" font-size="14" text-anchor="middle">Before, after, and whether it worked</text>
+    <text x="24" y="280" font-size="14" fill="#405b4c">Most requests take one or two calls.</text>
+    <text x="24" y="301" font-size="14" fill="#405b4c">Nobody has to list devices or look up an ID first.</text>
+  </g>
+</svg>
