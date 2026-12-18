@@ -10,7 +10,7 @@ On 2026-12-17 all five still ran under the system manager, and the staged files 
 
 ## Out of scope
 
-- Watchbots is legacy, as the owner confirmed on 2026-12-18. It stays as it is on the system manager.
+- Watchbots is legacy, as the owner confirmed on 2026-12-18. It is stopped, disabled and archived.
 - The CPU weight trial is dropped. No weights were ever applied, and Hue already runs at real-time FIFO priority 90.
 - Hue and Zigbee2MQTT stay on the system manager. Hue would lose its real-time priority under the user manager. Zigbee2MQTT can move later in its own packet.
 - The Zigbee2MQTT heap failures predate the 2.14.4 migration and have not recurred. Reopen a separate packet if they return.

@@ -75,7 +75,7 @@ Of the **56 saved hourly attribute streams**, 22 stayed within the maximum, 32 h
 | kitchen weather | `0xa4c1381529fb2ebb` | `WSD500A` | EP1 candidate (temperature, humidity, battery) |
 | lifx socket | `0x540f57fffe19e9f3` | `TS011F_plug_3` | EP1 polled electrical measurements. EP242 Green Power output |
 | living double switch | `0x00158d0004570435` | `WXKG02LM_rev2` | EP1, 2, 3 rocker events/check-ins |
-| living heat | `0x00158d000192dd3e` | `SPZB0001` | EP1 saved thermostat. battery candidate |
+| living trv | `0xcca823fffe2a1ebc` | `SBTR-001AEU` | EP1 saved thermostat. Replaced `living heat` on 2026-12-18 |
 | living heater weather | `0xa4c138196b4c3f43` | `WSD500A` | EP1 candidate (temperature, humidity, battery) |
 | living weather | `0xa4c138805b323a5b` | `IH-K009` | EP1 candidate (temperature, humidity, battery) |
 | living window weather | `0xa4c138226e20ffff` | `SNZB-02B` | EP1 saved temperature, humidity, battery |

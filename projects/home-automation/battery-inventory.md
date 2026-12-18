@@ -26,7 +26,7 @@ Home Automation's `home-api/battery-inventory.yaml` holds the device identity, r
 | Office | office window weather | Weather sensor | TS0201 · Zigbee | 2 × AAA (matching fingerprint) |
 | Office | pc button | Button | WXKG11LM · Zigbee | 1 × CR2032 |
 | Living room | living double switch | Light switch | WXKG02LM_rev2 · Zigbee | 1 × CR2032 |
-| Living room | living heat | Radiator valve | SPZB0001 · Zigbee | 2 × AA |
+| Living room | living trv | Radiator valve | SBTR-001AEU · Zigbee | 2 × AA |
 | Living room | living heater weather | Weather sensor | WSD500A · Zigbee | 2 × AAA |
 | Living room | living weather | Weather sensor | TS0201 · Zigbee | 2 × AAA (matching fingerprint) |
 | Living room | living window weather | Weather sensor | SNZB-02B · Zigbee | 2 × AAA |
@@ -61,6 +61,7 @@ On 2026-12-12 the owner confirmed that the Hallway square display was running on
 - [TS0201_akqdg6g7 reference](https://github.com/Koenkk/zigbee2mqtt/issues/25357)
 - [SONOFF SNZB-02B manual](https://support.sonoff.tech/snzb-02b-usermanual/)
 - [LCZ030 reference](https://github.com/andrew-codechimp/HA-Battery-Notes/blob/main/library.md)
+- [SBTR-001AEU reference](https://www.shelly.com/products/shelly-blu-trv-single-pack)
 - [SPZB0001 reference](https://eurotronic.org/wp-content/uploads/2024/06/bedienungsanleitung-spirit-zigbee-en.pdf#page=19)
 - [WXKG03LM_rev2 reference](https://www.manualslib.com/manual/4166056/Aqara-Wxkg03lm.html)
 - [WXKG02LM_rev2 reference](https://cdn.aqara.com/cdn/website/static/lodash-4.17.15/%E6%97%A0%E7%BA%BF%E5%BC%80%E5%85%B3%E8%B4%B4%E5%A2%99%E5%BC%8F%E5%8D%95%E5%8F%8C%E9%94%AE%E8%AF%B4%E6%98%8E%E4%B9%A6.pdf#page=62)

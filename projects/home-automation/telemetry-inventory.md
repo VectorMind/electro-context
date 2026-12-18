@@ -34,6 +34,10 @@
 | Eurotronic Spirit | TRV mode | — | — | — | Yes | Yes |
 | Eurotronic Spirit | Direct valve position | — | — | — | Yes | Yes |
 | Eurotronic Spirit | Error status | — | — | — | Yes | Yes |
+| Shelly BLU TRV | Heating demand | 0 | 3600 | — | Yes | Yes |
+| Shelly BLU TRV | Occupied setpoint | 0 | 3600 | — | Yes | Yes |
+| Shelly BLU TRV | Thermostat temperature | 0 | 3600 | — | Yes | Yes |
+| Shelly BLU TRV | System mode, stored as window override | 0 | 3600 | — | Yes | Yes |
 | Heating automation | Window pause or resume command | — | — | — | Yes | Yes |
 | Heating automation | Target or mode command | — | — | — | Yes | Yes |
 | SONOFF `SNZB-02B` | Temperature | 10 | 3600 | — | Yes | Yes |
