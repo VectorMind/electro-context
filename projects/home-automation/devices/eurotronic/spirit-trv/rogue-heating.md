@@ -1,6 +1,6 @@
 # Eurotronic Spirit rogue heating
 
-This page covers the Eurotronic Spirit Zigbee SPZB0001 heads on Zigbee2MQTT 2.14.4. All three tested heads run build `18181120`. The Bedroom and Office heads also report application version 18 and hardware version 34. Rogue heating means a radiator that stays hot while the head reports a low target or a closed valve. This page lists the device behaviour measured so far and the rules that detection, force-close and recovery must follow. The dated evidence is in the [heating packet](../../../plans/2026-12/10/heating-panel-and-recovery/plan.md). It includes the [December 15 Living event](../../../plans/2026-12/10/heating-panel-and-recovery/living-heat-2026-12-15.md), the [December 16 valve trials](../../../plans/2026-12/10/heating-panel-and-recovery/radiator-valve-trials-2026-12-16.md) and the [failure-case research](../../../plans/2026-12/10/heating-panel-and-recovery/unwanted-heating.md).
+This page covers the Eurotronic Spirit Zigbee SPZB0001 heads on Zigbee2MQTT 2.14.4. All three tested heads run build `18181120`. The Bedroom and Office heads also report application version 18 and hardware version 34. Rogue heating means a radiator that stays hot while the head reports a low target or a closed valve. This page lists the device behaviour measured so far and the rules that detection, force-close and recovery must follow. The dated evidence is in the [heating packet](../../../../../plans/2026-12/10/heating-panel-and-recovery/plan.md). It includes the [December 15 Living event](../../../../../plans/2026-12/10/heating-panel-and-recovery/living-heat-2026-12-15.md), the [December 16 valve trials](../../../../../plans/2026-12/10/heating-panel-and-recovery/radiator-valve-trials-2026-12-16.md) and the [failure-case research](../../../../../plans/2026-12/10/heating-panel-and-recovery/unwanted-heating.md).
 
 ## Measured device behaviour
 
@@ -62,7 +62,7 @@ A suggested starting configuration is a 30 s minimum, a 900 s maximum and a 0.5 
 
 ## Capture lessons
 
-These lessons come from the Living force-close capture on December 16 and add to the [Zigbee investigation workflow](../zigbee-investigations.md).
+These lessons come from the Living force-close capture on December 16 and add to the [Zigbee investigation workflow](../../../zigbee-investigations.md).
 
 - Start the radio capture and the MQTT logger, confirm both are writing, and only then tell the operator the capture is live. On December 16 the operator acted before that message, and the trace survived only because the radio capture was already running.
 - Start long-running processes on a host with `setsid nohup … < /dev/null &`. Without this, the SSH session stays open until the process exits. To stop them, use a bracket pattern such as `pkill -INT -f "[n]rf802154_sniffer.py --capture"`. A plain pattern also matches the remote shell running the command, so `pkill` kills the SSH session and the capture keeps running. This happened twice on December 16.

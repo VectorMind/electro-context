@@ -1,6 +1,6 @@
 # Eurotronic Spirit failure modes and recovery
 
-This page lists the ways an Eurotronic Spirit Zigbee SPZB0001 head has failed in this house, how each one is recognised, and which recovery worked. Try automated recovery first and send a person to the valve only when the evidence rules it out. The heads run build `18181120` on Zigbee2MQTT 2.14.4. Valve mechanics and closing are covered in the [rogue-heating reference](rogue-heating.md). Capture practice follows the [Zigbee investigation workflow](../zigbee-investigations.md).
+This page lists the ways an Eurotronic Spirit Zigbee SPZB0001 head has failed in this house, how each one is recognised, and which recovery worked. Try automated recovery first and send a person to the valve only when the evidence rules it out. The heads run build `18181120` on Zigbee2MQTT 2.14.4. Valve mechanics and closing are covered in the [rogue-heating reference](rogue-heating.md). Capture practice follows the [Zigbee investigation workflow](../../../zigbee-investigations.md).
 
 ## Summary
 
@@ -55,7 +55,7 @@ Keypad presses did not restore the radio. Opening joining near the head did not 
 
 **Detection:** a tracked field is past its attention limit while the device was heard in the last 15 minutes or answers a directed read. Health shows **Reporting stopped**.
 
-**Recovery:** one directed `bridge/request/device/configure` while the head is reachable, then wait for an unsolicited report of each stalled field. Zigbee2MQTT skips configuration for a device it already marks as configured, so an explicit request is needed. See [recovery by symptom](../../../plans/2026-12/10/heating-panel-and-recovery/recovery.md#recovery-by-symptom). The incident did not isolate whether the configure or the renewed contact restored reporting.
+**Recovery:** one directed `bridge/request/device/configure` while the head is reachable, then wait for an unsolicited report of each stalled field. Zigbee2MQTT skips configuration for a device it already marks as configured, so an explicit request is needed. See [recovery by symptom](../../../../../plans/2026-12/10/heating-panel-and-recovery/recovery.md#recovery-by-symptom). The incident did not isolate whether the configure or the renewed contact restored reporting.
 
 ## Valve stays open
 

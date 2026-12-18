@@ -26,7 +26,7 @@
     <g stroke="#e0e7e0"><path d="M42 84H389 M451 84H798 M42 303H389 M451 303H798"/></g>
     <g font-size="15" fill="#345144">
       <text x="43" y="108">Home Console Android app</text>
-      <text x="43" y="137">Astro Home Control browser panels</text>
+      <text x="43" y="137">Home Webapp browser panels</text>
       <text x="43" y="166">Silent dashboard and service links</text>
       <text x="43" y="195">Heating, lighting and socket views</text>
       <text x="451" y="108">Caddy HTTPS and shared Home API</text>
