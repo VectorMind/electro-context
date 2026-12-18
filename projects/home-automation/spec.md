@@ -30,7 +30,9 @@ Silent records Zigbee window and door `contact` as a Boolean InfluxDB field unde
 
 Home uses one indicator for each monitored room's outside apertures. Living room includes the balcony door and both balcony windows. Office, Bedroom, and Kitchen use their heat-cut window contacts. The Balcony climate lane and the Hallway entrance door are outside this display. The Home API reports the current contact readings in `roomApertures`. The [Home aperture indicators packet](../../plans/2026-12/12/home-apertures/plan.md) records verification and rollout status.
 
-The emergency heating setback will use a validated window-side temperature drop and a fresh outdoor reading. Its target is the outdoor-equivalent temperature with a minimum of 5 °C. The thermostat stays in a heating-capable mode and keeps the reduced target on window closure. Monitoring will expose a warning with the observed drop and command result. The [window protection packet](../../plans/2026-12/12/window-heating-protection/plan.md) tracks calibration and activation.
+Silent lists a warning when the window-side temperature in Bedroom or Office falls 1.0 °C within 10 minutes while no contact reports open. Home App shows the warnings under Health. Warnings are recomputed from stored readings and do not change the heating. Living Room is not covered, because its window sensor reports in 1 °C steps and did not respond reliably to openings.
+
+An automatic emergency heating setback is not built. If it is taken up again, it will use a validated window-side temperature drop and a fresh outdoor reading. Its target is the outdoor-equivalent temperature with a minimum of 5 °C. The thermostat stays in a heating-capable mode and keeps the reduced target on window closure. Monitoring will expose a warning with the observed drop and command result. The [window protection packet](../../plans/2026-12/12/window-heating-protection/plan.md) records the calibration and what was left out.
 
 ## Home room history
 

@@ -2,6 +2,7 @@
 
 | Packet | Result |
 | --- | --- |
+| [Window contact history and emergency heating setback](2026-12/12/window-heating-protection/plan.md) | [Contact history and window warnings](2026-12/12/window-heating-protection/implementation.md#closed-2026-12-18) live for Bedroom and Office. Automatic setback not built. Reopen on demand. |
 | [Living Room Shelly valve](2026-12/18/living-shelly-valve/plan.md) | [Deployed and verified](2026-12/18/living-shelly-valve/implementation.md), with the InfluxDB field type migration. |
 | [Silent user service cutover](2026-12/13/silent-service-priorities/plan.md) | [Completed](2026-12/13/silent-service-priorities/implementation.md#cutover-on-2026-12-18) for Heat Cut, Astro, Bathroom and PC Power. Window check passed. |
 | [NFC reader V2 battery prototype](2026-12/14/nfc-reader-v2/plan.md) | [Enclosure ready to print](2026-12/14/nfc-reader-v2/implementation.md). Remaining bench and fit checks dropped. Reopen on demand. |

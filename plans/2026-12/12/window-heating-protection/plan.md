@@ -10,7 +10,11 @@ Keep the normal contact-driven heating behavior. Add a separate emergency path f
 
 Record a warning event with room, source readings, time, requested setpoint and command outcome. Expose a recent-event list in Home Console Monitoring. The list needs a clear warning entry for the setback and must distinguish confirmed, failed and unconfirmed writes.
 
-## Open calibration point
+## Status, closed 2026-12-18
+
+The sensors are at handle height in Bedroom, Office and Living Room, and the readings are collected. The calibration below is done for Bedroom and Office: 1.0 °C within 10 minutes. The warnings are live. The automatic setback was not built, and sensor improvements are out of scope. If the setback is built later, it must respect **Heat anyway**, and Living Room's Shelly valve pauses with `system_mode` off rather than a 5 °C target. [Replay results](implementation.md#2026-12-18--calibration-and-warning-only-detector)
+
+## Calibration approach
 
 Resume after the owner has moved the window-side temperature sensors and collected a few days of readings at the new positions. The Bedroom sensor sat on the stone panel under the window, directly above the radiator. The owner suspects heat from the radiator masked the incoming cold air. Mount the sensors next to their windows at handle height, in the path of incoming air from a small opening. Record the move time for each sensor so the replay can distinguish the old and new placements.
 

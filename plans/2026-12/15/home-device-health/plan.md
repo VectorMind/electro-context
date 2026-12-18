@@ -6,6 +6,10 @@ The [current Zigbee baseline](baseline.md) and [protocol version inventory](zigb
 
 The [room inventory](rooms.md) shows the assignments available to Health. **All devices** groups them by room and has an explicit unassigned section. **Refresh parents** runs a single user-initiated network map with route collection disabled. The API correlates the result to the scan, saves the observed parent snapshot, and returns timed-out or failed status without discarding earlier evidence. Maps run directly in Zigbee2MQTT can also update the snapshot. There is no scheduled scan.
 
+## Scope decision, 2026-12-18
+
+The owner dropped the guided contact test and the **Contact test needed** status: an untested contact is not a failure. The rows, steps and acceptance points below that mention a contact test no longer apply. The bounded join is deployed. Remaining work is to use it once on a real device.
+
 ## What Home Console shows
 
 Use phone rows, tablet table and device details. Default to **Needs attention**, with **All devices** also available in Health. Each row gives the location, an actionable summary and the age of the last device event. Details show the IEEE or transport identifier, current friendly name, model, observed parent where known, registration, interview and feature evidence, and the current recovery step. Include source and time and pair status colors with text.

@@ -1,4 +1,4 @@
-Status: Open
+Status: Closed
 
 The existing heat-cut journal and the live MQTT test establish the December 12 Bedroom incident timeline. The test at 16:12 verified an Open, Off, 0% demand, Closed and restoration to 22 °C. The `mqtt` bucket returned no contact records over the preceding year. The collector field allowlist explains the gap.
 
@@ -13,3 +13,27 @@ The Bedroom window-side TS0201 reported 18.17 °C at 16:00:52 on December 12, ma
 Replaying the preceding seven days with a 0.6 °C drop over ten minutes and at least two earlier changed samples detected the longer openings after roughly seven and nine minutes. It also flagged five episodes outside recorded open intervals. The journal cannot establish whether those five episodes were genuine openings. Bedroom is a candidate for shadow monitoring. The result does not qualify the current placement and rule for automatic setbacks. The outdoor Rooms location setting was absent from Silent's active Home API environment. The Balcony ambient sensor reported 5.3 °C during the incident and needs placement and exposure verification before use as an outdoor reference.
 
 The owner reported that the Bedroom temperature sensor sat on the stone panel directly above the radiator and will move the window-side temperature sensors next to the windows at handle height. Calibration is parked until a few days of history are available from the new positions. Emergency actuation and the Monitoring list remain open in the handoff.
+
+## 2026-12-18 – Calibration and warning-only detector
+
+The owner confirmed that the window-side sensors have been at handle height for days. The exact move times were not recorded.
+
+Replayed the stored readings from December 13 to 18 against the contact history, with drops of 0.6 to 2.0 °C over 5, 10 and 15 minutes.
+
+| Room | 1.0 °C in 10 minutes | Outside recorded openings |
+| --- | --- | --- |
+| Bedroom | All 4 openings of at least 4 minutes, after 95 to 333 s | 0 |
+| Office | 2 of 4, after 70 and 119 s. The other two did not cool the sensor quickly: one was already open at the start of the period, and one had 10.4 °C outside. | 0 |
+| Living Room | 1 of 9, after 319 s | 13 |
+
+Living Room is excluded. Its sensor reports in 1 °C steps, and the openings there were at the balcony door. The sample is small, and Office in particular needs more openings.
+
+`home-api/window_drops.py` applies this rule to Bedroom and Office and serves `GET /api/home/v1/warnings`. It recomputes the list from InfluxDB on each request, with a 60 s cache, and saves nothing. Drops that overlap a reported opening are left out. Home App 0.11.0 shows the list under **Health → Warnings**.
+
+Run read-only against Silent's InfluxDB, it took 0.3 s and returned four warnings, all from December 12. Three predate contact recording. The fourth, Bedroom at 16:38, had a closed contact and may come from the earlier sensor position. With every contact treated as closed, the replay found six openings since December 13.
+
+Deployed to Silent on 2026-12-18 at 13:49 from home-automation `0378d28`. The live API returned both sensors fresh and the same four warnings. No valve command exists in this code.
+
+## Closed 2026-12-18
+
+The owner closed the plan. Contact history, the calibration and the warnings for Bedroom and Office are live. Changes to sensor placement or hardware, including a finer Living Room sensor, are out of scope. The automatic heating setback was not built. Reopen the plan if the warnings prove reliable and the setback is wanted.
