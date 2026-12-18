@@ -30,7 +30,21 @@ The same morning, the office right window was opened and closed to check Heat Cu
 
 Room temperature history is unaffected. Valve history before the swap stays under the name `living heat` and new data is under `living trv`, both tagged with the room.
 
-The work exposed an older fault. Influx rejected valve readings whose number type differed from the first one in the weekly shard, so whole and half degrees displaced each other. At least 21 readings were lost between December 4 and 18. Temperatures are now always stored as decimals, each in its own point. The current shard already holds `current_heating_setpoint` as an integer, so that one field from the four Eurotronic valves is rejected until the next weekly shard starts. Valve demand and temperature are stored normally.
+The work exposed an older fault. The event history wrote whole numbers as integers, and InfluxDB rejects any other type for the rest of the weekly shard. 23 valve readings were rejected between December 16 and 18.
+
+Home Automation commit `5aad0cc` fixes it. `influx_fields` in `devices.yaml` now gives every stored field one type, and all writes pass through it. `migrate_field_types.py` was rehearsed on a temporary InfluxDB of the same version and then run on Silent at 11:29, with the collector stopped for 5 s.
+
+| Measurement | Week of | Points rewritten and compared |
+| --- | --- | --- |
+| `battery_observation` | December 7 | 740 |
+| `battery_observation` | December 14 | 3,802 |
+| `heating_observation` | December 14 | 1,973 |
+
+The 23 rejected readings were restored from the Zigbee2MQTT journal with their original timestamps. A scan of all 187 stored weeks since May 2023 found no other mixed or wrong types. The originals are on Silent in `~/.local/state/influx-mqtt/type-migration-20261218/`.
+
+## Window check
+
+The balcony window right was opened at 11:20:18 and closed at 11:21:23. The valve confirmed Off at 11:20:31 and Heat at 11:21:26. The room was at 21.5 °C with a 21 °C target, so the valve was already at 0% and only the mode change was visible. The earlier Off test closed it from 100%.
 
 ## Other changes
 

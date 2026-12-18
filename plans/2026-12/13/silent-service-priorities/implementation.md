@@ -20,4 +20,4 @@ The owner ran the move for Heat Cut, Astro, Bathroom and PC Power. Each runs as 
 
 Watchbots was stopped and disabled, then archived. The unit files in Home Automation match the new placement. The Services page lists the moved services.
 
-The move took the four services out of Promtail's system-unit filter, so their logs stopped reaching Loki. The corrected filter is in Home Automation commit `905061d` and takes effect when Promtail restarts. The [Living Room valve packet](../../18/living-shelly-valve/plan.md) tracks that restart.
+The move took the four services out of Promtail's system-unit filter, so their logs stopped reaching Loki. The corrected filter is in Home Automation commit `905061d`. Promtail was restarted at 11:15 and Loki receives their logs again.

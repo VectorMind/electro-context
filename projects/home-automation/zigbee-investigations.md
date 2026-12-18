@@ -10,6 +10,29 @@ Start with the [workspace map](project.yaml), [integration spec](spec.md), and [
 | **Silent** | `ssh silent` reaches the Home Automation integration checkout at `~/raspi` and the live `zigbee2mqtt.service`. The loopback broker publishes runtime version and channel in `lzig/bridge/info` and device details in `lzig/bridge/devices`. The recorded release uses `~/.local/share/zigbee2mqtt-staging/2.14.4/live-data` for `database.db`, `configuration.yaml`, and `log/`. Check the running release and the [deployment record](../../plans/2026-12/13/zigbee2mqtt-migration/implementation.md) when locating live state. |
 | **Sniffer Pi** | `ssh sniffer` reaches the nRF52 dongle and TShark. The [workspace map](project.yaml) lists the capture directory, key file and variable, and extcap version. The verified setup used Nordic's `nrf802154_sniffer.py` v0.8.0 under `~/capture/.nrf802154-*`, with Python and pySerial. Find the dongle under `/dev/serial/by-id/`. The tested capture path is Nordic extcap → named pipe → TShark. Decode on the Pi with a temporary Wireshark profile and keep the key there. [Nordic extcap release](https://github.com/nordicsemi/nRF-Sniffer-for-802.15.4/releases/tag/v0.8.0) · [TShark manual](https://www.wireshark.org/docs/man-pages/tshark.html) |
 
+## Quick start
+
+[`tools/zigbee-sniff.sh`](tools/zigbee-sniff.sh) runs from this checkout and handles the dongle, the pipe and the key.
+
+```bash
+S=projects/home-automation/tools/zigbee-sniff.sh
+bash $S capture living-trv 300        # run in background, act after CAPTURING appears
+bash $S decode <file>.pcap 'zbee_zcl && zbee_nwk.src==0x9086'
+bash $S decode <file>.pcap 'wpan.cmd==4 && wpan.src16==0x9086' frame.time_epoch   # sleepy device polls
+ssh silent "mosquitto_sub -h localhost -t lzig/bridge/devices -C 1" | python -c "import json,sys; [print(hex(d['network_address']), d['ieee_address'], d['friendly_name']) for d in json.load(sys.stdin)]"
+```
+
+| To find | Filter or place |
+| --- | --- |
+| Commands and reports | `zbee_zcl`, with `zbee_nwk.src` or `zbee_nwk.dst` as the short address |
+| Join and rejoin | `wpan.cmd==1 \|\| wpan.cmd==2 \|\| zbee_nwk.cmd.id==6 \|\| zbee_nwk.cmd.id==7` |
+| Same events as the service saw them | Silent: `journalctl -u zigbee2mqtt -o cat`, `Received Zigbee message from '<name>'` |
+| Frame never collected by a sleepy device | Same journal: `Data confirm error (<ieee>` |
+
+Start with the journal. Capture only when the question is about what happened on air: polling, lost frames, joins or silence. Short addresses change after a rejoin. Only one capture can use the dongle. Place it near the device, because it hears that side of the link best.
+
+When a command seems ignored, first measure the poll interval, then compare it with the time of the confirm error. The [Shelly valve](devices/shelly/trv/behaviour.md) is the worked example.
+
 ## Investigation loop
 
 1. **Find the target and baseline.** Use the IEEE address as the stable identity. Get the live channel, current short address, relevant endpoint, and last actual inbound event from Silent. Pick the evidence that would answer the question.
