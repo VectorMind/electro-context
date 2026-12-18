@@ -7,7 +7,7 @@
 | Valve opening | `pi_heating_demand` | Raw value is already 0 to 100%. The Eurotronic raw value is 0 to 255 |
 | Thermometer | `local_temperature` | Sits at the radiator. Use the room sensor for room temperature |
 
-Publish to `lzig/living trv/set` once. Read with `/get`. The extension repeats both until the valve answers, for at most 2 minutes, then logs a warning.
+Publish to `lzig/living trv/set` once. Read with `/get`. The extension repeats both until the valve answers, for at most 2 minutes, then logs a warning. A single red `Publish 'get' … TIMEOUT` error in Zigbee2MQTT is the first read missing the sleeping valve. It is harmless: the repeats are silent, and only the 2-minute warning means the valve did not answer.
 
 ## Window open
 
