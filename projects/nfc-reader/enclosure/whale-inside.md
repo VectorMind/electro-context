@@ -161,7 +161,7 @@ The bellies sliced with the MK3 0.15 mm QUALITY and Prusa PLA presets, which may
 | --- | --- |
 | `model-projects/nfc-reader/whale/parts2.py`, `parts2.json` | The two parts with the holders, the switch cradle and the light channel, the supports and the render sheet. Switch (`SW_*`) and LED constants live here. It also writes STL previews: `part-s2-top.stl` and `part-s2-belly.stl`. |
 | `model-projects/nfc-reader/whale/inside_fit.py`, `inside-fit.json` | Sections through the built parts, component envelopes and their clearances. |
-| `model-projects/nfc-reader/whale/export_stl.py` | Print STLs on a finer grid, in their print orientation. |
+| `model-projects/nfc-reader/whale/generators/belly.py` | The belly as a cad-context model, in print orientation. `cadcon --project nfc-whale verify whale-belly` writes and checks the print files. |
 | `model-projects/nfc-reader/whale/versions/v3/` | The scripts as they were for the v3 belly. |
 | `model-projects/nfc-reader/whale/versions/v1/` | The scripts as they were for the v1 print. Its `parts2.py` builds the printed top. |
 | `model-projects/nfc-reader/whale/slice_stats.py` | Retractions and flow per section from G-code. |

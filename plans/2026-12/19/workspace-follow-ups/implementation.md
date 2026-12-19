@@ -9,8 +9,8 @@ All work was done on 2026-12-19.
 - `~/apps/audio-context` is now a clean Git checkout with its own environment and build. Before the switch, the running code matched `origin/main` except for line endings.
 - The service files are in Git under `deploy/silent/` in audio-context, with the update steps. One unit replaces the base file and its three overrides.
 - `/`, `/tags` and the phone manifest returned the same content before and after the switch. One clip and one preview image also loaded.
-- Set aside, not deleted: `~/apps/retired/` (609 MB) holds the three old folders and the old unit files. `~/.local/share/media-library/before-single-checkout-20261219.db` is a database copy from before the switch.
-- To roll back, move the v2 and melodies-v3 folders back to `~/apps/`, restore the files from `~/apps/retired/media-library-units-2026-12-19/`, run `systemctl --user daemon-reload` and restart `media-library`.
+- The three old folders and unit files (609 MB) were deleted later the same day with the owner's approval. `~/.local/share/media-library/before-single-checkout-20261219.db` is a database copy from before the switch.
+- To roll back, check out an earlier commit in `~/apps/audio-context`, rebuild as described in `deploy/silent/` and restart `media-library`.
 
 No phone sync was run. The phone reads the manifest, which did not change.
 
@@ -19,8 +19,8 @@ No phone sync was run. The phone reads the manifest, which did not change.
 - `~/websites/astro-home-control` moved from `145e17e` to `aa21c6d` and is clean. Its hand edits were already in Git.
 - Seven pages answer, and power and heating events arrive. No switch or valve was operated.
 - The shared light and heating mode stays off.
-- To roll back, check out `145e17e`, apply `~/websites/retired/astro-home-control-2026-12-19/local-edits.patch`, restore the saved `dist` and restart `home-web`.
-- Its `log` folder holds 1.6 GB, because old log files are never removed. Not changed.
+- To roll back, check out an earlier commit, rebuild and restart `home-web`. The saved copy from before the switch was deleted later the same day.
+- 51 old log files were deleted, which took the `log` folder from 1.6 GB to 4 MB. The app still never removes old logs, so it will grow again.
 
 ## private-documents
 
@@ -35,8 +35,12 @@ The names, commands and environment are corrected, and 13 PDFs ran through `even
 ## cad-context
 
 - Agents now commit when asked or when a plan closes with its checks passing. audio-context, flat-cost-manager and private-documents have the same rule in their own words.
-- evidence-engine, 3d-character-context and personal-finance still leave all commits to the owner. Home Console allows commits for verified implementation work.
-- The plan for grid-based models is in `plans/2026-12/19-mesh-grid-models/`. It waits for review.
+- evidence-engine, 3d-character-context and personal-finance have a looser version of it since the same day. Home Console allows commits for verified implementation work.
+- The plan for grid-based models is in `plans/2026-12/19-mesh-grid-models/`. It was approved and implemented the same day.
+
+## evidence-engine is experimental
+
+The owner decided on 2026-12-19 that its search is not used for anything that matters until it is validated. The repository says so in its README and rules, and every search result carries the notice. private-documents, flat-cost-manager, personal-finance and the Drive notes say the same. The status ends when the evaluation gates of its plan `2026-07/10-engine-improvements` pass.
 
 ## Commits
 
@@ -46,5 +50,8 @@ The names, commands and environment are corrected, and 13 PDFs ran through `even
 | private-documents | `ffbe52c` |
 | private-media | `7a5dda7` |
 | flat-cost-manager | `ce8bb1c` |
+| evidence-engine | `49b354d` |
+| 3d-character-context | `0c42ff1` |
+| personal-finance | `77e4cda` |
 | .agents | `eb2d6cb` |
 | cad-context | `75d7479`, `7c81476` |

@@ -4,7 +4,7 @@ Closed 2026-12-17: SQLite and file-by-file sync deployed and verified on the A13
 
 # SQLite and file-by-file playback deployment
 
-> Since 2026-12-19 the service runs from `~/apps/audio-context`. The folders and rollback steps below were moved, see [workspace follow-ups](../../19/workspace-follow-ups/implementation.md#media-library-on-silent).
+> Since 2026-12-19 the service runs from `~/apps/audio-context`. The folders below were deleted, so the rollback steps no longer work. See [workspace follow-ups](../../19/workspace-follow-ups/implementation.md#media-library-on-silent).
 
 Deployed to `silent` and the connected Samsung A13 on 2026-12-06. The Media Library remains available at `http://10.0.0.91:4322/`. The user systemd app service is enabled at boot and uses the existing rclone Drive mount.
 

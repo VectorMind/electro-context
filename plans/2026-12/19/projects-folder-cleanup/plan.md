@@ -2,7 +2,7 @@
 
 Separate what you made from what was downloaded in `C:\Projects`, give your own work a versioned or synced home, and keep the rest as a frozen archive. Broken paths in old projects are acceptable.
 
-**State:** parked on 2026-12-19. The figures come from the [workspace assessment](../workspace-architecture/assessment.md#cprojects).
+**State:** approved on 2026-12-19. Steps 1 to 3 are done, see [implementation.md](implementation.md). The figures come from the [workspace assessment](../workspace-architecture/assessment.md#cprojects).
 
 ## Starting point
 

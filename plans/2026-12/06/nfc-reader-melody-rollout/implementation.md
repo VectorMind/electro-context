@@ -1,6 +1,6 @@
 # Melody release on the private Media Library
 
-> Since 2026-12-19 the service runs from `~/apps/audio-context`. The folders and rollback steps below were moved, see [workspace follow-ups](../../19/workspace-follow-ups/implementation.md#media-library-on-silent).
+> Since 2026-12-19 the service runs from `~/apps/audio-context`. The folders below were deleted, so the rollback steps no longer work. See [workspace follow-ups](../../19/workspace-follow-ups/implementation.md#media-library-on-silent).
 
 ## Release inputs
 
