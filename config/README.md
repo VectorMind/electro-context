@@ -4,6 +4,10 @@ Project manifests name a root and a relative path. For dev, drive_projects, oned
 
 Copy host.example.toml to the user config location to customize a machine. This convention can be followed directly by agents and later by Python tooling using tomllib. No config generation or Python install is needed for intake.
 
+## What each computer has
+
+`python scripts/host_inventory.py --fetch` writes the repositories, their commits and the local downloads of the computer it runs on to `hosts/<name>.md` and `.json` in `drive_projects`. It also writes `PROJECT-MAP.md` there, which shows every place of each project that has a manifest. It needs Python 3.11 and no packages. Read those files to learn what another computer has, and check their date first.
+
 ## Checking dependencies
 
 The Windows defaults are `C:/dev`, `~/My Drive/Projects`, `~/OneDrive` and `C:/Projects` for vendor kits and the Rovi robot material. The owner's old projects are in `onedrive` under `Projects`. See [host.example.toml](host.example.toml) for the format to use when a root differs on your machine.
