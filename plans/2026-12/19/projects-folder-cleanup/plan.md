@@ -37,7 +37,7 @@ Protocols and chips get an entry in `OneDrive/Projects/topics.md`, never a folde
 2. **Extract local changes** as patches from the 12 public clones that have them, starting with `dwm1001` and `dwm1001-examples`. Compare the two nRF5 SDK copies, `_current` and `_org`, for five changed files.
 3. **List the rest.** A script writes one row per folder: origin, version, size, last change and proposed destination. You review the list.
 4. **Describe the folder** in `C:\Projects\README.md` and `_guide`: what each folder is, a topic index, sizes, the proposed layout, and what to watch when folders move.
-5. **Move** with `relocate.py`: repositories to `C:\dev`, own work to OneDrive, vendor kits to one folder.
+5. **Move** with a script that can undo every move, now `folder_moves.py` in `src/electro_context`: repositories to `C:\dev`, own work to OneDrive, vendor kits to one folder.
 6. **Assess the SDK workspaces**: which are modified, which are duplicates, which can be downloaded again. Delete the ones that hold nothing of value.
 
 ## Decisions

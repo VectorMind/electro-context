@@ -1,7 +1,7 @@
 """Write a rough picture of this computer to Google Drive, so that people and agents on other hosts can see it.
 
-python scripts/host_inventory.py            use what Git already knows
-python scripts/host_inventory.py --fetch    ask the remotes of the own repositories first
+uv run python -m electro_context.host_inventory            use what Git already knows
+uv run python -m electro_context.host_inventory --fetch    ask the remotes of the own repositories first
 
 Writes hosts/<name>.md, hosts/<name>.json and PROJECT-MAP.md below the root drive_projects.
 Only reads repositories, apart from the fetch. Paths come from the roots in config/README.md.
@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parents[1]
+HERE = Path(__file__).resolve().parents[2]
 ENV = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_SSH_COMMAND": "ssh -o BatchMode=yes -o ConnectTimeout=10"}
 ENTRY = re.compile(r"""^(\w+):\s*\{root:\s*(\w+),\s*path:\s*["']?([^"',}]+)["']?""")
 ROOT_NAMES = {"dev": "dev", "drive_projects": "Google Drive Projects", "onedrive": "OneDrive", "old_projects": "local Projects"}

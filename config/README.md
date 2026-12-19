@@ -6,7 +6,7 @@ Copy host.example.toml to the user config location to customize a machine. This 
 
 ## What each computer has
 
-`python scripts/host_inventory.py --fetch` writes the repositories, their commits and the local downloads of the computer it runs on to `hosts/<name>.md` and `.json` in `drive_projects`. It also writes `PROJECT-MAP.md` there, which shows every place of each project that has a manifest. It needs Python 3.11 and no packages. Read those files to learn what another computer has, and check their date first.
+`uv run python -m electro_context.host_inventory --fetch` writes the repositories, their commits and the local downloads of the computer it runs on to `hosts/<name>.md` and `.json` in `drive_projects`. It also writes `PROJECT-MAP.md` there, which shows every place of each project that has a manifest. It needs uv. Read those files to learn what another computer has, and check their date first.
 
 ## Checking dependencies
 

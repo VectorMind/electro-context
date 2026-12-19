@@ -29,7 +29,7 @@ Carried out on 2026-12-19.
 ## Checks
 
 - File count and size of every moved folder matched before and after. All 41 repositories kept their commit and their local changes.
-- `compare_zips.py` compared every unpacked folder with the zip that stays, by size and checksum.
+- A script, now `file_copies.py` in `src/electro_context`, compared every unpacked folder with the zip that stays, by size and checksum.
 - Every own file of the safety copy was found in OneDrive by SHA-256, except those of `room_view_bot`, which did not move, and `tesseract-test`, which was dropped.
 - The move, undo, clean and delete steps ran on a mock tree first, with folders held open the way VS Code does it.
 - The Wi-Fi login was removed from `matter-esp32/app/sdkconfig` before the folder reached OneDrive. The Zigbee network key stays in `C:\dev\public\Koenkk\zigbee2mqtt\data` only.
