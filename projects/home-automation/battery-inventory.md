@@ -1,6 +1,6 @@
 # Battery device inventory
 
-This inventory covers **35 Zigbee devices** and **2 Hue accessories**. The review list holds additional configured aliases whose installation needs confirmation.
+This inventory covers **35 Zigbee devices** and **1 Hue accessory**. The review list holds additional configured aliases whose installation needs confirmation.
 
 Home Automation's `home-api/battery-inventory.yaml` holds the device identity, room, model and cell profile. This Markdown table describes the installed-device inventory and replacement parts.
 
@@ -30,7 +30,6 @@ Home Automation's `home-api/battery-inventory.yaml` holds the device identity, r
 | Living room | living heater weather | Weather sensor | WSD500A · Zigbee | 2 × AAA |
 | Living room | living weather | Weather sensor | TS0201 · Zigbee | 2 × AAA (matching fingerprint) |
 | Living room | living window weather | Weather sensor | SNZB-02B · Zigbee | 2 × AAA |
-| Living room | Livingroom Switch | Light switch | RWL021 · Hue | 1 × CR2450 |
 | Living room | sonos button | Button | WXKG12LM · Zigbee | 1 × CR2032 |
 | Bedroom | bed light button | Button | WXKG11LM · Zigbee | 1 × CR2032 |
 | Bedroom | bedroom double switch | Light switch | WXKG07LM · Zigbee | 1 × CR2032 |
