@@ -23,3 +23,9 @@ Assign one owner per edit. A handoff names the target workspace, relevant spec s
 Record actual edits and verification in implementation.md once work has begun. Mark measured, documented and unverified claims distinctly. Transfer accepted cross-component decisions into the device spec in the same change. Move the packet from the open index to the closed index when its exit checks are met. Preserve any pending physical checks explicitly. Commit and push every repository the plan changed, and list the commits in implementation.md.
 
 For a built device, add projects/<device>/builds/<id>.md with board revisions, PCB source revision, firmware commit and toolchain, enclosure source version, exact print/fabrication assets and bench evidence. Include a checksum for mutable binary inputs. Website documentation can then refer to the specific build it describes.
+
+## Rules across repositories
+
+Every repository is self-contained: a clone is enough to work in it. There is no central template. Repositories link to each other where useful, and a periodic assessment compares their rules.
+
+When a repository departs from a common rule on purpose, it states the departure and the reason in its own AGENTS.md or WORKFLOW.md. The assessment treats an unexplained difference as possible drift and asks the owner. It does not align it automatically.

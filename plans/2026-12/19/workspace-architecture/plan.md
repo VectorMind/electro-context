@@ -28,6 +28,8 @@ The split between cad-context, `model-projects` and Drive was right. cad-context
 
 ## Follow-ups
 
+The [follow-up packet](../workspace-follow-ups/implementation.md) completed the Media Library, Home Webapp, private-documents, `.agents` and cad-context rows on the same day.
+
 | Topic | Next step | Where |
 | --- | --- | --- |
 | `C:\Projects` | Start the [parked cleanup plan](../projects-folder-cleanup/plan.md) | electro-context |

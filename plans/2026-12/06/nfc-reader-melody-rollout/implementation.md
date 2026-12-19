@@ -1,5 +1,7 @@
 # Melody release on the private Media Library
 
+> Since 2026-12-19 the service runs from `~/apps/audio-context`. The folders and rollback steps below were moved, see [workspace follow-ups](../../19/workspace-follow-ups/implementation.md#media-library-on-silent).
+
 ## Release inputs
 
 - [Melody context](../../../../projects/nfc-reader/melodies/README.md) records the current versions and how to revise their MIDI. [Score provenance](../../../../projects/nfc-reader/melodies/sources.md) identifies every reference edition.
