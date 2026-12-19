@@ -6,6 +6,6 @@ Copy host.example.toml to the user config location to customize a machine. This 
 
 ## Checking dependencies
 
-The Windows defaults are `C:/dev`, `~/My Drive/Projects`, `~/OneDrive` and `C:/Projects` for the archive of old projects. See [host.example.toml](host.example.toml) for the format to use when a root differs on your machine.
+The Windows defaults are `C:/dev`, `~/My Drive/Projects`, `~/OneDrive` and `C:/Projects` for vendor kits and the Rovi robot material. The owner's old projects are in `onedrive` under `Projects`. See [host.example.toml](host.example.toml) for the format to use when a root differs on your machine.
 
 When starting a handoff, resolve its manifest entries and check the required paths and files. A repository entry may provide a `clone_url` for restoring its checkout. An empty device Drive folder is valid until the task requires a specific evidence file. Create the project cache on first use and check planned outputs when their owning task produces them.

@@ -1,0 +1,170 @@
+{"op": "delete", "path": "old/ESP32/chip/build", "files": 2782, "bytes": 318289866}
+{"op": "move", "old": "old/BME688/BME68x-Sensor-API", "new": "dev/boschsensortec/BME68x-Sensor-API", "files": 63, "bytes": 233536}
+{"op": "move", "old": "old/BME688/Bosch-BME68x-Library", "new": "dev/boschsensortec/Bosch-BME68x-Library", "files": 44, "bytes": 223715}
+{"op": "move", "old": "old/BME688/Bosch-BSEC2-Library", "new": "dev/boschsensortec/Bosch-BSEC2-Library", "files": 92, "bytes": 3652293}
+{"op": "move", "old": "old/Decawave/sources/dwm1001-examples", "new": "dev/Decawave/dwm1001-examples", "files": 3158, "bytes": 132001615}
+{"op": "move", "old": "old/Decawave/sources/dwm1001", "new": "dev/foldedtoad/dwm1001", "files": 4404, "bytes": 86682572}
+{"op": "move", "old": "old/Decawave/sources/uwb-apps", "new": "dev/Decawave/uwb-apps", "files": 114, "bytes": 30276905}
+{"op": "move", "old": "old/Decawave/sources/uwb-core", "new": "dev/Decawave/uwb-core", "files": 926, "bytes": 5425512}
+{"op": "move", "old": "old/Decawave/sources/uwb-dw1000", "new": "dev/Decawave/uwb-dw1000", "files": 57, "bytes": 548332}
+{"op": "move", "old": "old/ESP32/OpenWeather", "new": "dev/Bodmer/OpenWeather", "files": 122, "bytes": 1746387}
+{"op": "move", "old": "old/ESP32/T5-Ink-Screen-Series", "new": "dev/Xinyuan-LilyGO/T5-Ink-Screen-Series", "files": 1690, "bytes": 345463447}
+{"op": "move", "old": "old/ESP32/TFT_eSPI_ttgo_t-display", "new": "dev/ESP32Home/TFT_eSPI_ttgo_t-display", "files": 510, "bytes": 37131521}
+{"op": "move", "old": "old/ESP32/TTGO-T-Display", "new": "dev/Xinyuan-LilyGO/TTGO-T-Display", "files": 531, "bytes": 24438657}
+{"op": "move", "old": "old/ESP32/TTGO-TS", "new": "dev/LilyGO/TTGO-TS", "files": 138, "bytes": 21227136}
+{"op": "move", "old": "old/ESP32/arduino-esp32", "new": "dev/espressif/arduino-esp32", "files": 2160, "bytes": 2572820676}
+{"op": "move", "old": "old/ESP32/epd-library-arduino", "new": "dev/soonuse/epd-library-arduino", "files": 245, "bytes": 4486983}
+{"op": "move", "old": "old/ESP32/esphome", "new": "dev/esphome/esphome", "files": 3522, "bytes": 35250721}
+{"op": "move", "old": "old/ESP32/platform-espressif32", "new": "dev/platformio/platform-espressif32", "files": 1282, "bytes": 10503692}
+{"op": "move", "old": "old/platform-espressif32", "new": "dev/platformio/platform-espressif32-v1.12", "files": 480, "bytes": 2398475}
+{"op": "move", "old": "old/platform-nordicnrf52", "new": "dev/platformio/platform-nordicnrf52", "files": 238, "bytes": 35681115}
+{"op": "clean", "path": "C:\\Projects\\zap\\node_modules", "files": 65783, "bytes": 847934110}
+{"op": "move", "old": "old/zap", "new": "dev/project-chip/zap", "files": 427, "bytes": 21044369}
+{"op": "move", "old": "old/NordicRF/nRF-Sniffer-for-802.15.4", "new": "dev/NordicSemiconductor/nRF-Sniffer-for-802.15.4", "files": 117, "bytes": 3434493}
+{"op": "move", "old": "old/NordicRF/pylink", "new": "dev/square/pylink", "files": 211, "bytes": 2286685}
+{"op": "move", "old": "old/micropython", "new": "dev/micropython/micropython", "files": 16772, "bytes": 879100774}
+{"op": "move", "old": "old/thread-tag/Adafruit_MS8607", "new": "dev/adafruit/Adafruit_MS8607", "files": 38, "bytes": 885533}
+{"op": "move", "old": "old/thread-tag/nRF-IEEE-802.15.4-radio-driver", "new": "dev/NordicSemiconductor/nRF-IEEE-802.15.4-radio-driver", "files": 165, "bytes": 3143950}
+{"op": "move", "old": "old/thread-tag/openthread", "new": "dev/openthread/openthread", "files": 4566, "bytes": 196708586}
+{"op": "move", "old": "old/thread-tag/ot-br-posix", "new": "dev/openthread/ot-br-posix", "files": 3915, "bytes": 531191458}
+{"op": "move", "old": "old/zigbee/Z-Stack-firmware", "new": "dev/Koenkk/Z-Stack-firmware", "files": 72, "bytes": 42493304}
+{"op": "move", "old": "old/zigbee/zigbee2mqtt", "new": "dev/Koenkk/zigbee2mqtt", "files": 34934, "bytes": 273489615}
+{"op": "move", "old": "old/zigbee/zigbee2mqtt.io", "new": "dev/Koenkk/zigbee2mqtt.io", "files": 4959, "bytes": 116396859}
+{"op": "move", "old": "old/kicad/SparkFun-KiCad-Libraries", "new": "dev/sparkfun/SparkFun-KiCad-Libraries", "files": 1192, "bytes": 28434214}
+{"op": "move", "old": "old/kicad/digikey-kicad-library", "new": "dev/Digi-Key/digikey-kicad-library", "files": 2338, "bytes": 8972155}
+{"op": "move", "old": "old/eagle/STM32_IoT_Boards", "new": "dev/wassfila/STM32_IoT_Boards", "files": 362, "bytes": 1493560}
+{"op": "move", "old": "old/stm/STM32CubeF4", "new": "dev/STMicroelectronics/STM32CubeF4", "files": 38893, "bytes": 1469857642}
+{"op": "move", "old": "old/stm/STM32F4_USB_MICROPHONE", "new": "dev/iliasam/STM32F4_USB_MICROPHONE", "files": 169, "bytes": 4063663}
+{"op": "move", "old": "old/stm/stm32-i2s-examples", "new": "dev/afiskon/stm32-i2s-examples", "files": 143, "bytes": 3634012}
+{"op": "move", "old": "old/stm/_packages-tool-stm32duino", "new": "dev/stm32duino/Arduino_Tools", "files": 2475, "bytes": 51380784}
+{"op": "move", "old": "old/stm/packages-framework-arduinoststm32", "new": "dev/stm32duino/Arduino_Core_STM32", "files": 4478, "bytes": 444757580}
+{"op": "move", "old": "old/stm/packages-tool-stm32duino", "new": "dev/rogerclarkmelbourne/Arduino_STM32", "files": 2264, "bytes": 107123467}
+{"op": "move", "old": "old/stm/platforms-ststm32", "new": "dev/platformio/platform-ststm32", "files": 760, "bytes": 133042825}
+{"op": "move", "old": "old/webrtc/webrtc-working-example", "new": "dev/pfertyk/webrtc-working-example", "files": 97, "bytes": 1042293}
+{"op": "move", "old": "old/Decawave/sources/lib_cmd.txt", "new": "projects/uwb-ranging/lib_cmd.txt", "files": 1, "bytes": 1311}
+{"op": "move", "old": "old/Decawave/sources/r2.0_cmd.txt", "new": "projects/uwb-ranging/r2.0_cmd.txt", "files": 1, "bytes": 1373}
+{"op": "move", "old": "old/ESP32/chip", "new": "projects/matter-esp32/app", "files": 31, "bytes": 164691}
+{"op": "move", "old": "old/NordicRF/design", "new": "projects/nrf-esb/design", "files": 2, "bytes": 777239}
+{"op": "move", "old": "old/net_capture.log", "new": "projects/uwb-ranging/captures/net_capture.log", "files": 1, "bytes": 2378878}
+{"op": "move", "old": "old/putty.log", "new": "projects/uwb-ranging/captures/putty.log", "files": 1, "bytes": 80}
+{"op": "move", "old": "old/BME688/bme_ai-studio-v2-0-0-win.zip", "new": "old/sdk/bosch/bme-ai-studio-2.0.0.zip", "files": 1, "bytes": 360268677}
+{"op": "move", "old": "old/BME688/DevKit-HUZZAH32", "new": "old/sdk/bosch/DevKit-HUZZAH32", "files": 3615, "bytes": 986359090}
+{"op": "move", "old": "old/Thingy53/bst-bme688-ds000.pdf", "new": "old/sdk/bosch/bst-bme688-ds000.pdf", "files": 1, "bytes": 2052945}
+{"op": "move", "old": "old/Thingy53/2022-08-03-precompiled-application-firmware", "new": "old/sdk/nordic/thingy53-firmware-2022-08-03", "files": 18, "bytes": 10661349}
+{"op": "move", "old": "old/Thingy53/2022-08-03-precompiled-application-firmware.zip", "new": "old/sdk/nordic/thingy53-firmware-2022-08-03.zip", "files": 1, "bytes": 5546221}
+{"op": "move", "old": "old/Thingy53/thingy53---hardware-files-0_8_0", "new": "old/sdk/nordic/thingy53-hardware-0.8.0", "files": 88, "bytes": 41999729}
+{"op": "move", "old": "old/Thingy53/thingy53---hardware-files-0_8_0.zip", "new": "old/sdk/nordic/thingy53-hardware-0.8.0.zip", "files": 1, "bytes": 22193431}
+{"op": "move", "old": "old/NordicRF/nRF5_SDK_for_Thread_and_Zigbee_2.0.0_29775ac_current", "new": "old/sdk/nordic/nRF5_SDK_for_Thread_and_Zigbee_2.0.0_29775ac_current", "files": 10664, "bytes": 898467349}
+{"op": "move", "old": "old/NordicRF/nRF5_SDK_for_Thread_and_Zigbee_v4.1.0_32ce5f8.zip", "new": "old/sdk/nordic/nRF5_SDK_for_Thread_and_Zigbee_v4.1.0_32ce5f8.zip", "files": 1, "bytes": 231513877}
+{"op": "move", "old": "old/NordicRF/RaspPi_OT_Border_Router_Demo_v4.1.0-1.alpha.zip", "new": "old/sdk/nordic/RaspPi_OT_Border_Router_Demo_v4.1.0-1.alpha.zip", "files": 1, "bytes": 390907009}
+{"op": "move", "old": "old/NordicRF/PPK2_User_Guide_20210226.pdf", "new": "old/sdk/nordic/PPK2_User_Guide_20210226.pdf", "files": 1, "bytes": 6231721}
+{"op": "move", "old": "old/zigbee/cc2538-bsl-master", "new": "old/sdk/ti/cc2538-bsl-master", "files": 9, "bytes": 812865}
+{"op": "move", "old": "old/zigbee/cc2538-bsl-master.zip", "new": "old/sdk/ti/cc2538-bsl-master.zip", "files": 1, "bytes": 18523}
+{"op": "move", "old": "old/zigbee/flash-programmer-1.12.8.zip", "new": "old/sdk/ti/flash-programmer-1.12.8.zip", "files": 1, "bytes": 19146127}
+{"op": "move", "old": "old/zigbee/ZBOSS_Datasheet_v1.5.pdf", "new": "old/sdk/dsr/ZBOSS_Datasheet_v1.5.pdf", "files": 1, "bytes": 3080860}
+{"op": "move", "old": "old/eagle/Eagle-Libraries-master", "new": "old/sdk/eagle/Eagle-Libraries-master", "files": 1040, "bytes": 66165416}
+{"op": "move", "old": "old/eagle/Eagle-Libraries-master.zip", "new": "old/sdk/eagle/Eagle-Libraries-master.zip", "files": 1, "bytes": 13861195}
+{"op": "move", "old": "old/ESP32/1.28inch_ESP32-2424S012", "new": "old/sdk/display-boards/1.28inch_ESP32-2424S012", "files": 2381, "bytes": 379579863}
+{"op": "move", "old": "old/ESP32/1.28inch_ESP32-2424S012.zip", "new": "old/sdk/display-boards/1.28inch_ESP32-2424S012.zip", "files": 1, "bytes": 118417978}
+{"op": "move", "old": "old/ESP32/S3-Wall-LCD-TFT", "new": "old/sdk/display-boards/S3-Wall-LCD-TFT", "files": 2355, "bytes": 336153419}
+{"op": "move", "old": "old/stm/STM32_Examples", "new": "old/sdk/st/STM32_Examples", "files": 5205, "bytes": 564754277}
+{"op": "move", "old": "old/stm/STM32H747", "new": "old/sdk/st/STM32H747", "files": 3, "bytes": 2995347}
+{"op": "move", "old": "old/BME688/samples_projects", "new": "projects/gas-sensor/ai-studio", "files": 55, "bytes": 5700708}
+{"op": "move", "old": "old/BME688/BME688_x8 - Datasets.lnk", "new": "projects/gas-sensor/ai-studio/BME688_x8 - Datasets.lnk", "files": 1, "bytes": 912}
+{"op": "move", "old": "old/BME688/Doc-BME688.lnk", "new": "projects/gas-sensor/ai-studio/Doc-BME688.lnk", "files": 1, "bytes": 1012}
+{"op": "move", "old": "old/Thingy53/current-scope", "new": "projects/thingy53-power/recordings", "files": 3, "bytes": 7535246}
+{"op": "move", "old": "old/thread-tag", "new": "projects/thread-sensor-tag/recordings", "files": 16, "bytes": 92750301}
+{"op": "move", "old": "old/zigbee", "new": "projects/zigbee-network/captures", "files": 11, "bytes": 39937}
+{"op": "move", "old": "old/eagle", "new": "projects/eagle-boards/boards", "files": 289, "bytes": 10368426}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/DW3000_API_C0_rev4p0/API/nRF52840-DK/dw3000_api.emSession", "sha": "714470a562ff6b90301fe7e2eaf66138b6fde96f6fac3684a5eacc8e1f27e4da"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/arm-mbed/Grob&Stadler - DecaWave.zip", "sha": "2e51d2d5646ce6c7772c127dd300b240aeb9472883087bada5dd2802d4cf68d8"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/dwm1001-examples/deca_driver_4/deca_device.c", "sha": "74830637359fba2c4b476115d48be0476f6886a60d67369c7f235004e472d9eb"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/dwm1001-examples/deca_driver_4/deca_device_api.h", "sha": "90b762f2f2fcca1cdb73401202478f26e8ee9ed2a9dfb71e8f22a16f38794a35"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/dwm1001-examples/deca_driver_4/deca_param_types.h", "sha": "fa560ec27bbc96196dd5d3a811ee56499d49498c491af6b37a3d7c62b94e826e"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/dwm1001-examples/deca_driver_4/deca_params_init.c", "sha": "23ee5752525ee5bedd6a0e1c76198ad2f9b46fdfa3124148236a030aa794e6f5"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/dwm1001-examples/deca_driver_4/deca_range_tables.c", "sha": "54895a8f47e9fd36188746d3ab31b425be7b49e0c3662ec2c6eddc2a98ad360b"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/dwm1001-examples/deca_driver_4/deca_regs.h", "sha": "73d57f9dfbd10579047385f42ca381555b12cf73552e9dc0d3952907fd9bb406"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/dwm1001-examples/deca_driver_4/deca_types.h", "sha": "482c07d17fbf47de049b09f80eeeb22ff5e72e40c43e322a722cab351d09631a"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/dwm1001-examples/deca_driver_4/deca_version.h", "sha": "17add28767fd9550f4c82e0fe3955a3558f04f40602b9b8bd78e6183659cbe07"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/dwm1001-examples/deca_driver_4/disclaimer.txt", "sha": "3b30f811857f277329a762f4e19276f6c7c35ddf680f1039b6e9acde8f182edc"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/dwm1001-examples/deca_driver_4/port/port_platform.c", "sha": "c177f2d2134f079c978b8c7abb6ca9184c8db18177930276da78ec8214ca608f"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/dwm1001-examples/deca_driver_4/port/port_platform.h", "sha": "548eff05ae365a7f0817a2a8b879974b9d67a23cee39711ae40625bc154dd4c8"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/dwm1001-examples/examples/rx_sniff/SES/.gitignore", "sha": "b2439bcb8dee14b685f137f294b0e0cb62f5aadf45143ce01d79777d435a93b4"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/dwm1001-examples/examples/rx_sniff/SES/RTE/flash_placement.xml", "sha": "0afaa3114007033de7b2300375e51dfcfffe0fc954f48eba675e8a5df9d82f7b"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/dwm1001-examples/examples/rx_sniff/SES/RTE/thumb_crt0.s", "sha": "78e036054ea2b93ec1b545a1c16d3795f72ba797404e127829d431f06d476825"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/dwm1001-examples/examples/rx_sniff/SES/ss_twr_init.emProject", "sha": "845547ee0bae4b7a35a5d71cedd33a932761614a3acb3fca5793f8a9bb007a17"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/dwm1001-examples/examples/rx_sniff/SES/ss_twr_init.emSession", "sha": "5be3c4001f633080ebbe1ad2a666d9506ea0b8ce12806fef48c9e99cf40405e0"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/dwm1001-examples/examples/rx_sniff/SES/ss_twr_init_nrf52832_xxaa.jlink", "sha": "b90fe11f71a29981b94d52058bdaa103586ad0f2c628f84d03ae760ddefcb8b8"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/dwm1001-examples/examples/rx_sniff/UART/UART.c", "sha": "d9f7520080b22e99f328d16ad2cd7c4aac54e3f731d84491d8bdbd3f08089ce5"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/dwm1001-examples/examples/rx_sniff/UART/UART.h", "sha": "76508a4bcfe47287b82b842a9d83e411ebbb16d3ba224bd442c9ec5a2f077ab4"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/dwm1001-examples/examples/rx_sniff/config/sdk_config.h", "sha": "f1eaaf06f20b447bc46b89e9b0011d9280bd07f74e573f48690adfcb02b708b1"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/dwm1001-examples/examples/rx_sniff/main.c", "sha": "bc9827ad594c08266c256cd42d615fcdcc7791c12be9d9022461045b252b3594"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/module_DWM1001C_TDoA_Tag_Sources_1.3/examples/tdoa_tag/tdoa_tag.emSession", "sha": "d55dd73631c0a1c7792b91bd0880421c45a1826db00f072f46aeb15ca048d2ea"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/v9_dwm_on_board_package/examples/dwm-api-test/dwm-api-test.emSession", "sha": "b02935226bdc52f1c0a2d7555940ecc84e354ffc5c0e3563edda89c1c2b30369"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/v9_dwm_on_board_package/examples/dwm-simple/dwm-simple.emSession", "sha": "df1a474f7422560b85eb755bd3246f3f404e8a7b749a43bf489bed728393aea8"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/v9_dwm_on_board_package/examples/dwm-sniffer-fail/dwm-simple.c", "sha": "cc2c146ef97240d7c8cf4eecf3f014fec5fe966dacbf63240ac362df7bf55c9d"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave/sources/v9_dwm_on_board_package/examples/dwm-sniffer-fail/dwm-simple.emSession", "sha": "bc9bfb09b36897d76d69fd90343abac65f76bae5eea286e2b2125036d6d6d3c6"}
+{"op": "copy", "new": "projects/unsorted/edits/ESP32/S3-Wall-LCD-TFT/4.0inch_ESP32-4848S040/1-Demo/Demo_Arduino/2_1_Helloworld/2_1_Helloworld.ino", "sha": "4d9729b17d211c11063cb613bded52b6109decb49945ad6d558cee70ee6bcb14"}
+{"op": "copy", "new": "projects/thread-sensor-tag/edits/NordicRF/nRF5_SDK_for_Thread_and_Zigbee_2.0.0_29775ac_current/examples/thread/mqttsn_client_publisher_/main.c", "sha": "1618483cbe2cdac8db17c06598585ed99bdad80d8403f5e56215bb09a2994e23"}
+{"op": "copy", "new": "projects/thread-sensor-tag/edits/NordicRF/nRF5_SDK_for_Thread_and_Zigbee_v4.1.0_32ce5f8/examples/thread/cli/ftd/usb/pca10059/mbr/armgcc/thread_cli_ftd_usb_gcc_nrf52.ld", "sha": "1d795ccb881be8257c8db349e45e51a44ee0161da3d009c5b49177d1e18183b7"}
+{"op": "copy", "new": "projects/thread-sensor-tag/edits/NordicRF/nRF5_SDK_for_Thread_and_Zigbee_v4.1.0_32ce5f8/examples/thread/mqttsn_sleepy_publisher/pca10056/blank/config/sdk_config.h", "sha": "41a4e615c0cd0c278c6cc6921c6bae1fc59d1cd853a95b1a0a2a197e22559881"}
+{"op": "copy", "new": "projects/thread-sensor-tag/edits/NordicRF/nRF5_SDK_for_Thread_and_Zigbee_v4.1.0_32ce5f8/external/openthread/include/config/backbone_router.h", "sha": "c0a22051b80f710740f035234fdb81563c477ad07f7214b437507b80e4b8f59c"}
+{"op": "copy", "new": "projects/thread-sensor-tag/edits/NordicRF/nRF5_SDK_for_Thread_and_Zigbee_v4.1.0_32ce5f8/external/openthread/include/openthread/udp.h", "sha": "ef2bcdad097b384fb3ed2031ef449ee81c897b369b9d3b2a1b1c11cee03399f3"}
+{"op": "copy", "new": "projects/thread-sensor-tag/edits/micropython/ports/nrf/boards/thread_sensor_tag/mpconfigboard.h", "sha": "aed0ef702bf35b7d385810372080ebe298c19668011e92dbdac8b769c237c157"}
+{"op": "copy", "new": "projects/thread-sensor-tag/edits/micropython/ports/nrf/boards/thread_sensor_tag/mpconfigboard.mk", "sha": "389a3a2a4a19d58f685cde4a08af9312c382782f896557ddd276a63bb03df004"}
+{"op": "copy", "new": "projects/thread-sensor-tag/edits/micropython/ports/nrf/boards/thread_sensor_tag/pins.csv", "sha": "3d14691ae8527bc8b45bb53bbcf2b7c56eb4d774edc4a90dda277bc5fba23166"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave-sources-dwm1001-examples.patch", "sha": "13c7dba7797a6431147dab4dfea1592810fd62c8bf7f5c672e6d24f0d23222d2"}
+{"op": "copy", "new": "projects/uwb-ranging/edits/Decawave-sources-dwm1001.patch", "sha": "032e4181d39df11f3269046ab7d28fa85570a102d42a560476fd2dfd5810e7d5"}
+{"op": "copy", "new": "projects/unsorted/edits/ESP32-T5-Ink-Screen-Series.patch", "sha": "ceabb985533521063535af14219faf96a38a699b1e59502509f3588c8d900d6b"}
+{"op": "copy", "new": "projects/thread-sensor-tag/edits/nRF5_SDK_Thread_Zigbee_2.0.0_29775ac.patch", "sha": "5e46c472c7efb5f5696ef75f1b1be8bc711f614dfc84e52206960ed1e9064f55"}
+{"op": "copy", "new": "projects/unsorted/edits/zigbee-zigbee2mqtt.io.patch", "sha": "6794a7bcef3c8e7232cc5963229a6e6cb852eeb7318a1273d826347463ae1007"}
+{"op": "copy", "new": "projects/unsorted/edits/zp-zephyrproject-zephyr.patch", "sha": "189d601b46ca0c4a6dc17707560afc7de6bef50d376501e04c9d4c15b79783cf"}
+{"op": "clean", "path": "C:\\dev\\Decawave\\dwm1001-examples\\examples\\rx_sniff\\SES\\Output\\nrf52832_xxaa\\Obj", "files": 102, "bytes": 861459}
+{"op": "clean", "path": "C:\\dev\\Decawave\\dwm1001-examples\\examples\\ss_twr_init\\SES\\Output\\nrf52832_xxaa\\Obj", "files": 120, "bytes": 1517589}
+{"op": "clean", "path": "C:\\dev\\Decawave\\dwm1001-examples\\examples\\ss_twr_init_int\\SES\\Output\\nrf52832_xxaa\\Obj", "files": 104, "bytes": 889391}
+{"op": "clean", "path": "C:\\dev\\Decawave\\dwm1001-examples\\examples\\ss_twr_resp\\SES\\Output\\nrf52832_xxaa\\Obj", "files": 98, "bytes": 834699}
+{"op": "clean", "path": "C:\\dev\\foldedtoad\\dwm1001\\build", "files": 0, "bytes": 0}
+{"op": "clean", "path": "C:\\dev\\foldedtoad\\dwm1001\\examples\\ex_02a_simple_rx\\build", "files": 678, "bytes": 10512189}
+{"op": "clean", "path": "C:\\dev\\foldedtoad\\dwm1001\\examples\\ex_02c_rx_diagnostics\\build", "files": 678, "bytes": 10465548}
+{"op": "clean", "path": "C:\\dev\\foldedtoad\\dwm1001\\examples\\ex_02d_rx_sniff\\build", "files": 678, "bytes": 10480702}
+{"op": "clean", "path": "C:\\dev\\foldedtoad\\dwm1001\\examples\\ex_05a_ds_twr_init\\build", "files": 678, "bytes": 10461033}
+{"op": "clean", "path": "C:\\dev\\foldedtoad\\dwm1001\\examples\\ex_05b_ds_twr_resp\\build", "files": 682, "bytes": 11145013}
+{"op": "clean", "path": "C:\\dev\\foldedtoad\\dwm1001\\examples\\ex_05c_ds_twr_resp_ble\\build", "files": 765, "bytes": 25900590}
+{"op": "clean", "path": "C:\\dev\\Xinyuan-LilyGO\\T5-Ink-Screen-Series\\.pio", "files": 216, "bytes": 269593548}
+{"op": "clean", "path": "C:\\dev\\project-chip\\zap\\.quasar", "files": 5, "bytes": 6681}
+{"op": "clean", "path": "C:\\dev\\project-chip\\zap\\spa", "files": 24, "bytes": 2652273}
+{"op": "clean", "path": "C:\\dev\\square\\pylink\\build", "files": 17, "bytes": 321849}
+{"op": "clean", "path": "C:\\dev\\square\\pylink\\dist", "files": 1, "bytes": 159663}
+{"op": "clean", "path": "C:\\dev\\square\\pylink\\pylink_square.egg-info", "files": 6, "bytes": 7073}
+{"op": "clean", "path": "C:\\dev\\square\\pylink\\pylink\\__pycache__", "files": 12, "bytes": 250946}
+{"op": "clean", "path": "C:\\dev\\square\\pylink\\pylink\\protocols\\__pycache__", "files": 2, "bytes": 9177}
+{"op": "clean", "path": "C:\\dev\\square\\pylink\\pylink\\unlockers\\__pycache__", "files": 2, "bytes": 7628}
+{"op": "clean", "path": "C:\\dev\\Koenkk\\zigbee2mqtt\\node_modules", "files": 34805, "bytes": 249216814}
+{"op": "clean", "path": "C:\\dev\\Koenkk\\zigbee2mqtt.io\\docs\\_site", "files": 2458, "bytes": 39977699}
+{"op": "delete", "path": "old/zephyrproject", "files": 63605, "bytes": 3126520176, "again": "`zephyrproject-rtos/zephyr` at `42fccba48f` (2.7.0-rc1). `west update` brings its 45 modules"}
+{"op": "delete", "path": "old/zp", "files": 56236, "bytes": 2605527964, "again": "`zephyrproject-rtos/zephyr` at `757cd12e66` (April 2021). Your one change is in `unsorted/edits`"}
+{"op": "delete", "path": "old/connectedhomeip", "files": 27862, "bytes": 2327572199, "again": "`project-chip/connectedhomeip` at `1de2b73bb4` (March 2021)"}
+{"op": "delete", "path": "old/connectedhomeip1", "files": 38083, "bytes": 3616907873, "again": "`project-chip/connectedhomeip` at `71c5019b8d` (February 2021)"}
+{"op": "delete", "path": "old/NordicRF/sdk-nrf", "files": 3115, "bytes": 60269134, "again": "`nrfconnect/sdk-nrf` at `c584ab6b` (1.5 development version)"}
+{"op": "delete", "path": "old/NordicRF/nRF5_SDK_15.0.0_a53641a", "files": 10325, "bytes": 667407017, "again": "developer.nordicsemi.com, `nRF5_SDK/nRF5_SDK_v15.x.x/nRF5_SDK_15.0.0_a53641a.zip`. Link tested"}
+{"op": "delete", "path": "old/NordicRF/nRF5SDK1500a53641a.zip", "files": 1, "bytes": 138549045, "again": "Same download. The online file has the same size"}
+{"op": "delete", "path": "old/NordicRF/nRF5_SDK_for_Thread_and_Zigbee_2.0.0_29775ac_org", "files": 10319, "bytes": 783625702, "again": "Unchanged twin of `sdk/nordic/nRF5_SDK_for_Thread_and_Zigbee_2.0.0_29775ac_current`"}
+{"op": "delete", "path": "old/NordicRF/nRF5_SDK_for_Thread_and_Zigbee_v4.1.0_32ce5f8", "files": 13715, "bytes": 1307180767, "again": "Its zip in `sdk/nordic`"}
+{"op": "delete", "path": "old/NordicRF/RaspPi_OT_Border_Router_Demo_v4.1.0-1.alpha", "files": 7, "bytes": 1845558256, "again": "Its zip in `sdk/nordic`"}
+{"op": "delete", "path": "old/NordicRF/jLink", "files": 13, "bytes": 62752978, "again": "segger.com. 2017 version"}
+{"op": "delete", "path": "old/NordicRF/nrfconnectsetup361ia32.exe", "files": 1, "bytes": 137688856, "again": "nordicsemi.com, nRF Connect for Desktop. 2021 version"}
+{"op": "delete", "path": "old/Decawave/v9", "files": 23, "bytes": 7160113036, "again": "Its zip in `sdk/decawave`"}
+{"op": "delete", "path": "old/Decawave/trek1000", "files": 29, "bytes": 130965046, "again": "Its zip in `sdk/decawave`"}
+{"op": "delete", "path": "old/Decawave/DWM1001_TDoA_TAG_1_3", "files": 7, "bytes": 41274298, "again": "Its zip in `sdk/decawave`"}
+{"op": "delete", "path": "old/Decawave/dw1000_api_rev2p14", "files": 271, "bytes": 14748071, "again": "Its zip in `sdk/decawave`"}
+{"op": "delete", "path": "old/Decawave/sources/android_DRTLS_Manager_source_R2.0", "files": 11343, "bytes": 93487406, "again": "Its zip in `sdk/decawave`"}
+{"op": "delete", "path": "old/Qorvo/DW3xxx_XR6.0C_24Feb2022", "files": 571, "bytes": 114809381, "again": "Its zip in `sdk/qorvo`"}
+{"op": "rmdir", "path": "old/ESP32/matter"}
+{"op": "rmdir", "path": "old/ESP32"}
+{"op": "rmdir", "path": "old/NordicRF"}
+{"op": "rmdir", "path": "old/stm"}
+{"op": "rmdir", "path": "old/Thingy53"}
+{"op": "rmdir", "path": "old/kicad"}
+{"op": "rmdir", "path": "old/webrtc"}
+{"op": "move", "old": "old/Decawave", "new": "old/sdk/decawave", "files": 4565, "bytes": 2295862384}
+{"op": "move", "old": "old/Qorvo", "new": "old/sdk/qorvo", "files": 5, "bytes": 46158745}

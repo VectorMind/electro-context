@@ -18,6 +18,10 @@ For substantial work, open a packet following [the plans guide](plans/README.md)
 
 Assign one owner per edit. A handoff names the target workspace, relevant spec sections, inputs, allowed changes, unresolved dependencies and evidence to return. An external agent reads its own AGENTS.md and WORKFLOW.md and uses its native plan format. The firmware example uses .plans/YYYY/MM/DD/<topic>/ and the website uses plans/YYYY-MM/DD/<topic>/. Link packets across repos when available.
 
+## Old projects
+
+Old projects are stored in `OneDrive/Projects`, which has its own AGENTS.md and WORKFLOW.md for assessing them. When the owner decides to revive one, create its folder here from the template. Its manifest points to the stored files with the root `onedrive` and the path `Projects/<id>`. The stored files stay where they are.
+
 ## Integration and closure
 
 Record actual edits and verification in implementation.md once work has begun. Mark measured, documented and unverified claims distinctly. Transfer accepted cross-component decisions into the device spec in the same change. Move the packet from the open index to the closed index when its exit checks are met. Preserve any pending physical checks explicitly. Commit and push every repository the plan changed, and list the commits in implementation.md.
