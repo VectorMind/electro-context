@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="478" viewBox="0 0 960 478" role="img" aria-labelledby="t d">
+  <title id="t">Size of each folder in C:\Projects</title>
+  <desc id="d">room_view_bot holds 39.5 of 82 GB. The next largest is Decawave at 10 GB.</desc>
+  <rect x="1" y="1" width="958" height="476" rx="18" fill="#f3f5ef" stroke="#d7dfd7"/>
+  <g font-family="system-ui, 'Segoe UI', sans-serif" fill="#182c23">
+  <text x="24" y="36" font-size="17" font-weight="650">C:\Projects by folder, GB</text>
+  <path d="M180.0 58V434" stroke="#d9dfd7"/><text x="180.0" y="454" font-size="12" fill="#5b7265" text-anchor="middle">0</text>
+  <path d="M355.0 58V434" stroke="#d9dfd7"/><text x="355.0" y="454" font-size="12" fill="#5b7265" text-anchor="middle">10</text>
+  <path d="M530.0 58V434" stroke="#d9dfd7"/><text x="530.0" y="454" font-size="12" fill="#5b7265" text-anchor="middle">20</text>
+  <path d="M705.0 58V434" stroke="#d9dfd7"/><text x="705.0" y="454" font-size="12" fill="#5b7265" text-anchor="middle">30</text>
+  <path d="M880.0 58V434" stroke="#d9dfd7"/><text x="880.0" y="454" font-size="12" fill="#5b7265" text-anchor="middle">40</text>
+  <text x="170" y="80" font-size="13" text-anchor="end">room_view_bot</text><path d="M180 66H867.7q4 0 4 4V82q0 4 -4 4H180Z" fill="#257de0"/><text x="879.7" y="80" font-size="13" fill="#405b4c">39.5</text>
+  <text x="170" y="110" font-size="13" text-anchor="end">Decawave</text><path d="M180 96H350.8q4 0 4 4V112q0 4 -4 4H180Z" fill="#257de0"/><text x="362.8" y="110" font-size="13" fill="#405b4c">10.0</text>
+  <text x="170" y="140" font-size="13" text-anchor="end">NordicRF</text><path d="M180 126H290.4q4 0 4 4V142q0 4 -4 4H180Z" fill="#257de0"/><text x="302.4" y="140" font-size="13" fill="#405b4c">6.5</text>
+  <text x="170" y="170" font-size="13" text-anchor="end">ESP32</text><path d="M180 156H249.6q4 0 4 4V172q0 4 -4 4H180Z" fill="#257de0"/><text x="261.6" y="170" font-size="13" fill="#405b4c">4.2</text>
+  <text x="170" y="200" font-size="13" text-anchor="end">connectedhomeip1</text><path d="M180 186H235.5q4 0 4 4V202q0 4 -4 4H180Z" fill="#257de0"/><text x="247.5" y="200" font-size="13" fill="#405b4c">3.4</text>
+  <text x="170" y="230" font-size="13" text-anchor="end">zephyrproject</text><path d="M180 216H230.7q4 0 4 4V232q0 4 -4 4H180Z" fill="#257de0"/><text x="242.7" y="230" font-size="13" fill="#405b4c">3.1</text>
+  <text x="170" y="260" font-size="13" text-anchor="end">BME688</text><path d="M180 246H226.5q4 0 4 4V262q0 4 -4 4H180Z" fill="#257de0"/><text x="238.5" y="260" font-size="13" fill="#405b4c">2.9</text>
+  <text x="170" y="290" font-size="13" text-anchor="end">stm</text><path d="M180 276H224.7q4 0 4 4V292q0 4 -4 4H180Z" fill="#257de0"/><text x="236.7" y="290" font-size="13" fill="#405b4c">2.8</text>
+  <text x="170" y="320" font-size="13" text-anchor="end">zp</text><path d="M180 306H221.6q4 0 4 4V322q0 4 -4 4H180Z" fill="#257de0"/><text x="233.6" y="320" font-size="13" fill="#405b4c">2.6</text>
+  <text x="170" y="350" font-size="13" text-anchor="end">connectedhomeip</text><path d="M180 336H216.7q4 0 4 4V352q0 4 -4 4H180Z" fill="#257de0"/><text x="228.7" y="350" font-size="13" fill="#405b4c">2.3</text>
+  <text x="170" y="380" font-size="13" text-anchor="end">VectorMind</text><path d="M180 366H200.3q4 0 4 4V382q0 4 -4 4H180Z" fill="#257de0"/><text x="212.3" y="380" font-size="13" fill="#405b4c">1.4</text>
+  <text x="170" y="410" font-size="13" text-anchor="end">11 smaller folders</text><path d="M180 396H236.0q4 0 4 4V412q0 4 -4 4H180Z" fill="#257de0"/><text x="248.0" y="410" font-size="13" fill="#405b4c">3.4</text>
+  </g>
+</svg>

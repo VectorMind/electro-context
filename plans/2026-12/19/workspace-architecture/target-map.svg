@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="590" viewBox="0 0 960 590" role="img" aria-labelledby="t d">
+  <title id="t">Proposed workspace map</title>
+  <desc id="d">The .agents folder becomes a small front door that leads to four areas: shared tools, electro-context for everything built, the website, and private records. Each area has one storage home.</desc>
+  <defs><marker id="a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" viewBox="0 0 6 6"><path d="M1 1L5 3L1 5" fill="none" stroke="#718178" stroke-width="1.2" stroke-linecap="round"/></marker></defs>
+  <rect x="1" y="1" width="958" height="588" rx="18" fill="#f3f5ef" stroke="#d7dfd7"/>
+  <g stroke="#718178" stroke-width="1.6" fill="none">
+    <path d="M128 124V176" marker-end="url(#a)"/><path d="M365 124V176" marker-end="url(#a)"/><path d="M602 124V176" marker-end="url(#a)"/><path d="M832 124V176" marker-end="url(#a)"/>
+    <path d="M254 300H236" marker-end="url(#a)"/><path d="M476 300H494" marker-end="url(#a)"/>
+    <path d="M365 408V446" marker-end="url(#a)"/><path d="M832 408V446" marker-end="url(#a)"/>
+  </g>
+  <g stroke-width="1">
+    <rect x="24" y="50" width="912" height="74" rx="12" fill="#dfe8f3" stroke="#aebfd6"/>
+    <rect x="24" y="180" width="208" height="228" rx="12" fill="#fff" stroke="#d7dfd7"/>
+    <rect x="258" y="180" width="214" height="228" rx="12" fill="#e1ebe0" stroke="#b6cbb9"/>
+    <rect x="498" y="180" width="208" height="228" rx="12" fill="#fff" stroke="#d7dfd7"/>
+    <rect x="728" y="180" width="208" height="228" rx="12" fill="#fff" stroke="#d7dfd7"/>
+    <rect x="24" y="450" width="208" height="112" rx="12" fill="#eceee8" stroke="#cdd3ca"/>
+    <rect x="258" y="450" width="448" height="112" rx="12" fill="#fff" stroke="#d7dfd7"/>
+    <rect x="728" y="450" width="208" height="112" rx="12" fill="#fff" stroke="#d7dfd7"/>
+  </g>
+  <g font-family="system-ui, 'Segoe UI', sans-serif" fill="#182c23">
+    <g font-size="13" fill="#5b7265"><text x="24" y="34">Front door</text><text x="24" y="166">Areas</text><text x="24" y="440">Storage</text></g>
+    <g font-size="17" font-weight="650">
+      <text x="42" y="80">~/.agents</text>
+      <text x="42" y="210">Shared tools</text><text x="276" y="210">electro-context</text><text x="516" y="210">Website</text><text x="746" y="210">Private records</text>
+      <text x="42" y="480">C:\Projects</text><text x="276" y="480">Google Drive</text><text x="746" y="480">OneDrive</text>
+    </g>
+    <g font-size="13" fill="#405b4c">
+      <text x="42" y="104">A list of every workspace, the few rules they share, and the skills. No Python environment.</text>
+      <text x="42" y="236">cad-context</text><text x="42" y="258">audio-context</text><text x="42" y="280">evidence-engine</text><text x="42" y="302">3d-character-context</text>
+      <text x="42" y="338">Each installs its own</text><text x="42" y="356">command, callable from</text><text x="42" y="374">any folder</text>
+      <text x="276" y="236">Everything you build</text>
+      <text x="276" y="268">home-automation</text><text x="276" y="290">nfc-reader</text><text x="276" y="312">rovi, when work resumes</text><text x="276" y="334">older boards, on demand</text>
+      <text x="276" y="370">One manifest per project</text>
+      <text x="516" y="236">The public face of each</text><text x="516" y="254">project</text>
+      <text x="516" y="290">The project manifest names</text><text x="516" y="308">its page, and the page</text><text x="516" y="326">links to the repositories</text>
+      <text x="746" y="236">private-documents and</text><text x="746" y="254">the other private repos</text>
+      <text x="746" y="290">Stay separate. They use</text><text x="746" y="308">evidence-engine as a</text><text x="746" y="326">command</text>
+      <text x="42" y="504">Own work rescued first,</text><text x="42" y="522">then frozen. No new work</text><text x="42" y="540">starts here</text>
+      <text x="276" y="504">Project evidence, photos and print files,</text><text x="276" y="522">in one folder per electro-context project</text>
+      <text x="746" y="504">Original records and large</text><text x="746" y="522">archives</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="590" viewBox="0 0 960 590" role="img" aria-labelledby="t d">
+  <title id="t">Workspace map today</title>
+  <desc id="d">Most agent sessions start in electro-context, which links to tools and the website. The shared .agents folder is barely used. Private document links are out of date. Storage sits below.</desc>
+  <defs><marker id="a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" viewBox="0 0 6 6"><path d="M1 1L5 3L1 5" fill="none" stroke="#718178" stroke-width="1.2" stroke-linecap="round"/></marker></defs>
+  <rect x="1" y="1" width="958" height="588" rx="18" fill="#f3f5ef" stroke="#d7dfd7"/>
+  <g stroke="#718178" stroke-width="1.6" fill="none">
+    <path d="M365 124V176" marker-end="url(#a)"/>
+    <path d="M254 300H236" marker-end="url(#a)"/>
+    <path d="M476 300H494" marker-end="url(#a)"/>
+    <path d="M365 408V446" marker-end="url(#a)"/>
+    <path d="M834 408V446" marker-end="url(#a)"/>
+  </g>
+  <path d="M834 176V128" stroke="#b4532a" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <g stroke-width="1">
+    <rect x="24" y="50" width="682" height="74" rx="12" fill="#fff" stroke="#d7dfd7"/>
+    <rect x="728" y="50" width="208" height="74" rx="12" fill="#fbeee6" stroke="#dfb59f"/>
+    <rect x="24" y="180" width="208" height="228" rx="12" fill="#fff" stroke="#d7dfd7"/>
+    <rect x="258" y="180" width="214" height="228" rx="12" fill="#e1ebe0" stroke="#b6cbb9"/>
+    <rect x="498" y="180" width="208" height="228" rx="12" fill="#fff" stroke="#d7dfd7"/>
+    <rect x="728" y="180" width="208" height="228" rx="12" fill="#fff" stroke="#d7dfd7"/>
+    <rect x="24" y="450" width="208" height="112" rx="12" fill="#fbeee6" stroke="#dfb59f"/>
+    <rect x="258" y="450" width="448" height="112" rx="12" fill="#fff" stroke="#d7dfd7"/>
+    <rect x="728" y="450" width="208" height="112" rx="12" fill="#fff" stroke="#d7dfd7"/>
+  </g>
+  <g font-family="system-ui, 'Segoe UI', sans-serif" fill="#182c23">
+    <g font-size="13" fill="#5b7265"><text x="24" y="34">Where agents start</text><text x="24" y="166">Repositories in C:\dev</text><text x="24" y="440">Storage</text></g>
+    <g font-size="17" font-weight="650">
+      <text x="42" y="80">Codex and Claude Code</text><text x="746" y="80">~/.agents</text>
+      <text x="42" y="210">Shared tools</text><text x="276" y="210">electro-context</text><text x="516" y="210">Website</text><text x="746" y="210">Private records</text>
+      <text x="42" y="480">C:\Projects</text><text x="276" y="480">Google Drive</text><text x="746" y="480">OneDrive</text>
+    </g>
+    <g font-size="13" fill="#405b4c">
+      <text x="42" y="104">77 of the 80 December sessions on this PC started in electro-context</text>
+      <text x="746" y="104">Used by 1 session in December</text>
+      <text x="42" y="236">cad-context</text><text x="42" y="258">audio-context</text><text x="42" y="280">evidence-engine</text><text x="42" y="302">3d-character-context</text>
+      <text x="42" y="338">Four command-line tools,</text><text x="42" y="356">none installed globally</text>
+      <text x="276" y="236">home-automation</text><text x="276" y="258">nfc-reader</text>
+      <text x="276" y="294">All 18 manifest paths</text><text x="276" y="312">resolve</text>
+      <text x="276" y="348">9.3 GB of caches, with the</text><text x="276" y="366">whale's CAD code inside</text>
+      <text x="516" y="236">77 pages on boards,</text><text x="516" y="254">robots and prints</text>
+      <text x="516" y="290">NFC Whale is published.</text><text x="516" y="308">The manifest still points</text><text x="516" y="326">to the older draft page</text>
+      <text x="746" y="236">private-documents</text><text x="746" y="258">private-media, others</text>
+      <text x="746" y="294">Still uses the old names</text><text x="746" y="312">documents-manager,</text><text x="746" y="330">agents-cli, agents-docs</text>
+      <text x="42" y="504">82 GB, mostly vendor SDKs</text><text x="42" y="524">About 120 MB looks like</text><text x="42" y="542">your own work</text>
+      <text x="276" y="504">Prints and evidence for the two active devices</text><text x="276" y="524">46 older project folders and loose files beside them</text>
+      <text x="746" y="504">Original records, models,</text><text x="746" y="524">datasheets and datasets</text>
+    </g>
+    <text x="844" y="157" font-size="12" fill="#8f3f1d">points to old names</text>
+  </g>
+</svg>
