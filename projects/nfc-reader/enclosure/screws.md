@@ -30,4 +30,4 @@ The holes end 1 mm above the table, so don't use a screw longer than 4.
 
 Drive it by hand and stop when the board is snug. See the [charger holder](whale-inside.md#white-belly) and the [reader mount](whale-inside.md#reader-mount).
 
-The drawing comes from `.cache/whale-shape/screws_svg.py`.
+The drawing comes from `model-projects/nfc-reader/whale/screws_svg.py`.

@@ -11,4 +11,4 @@
 | 3 · Bubble ring | Sixteen bubbles growing round an oval. The lightest look. |
 | 4 · Tap corners | Four corner brackets and contactless arcs. The clearest "tap here", the least whale-like. |
 
-File: `.cache/whale-shape/symbols.py`.
+File: `model-projects/nfc-reader/whale/studies/symbols.py`.

@@ -1,6 +1,6 @@
 # Three print strategies
 
-**2026-12-16 · Archived.** Part of the inside study that led to the current [inside design](../whale-inside.md). Not in use. Scripts are in `.cache/whale-shape/`.
+**2026-12-16 · Archived.** Part of the inside study that led to the current [inside design](../whale-inside.md). Not in use. Scripts are in `model-projects/nfc-reader/whale/studies/`.
 
 The top part prints rim down, so its inside is a ceiling. With an even 1.8 mm wall, about **40 cm²** of it is flatter than 45°. These three strategies were compared on long sections through the whale.
 

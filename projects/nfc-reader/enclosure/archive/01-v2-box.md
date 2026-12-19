@@ -4,14 +4,9 @@
 
 The **light-blue bottom tray** holds the battery, switch and boards. The **dark top lid** is the tap face. The closed fit model is **82 × 74 × 28.2 mm**. All preview and assembly views show the box in its normal upright orientation.
 
-![Four upright CAD views in reading order: battery placed first, PN532 installed above it, top lid hovering above the tray, and the closed box.](../../.cache/v2-upright/upright-review.png)
+![Four upright CAD views in reading order: battery placed first, PN532 installed above it, top lid hovering above the tray, and the closed box.](../../assets/v2-box-upright-review.png)
 
-| File | Format |
-| --- | --- |
-| Upright model | [Closed GLB](../../.cache/v2-upright/assembly.glb) · [Lid-off GLB](../../.cache/v2-upright/open-assembly.glb) |
-| Light-blue bottom tray | [STL](../../.cache/v2-upright/bottom-tray.stl) · [STEP](../../.cache/v2-upright/bottom-tray.step) |
-| Dark top lid | [STL](../../.cache/v2-upright/top-lid.stl) · [STEP](../../.cache/v2-upright/top-lid.step) |
-| Local CAD and verification | [Build123d source](../../.cache/v2-upright/enclosure_upright.py) · [Geometry checks](../../.cache/v2-upright/verification.json) |
+The STL, STEP and GLB files and the geometry checks are in the Drive home, in `Archive - V2 box/`. The build123d source is in `model-projects/nfc-reader/archive/v2-box-study/`.
 
 ![Upright sections showing the reader above the battery, the reader screw pointing up, and an underside case screw engaging a nut in the top lid.](../../assets/v2-enclosure-upright-section.svg)
 

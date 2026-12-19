@@ -1,6 +1,6 @@
 # Lowered tail for printing the top upside down
 
-**2026-12-17 · Rejected.** The flat top from this attempt was kept, at z = 31, in the [outer shape](../whale-shape.md#flat-top-and-tag-mark). Lowering the tail spoiled its look, and printing upside down still needed supports, so the tail went back to the sketch tail and the top prints rim down with supports. Scripts are in `.cache/whale-shape/`.
+**2026-12-17 · Rejected.** The flat top from this attempt was kept, at z = 31, in the [outer shape](../whale-shape.md#flat-top-and-tag-mark). Lowering the tail spoiled its look, and printing upside down still needed supports, so the tail went back to the sketch tail and the top prints rim down with supports. Scripts are in `model-projects/nfc-reader/whale/studies/`.
 
 The goal was to print the teal top upside down on the flat with only a brim, so the tail had to come down to the flat's height.
 

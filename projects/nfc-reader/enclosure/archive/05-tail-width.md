@@ -1,8 +1,8 @@
 # Tail width on B2
 
-**2026-12-16 · Archived.** Part of the tail study that led to the accepted **S · Sketch tail** in the [outer shape](../whale-shape.md). Every option uses the same body. Scripts are in `.cache/whale-shape/`.
+**2026-12-16 · Archived.** Part of the tail study that led to the accepted **S · Sketch tail** in the [outer shape](../whale-shape.md). Every option uses the same body. Scripts are in `model-projects/nfc-reader/whale/studies/`.
 
-The owner chose **B2 · Sturdy** and asked for six random fluke combinations to judge the tail width. Each combination draws a fluke length, width, V angle and backward lean within print-safe limits, with the V never flatter than **45°**. The stalk end moves down as the flukes grow, holding the tail top at B2's **42 mm**. All six stay at **108 × 42 mm** overall. The combinations are seeded in `.cache/whale-shape/tail_width.py`, with values in `tail-width.json`.
+The owner chose **B2 · Sturdy** and asked for six random fluke combinations to judge the tail width. Each combination draws a fluke length, width, V angle and backward lean within print-safe limits, with the V never flatter than **45°**. The stalk end moves down as the flukes grow, holding the tail top at B2's **42 mm**. All six stay at **108 × 42 mm** overall. The combinations are seeded in `model-projects/nfc-reader/whale/studies/tail_width.py`, with values in `tail-width.json`.
 
 ![Six renders of tail B2 sorted by fluke span: W1 22 mm, W2 26 mm, W3 28 mm, W4 29 mm, W5 34 mm and W6 34 mm, all 108 × 42 mm overall.](../../assets/enclosure/whale-tail-width.png)
 

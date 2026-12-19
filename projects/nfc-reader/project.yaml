@@ -10,9 +10,13 @@ firmware:
 firmware_sdd_reference: {root: dev, path: ESP32Home/robot_serial_display}
 android: {root: dev, path: ESP32Home/nfc-reader-android, clone_url: "https://github.com/ESP32Home/nfc-reader-android.git", status: implemented}
 cad_workflow: {root: dev, path: VectorMind/cad-context}
-cad_model: {root: dev, path: VectorMind/model-projects/nfc-reader, status: first-fit-base}
+cad_model: {root: dev, path: VectorMind/model-projects/nfc-reader/whale, clone_url: "https://github.com/VectorMind/model-projects.git", status: whale-v4-review}
+cad_model_v1: {root: dev, path: VectorMind/model-projects/nfc-reader, status: retired}
+media_library: {root: dev, path: VectorMind/audio-context, clone_url: "https://github.com/VectorMind/audio-context.git"}
 website: {root: dev, path: HomeSmartMesh/homesmartmesh.github.io}
-article: {root: dev, path: HomeSmartMesh/homesmartmesh.github.io/content/microcontrollers/esp32/nfc-reader/readme.md, status: draft}
+article: {root: dev, path: HomeSmartMesh/homesmartmesh.github.io/content/projects/nfc-whale/readme.md, status: published}
+article_electronics: {root: dev, path: HomeSmartMesh/homesmartmesh.github.io/content/microcontrollers/esp32/nfc-reader/readme.md, status: published}
+article_enclosure: {root: dev, path: HomeSmartMesh/homesmartmesh.github.io/content/3dprinting/nfc-whale/readme.md, status: published}
 project_readme: {root: project, path: README.md}
 prototype_reference: {root: dev, path: ESP32Home/nfc_audio}
 board_reference: {root: dev, path: HomeSmartMesh/homesmartmesh.github.io/content/microcontrollers/esp32/c3-oled42.md}

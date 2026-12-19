@@ -48,7 +48,7 @@ The API and Zigbee2MQTT are separate services. A working Android-to-Silent conne
 | Power sockets and meter history | [Socket inventory](socket-inventory.md) · [Socket statistics plan](../../plans/2026-12/10/socket-power-stats/plan.md) |
 | Media, tags and physical reader | [Audio Context](https://github.com/VectorMind/audio-context) · [NFC reader device and firmware context](../nfc-reader/spec.md) |
 
-Current work is in the [heating panel and Eurotronic recovery packet](../../plans/2026-12/10/heating-panel-and-recovery/plan.md). The [panel handoff](../../plans/2026-12/10/heating-panel-and-recovery/handoff.md) contains the data sources and card sketch. The [guided valve recovery design](../../plans/2026-12/10/heating-panel-and-recovery/guided-recovery.md) explains what the app can do and which steps need someone at the valve.
+Current work is in the [open plans](../../plans/open.md). For the heating panel, the [panel handoff](../../plans/2026-12/10/heating-panel-and-recovery/handoff.md) contains the data sources and card sketch. The [guided valve recovery design](../../plans/2026-12/10/heating-panel-and-recovery/guided-recovery.md) explains what the app can do and which steps need someone at the valve.
 
 ## Home Console on Galaxy Watch
 

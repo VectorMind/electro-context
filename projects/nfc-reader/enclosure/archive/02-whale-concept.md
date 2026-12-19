@@ -134,4 +134,4 @@ Engrave the mark **0.6 mm** into the tap face. It is the bed side of the lid, so
 - Measure the actual PN532 I²C pad and ESP32 pin positions and the charger 5 V terminals before cutting the new harness.
 - In the CAD model project, add an automatic check that flags overhangs steeper than 45° for each part in its print orientation.
 
-The concept sheets come from two local scripts, `.cache/whale-concept/draw_whale_concept.py` and `draw_whale_details.py`. The fit results are in `fit.txt` in the same folder.
+The concept sheets come from two local scripts, `model-projects/nfc-reader/whale/studies/concept/draw_whale_concept.py` and `draw_whale_details.py`. The fit results are in `fit.txt` in the same folder.

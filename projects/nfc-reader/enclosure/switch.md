@@ -22,7 +22,7 @@ The switch sits on the floor under the whale's head, on the face side. See the [
 | H | Wing hole | **Ø2.4**, its edge **1.1** from the wing tip, so its centre is **2.3** from the tip. |
 | J | Wing side edge to the hole centre | **Centred** across the wing. |
 
-All values are in millimetres, from the owner on 2026-12-16 and 2026-12-17. The switch is symmetric, so the ON end is set by the belly mark: the owner turns the switch to match it when fitting. The sheet comes from `.cache/whale-shape/switch_measure.py`.
+All values are in millimetres, from the owner on 2026-12-16 and 2026-12-17. The switch is symmetric, so the ON end is set by the belly mark: the owner turns the switch to match it when fitting. The sheet comes from `model-projects/nfc-reader/whale/switch_measure.py`.
 
 ## Fixture concept
 
@@ -42,4 +42,4 @@ All values are in millimetres, from the owner on 2026-12-16 and 2026-12-17. The 
 | ON mark | A **Ø1.8 × 0.5 mm** dot engraved in the underside, on the back side of the funnel mouth, beside its tail half. Slider toward the dot means ON. Fit the switch so its ON end is the tail end. The dot sits on the print bed face, so it needs no support. |
 | Wires | The three lugs point up. The leads bend inward, toward the charger JST and the battery, and stay flexible. |
 
-**Fit.** The switch body and lugs clear the white belly wall by **0.8 mm** and the teal top by **1.8 mm**. The wing tips clear the belly wall by **1.7 mm**. The earlier 1.4 mm overlap came from a conservative 10.5 × 14.5 mm box with wires, not from the switch. The cradle is built in `.cache/whale-shape/parts2.py`, which holds the switch constants (`SW_*`). `.cache/whale-shape/switch_fixture.py` draws the sheet from the built belly and writes `switch-fixture.png` and `switch-fixture.json`.
+**Fit.** The switch body and lugs clear the white belly wall by **0.8 mm** and the teal top by **1.8 mm**. The wing tips clear the belly wall by **1.7 mm**. The earlier 1.4 mm overlap came from a conservative 10.5 × 14.5 mm box with wires, not from the switch. The cradle is built in `model-projects/nfc-reader/whale/parts2.py`, which holds the switch constants (`SW_*`). `model-projects/nfc-reader/whale/switch_fixture.py` draws the sheet from the built belly and writes `switch-fixture.png` and `switch-fixture.json`.

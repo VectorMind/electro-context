@@ -1,6 +1,6 @@
 # Flat-top whale in two supportless parts
 
-**2026-12-17 · Rejected.** The owner said this went in the wrong direction: it redesigned the whole whale when only a small change to the outer body was wanted. The follow-up is the [flat top and lowered tail](12-lowered-tail.md) on the accepted shape. Scripts are in `.cache/whale-shape/`.
+**2026-12-17 · Rejected.** The owner said this went in the wrong direction: it redesigned the whole whale when only a small change to the outer body was wanted. The follow-up is the [flat top and lowered tail](12-lowered-tail.md) on the accepted shape. Scripts are in `model-projects/nfc-reader/whale/studies/`.
 
 **The request.** Bring the tail down to body height, put a square flat with a symbol over the tag, print the top upside down and the belly upright, both without supports, and drop the separate component chassis.
 

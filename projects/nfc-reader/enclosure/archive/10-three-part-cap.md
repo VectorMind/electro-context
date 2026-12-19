@@ -1,6 +1,6 @@
 # Three-part version: cap, body and chassis
 
-**2026-12-16 · Archived.** Part of the inside study that led to the current [inside design](../whale-inside.md). Not in use. Scripts are in `.cache/whale-shape/`.
+**2026-12-16 · Archived.** Part of the inside study that led to the current [inside design](../whale-inside.md). Not in use. Scripts are in `model-projects/nfc-reader/whale/studies/`.
 
 Strategy 3 was modelled in full before the owner chose supports.
 

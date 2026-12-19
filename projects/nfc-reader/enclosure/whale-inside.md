@@ -159,10 +159,10 @@ The bellies sliced with the MK3 0.15 mm QUALITY and Prusa PLA presets, which may
 
 | File | Content |
 | --- | --- |
-| `.cache/whale-shape/parts2.py`, `parts2.json` | The two parts with the holders, the switch cradle and the light channel, the supports and the render sheet. Switch (`SW_*`) and LED constants live here. It also writes STL previews: `part-s2-top.stl` and `part-s2-belly.stl`. |
-| `.cache/whale-shape/inside_fit.py`, `inside-fit.json` | Sections through the built parts, component envelopes and their clearances. |
-| `.cache/whale-shape/export_stl.py` | Print STLs on a finer grid, in their print orientation. |
-| `.cache/whale-shape/*_v3.py` | The scripts as they were for the v3 belly. |
-| `.cache/whale-shape/*_v1.py` | The scripts as they were for the v1 print. `parts2_v1.py` builds the printed top. |
-| `.cache/whale-shape/slice_stats.py` | Retractions and flow per section from G-code. |
-| `.cache/whale-shape/params-level.json` | The accepted outer shape, the same as `params.json`. The part scripts load it. |
+| `model-projects/nfc-reader/whale/parts2.py`, `parts2.json` | The two parts with the holders, the switch cradle and the light channel, the supports and the render sheet. Switch (`SW_*`) and LED constants live here. It also writes STL previews: `part-s2-top.stl` and `part-s2-belly.stl`. |
+| `model-projects/nfc-reader/whale/inside_fit.py`, `inside-fit.json` | Sections through the built parts, component envelopes and their clearances. |
+| `model-projects/nfc-reader/whale/export_stl.py` | Print STLs on a finer grid, in their print orientation. |
+| `model-projects/nfc-reader/whale/versions/v3/` | The scripts as they were for the v3 belly. |
+| `model-projects/nfc-reader/whale/versions/v1/` | The scripts as they were for the v1 print. Its `parts2.py` builds the printed top. |
+| `model-projects/nfc-reader/whale/slice_stats.py` | Retractions and flow per section from G-code. |
+| `model-projects/nfc-reader/whale/params-level.json` | The accepted outer shape, the same as `params.json`. The part scripts load it. |

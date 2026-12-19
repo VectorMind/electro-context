@@ -1,6 +1,6 @@
 # Tail girth on option B
 
-**2026-12-16 · Archived.** Part of the tail study that led to the accepted **S · Sketch tail** in the [outer shape](../whale-shape.md). Every option uses the same body. Scripts are in `.cache/whale-shape/`.
+**2026-12-16 · Archived.** Part of the tail study that led to the accepted **S · Sketch tail** in the [outer shape](../whale-shape.md). Every option uses the same body. Scripts are in `model-projects/nfc-reader/whale/studies/`.
 
 The owner chose **B · Compact** and asked for more girth where it is thinnest, at the same length and height. The three variants thicken the neck below the flukes and the flukes themselves. Option B's neck is **8 mm** front to back. The neck is slightly flattened sideways in B, B1 and B2, and round in B3.
 

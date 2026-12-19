@@ -1,12 +1,14 @@
 # Workspace assessment, 2026-12-19
 
-Survey of the folders on `ryzen`: `C:\dev`, `C:\Projects`, Google Drive, OneDrive and `~/.agents`. It was read-only and based on file names, sizes and Git state, plus the instruction files. The proposal is in [plan.md](plan.md).
+Survey of the folders on `ryzen`: `C:\dev`, `C:\Projects`, Google Drive, OneDrive and `~/.agents`. It was read-only and based on file names, sizes and Git state, plus the instruction files. The decisions are in [plan.md](plan.md).
+
+This page records the state on the morning of 2026-12-19. The work listed under [Work at risk](#work-at-risk) was saved later that day, except for the three repositories in its last row. See the [implementation record](implementation.md).
 
 ## Conclusions
 
 1. **electro-context should be the centre for everything you build.** It already is in practice, and its manifest pattern works.
 2. **It should not absorb private records.** They need different privacy rules and a different storage home. They should share tools and conventions with it, nothing more.
-3. **What is missing is a small layer above all repositories**: one list of workspaces and one set of shared rules. `~/.agents` is the natural place once its Python environment is retired.
+3. **`~/.agents` does not earn its place.** The survey first suggested turning it into a central list. The owner preferred projects that link to each other, so it becomes legacy.
 4. **Some current work has no backup.** That comes before any restructuring.
 
 ## Today

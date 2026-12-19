@@ -60,8 +60,8 @@ The model is a signed-distance description, meshed at 0.5 mm. It is a shape stud
 
 | File | Content |
 | --- | --- |
-| `.cache/whale-shape/whale_shape.py` | Shape parameters, renders, overhang map and mesh export. Values can be overridden in `params.json` next to it. |
-| `.cache/whale-shape/whale-outer.glb` | Coloured preview mesh, for a 3D viewer. |
-| `.cache/whale-shape/overhang.json` | Overhang areas for both parts. |
+| `model-projects/nfc-reader/whale/whale_shape.py` | Shape parameters, renders, overhang map and mesh export. Values can be overridden in `params.json` next to it. |
+| `Drive: Whale preview/whale-outer.glb` | Coloured preview mesh, for a 3D viewer. |
+| `model-projects/nfc-reader/whale/build/overhang.json` | Overhang areas for both parts. |
 
-The script runs with its own local environment in `.cache/whale-shape/.venv`, which has numpy, scipy, Pillow, scikit-image and trimesh.
+The [whale README](https://github.com/VectorMind/model-projects/blob/main/nfc-reader/whale/README.md) explains the setup and the build.

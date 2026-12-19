@@ -4,9 +4,9 @@ For a device chat open `projects/<device>/`. Read this file, [WORKFLOW.md](WORKF
 
 This repo owns shared electronics tooling, device specifications, editable PCB sources, and decisions that cross firmware, electrical and mechanical boundaries. Firmware, CAD and website repositories own their implementations. Read sibling sources for context and give the owning agent a scoped handoff when changes are needed.
 
-Resolve machine paths using [config/README.md](config/README.md). Keep original evidence and fabrication assets in the device's Drive home. Put downloads, extracted text and exploratory scripts in the device's ignored `.cache/`. A fresh checkout plus the referenced durable assets must be sufficient to repeat a recorded build.
+Resolve machine paths using [config/README.md](config/README.md). Keep original evidence and fabrication assets in the device's Drive home. Put downloads, extracted text and exploratory scripts in the device's ignored `.cache/`. Move a script out of the cache to its owning repository as soon as a document cites it or a print or deployment depends on it. A fresh checkout plus the referenced durable assets must be sufficient to repeat a recorded build.
 
-Leave Git history changes, flashing and publication to tasks that explicitly call for them.
+When a plan driven from this repository ends, commit and push every repository it changed, after running that repository's checks. The owner has authorized this for plan-driven work. Before committing code that runs on a host, compare it with the running copy. Leave other Git history changes, flashing and publication to tasks that explicitly call for them.
 
 ## Diagrams
 
