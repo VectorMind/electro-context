@@ -2,7 +2,7 @@ Status: Open
 
 # Implementation
 
-**Waiting for your review of [the list](review-list.md).** Steps 1 to 3 were done on 2026-12-19. Nothing in `C:\Projects` was changed, moved or deleted.
+**Waiting for the owner's go to relocate.** Steps 1 to 4 were done on 2026-12-19. In `C:\Projects` only `README.md` and `_guide` were added. Nothing was moved or deleted.
 
 ## Step 1: your own work has a second copy
 
@@ -22,6 +22,23 @@ Status: Open
 
 [review-list.md](review-list.md) has one row per folder with a proposal. The scripts in [scripts/](scripts/) produced the figures. They only read `C:\Projects`. `scan_projects.py` writes `inventory.json` in the folder it runs in, and the others read it there.
 
+## Step 4: the guide
+
+`C:\Projects\README.md` is the entry page. `build_guide.py` writes it together with `folders.md`, `topics.md` and `sizes.svg` in `_guide`. `layout.md`, `layout.svg` and `moving.md` are written by hand.
+
+No installed software points to `C:\Projects`. Environment variables, registry, services, scheduled tasks, shortcuts and tool settings were searched. `moving.md` has the details and the folders that must stay together.
+
+Rovi has a [light manifest](../../../../projects/rovi/project.yaml).
+
+## Step 5: relocation, prepared
+
+- `layout.py` holds the 77 moves and the 43 edited files to copy into `work`.
+- `relocate.py` without an option only checks. The check passes on the real folder.
+- `--apply` and `--undo` were run on a mock tree. The undo restored it exactly.
+
 ## Next
 
-Steps 4 and 5 start when the list is approved: move the archive to OneDrive, check it, delete what was approved, and write the manifests.
+1. The owner closes programs that have `C:\Projects` open and gives the go.
+2. Run `relocate.py --apply`, compare file count and size, then run `build_guide.py` again.
+3. Update the state in `layout.md` and the wording in `moving.md`.
+4. The safety copy in `My Drive/Projects/old-projects` stays until the relocation is checked. Then the owner decides whether it goes.

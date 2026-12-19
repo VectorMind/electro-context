@@ -1,5 +1,7 @@
 # What to do with each old folder
 
+> **Not carried out.** On 2026-12-19 the owner declined the OneDrive archive and the deletion. The folders are sorted inside `C:\Projects` instead, see [the plan](plan.md). This list remains useful for sources, versions and which folders duplicate a zip.
+
 One row per folder in `C:\Projects`, scanned on 2026-12-19: 513,985 files, 82.2 GB. Nothing has been moved or deleted. Change any proposal you disagree with.
 
 | Proposal | Meaning | Size |

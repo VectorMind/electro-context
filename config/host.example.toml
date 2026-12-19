@@ -1,3 +1,5 @@
 [roots]
 dev = 'C:/dev'
 drive_projects = '~/My Drive/Projects'
+onedrive = '~/OneDrive'
+old_projects = 'C:/Projects'

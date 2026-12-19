@@ -6,3 +6,4 @@ An agentic context workflow for Electro projects design, modules interconnection
 | Project | Owning workspace | Related systems |
 | --- | --- | --- |
 | Home Automation and Home Console | [System overview](projects/home-automation/README.md) | [Silent dashboard](http://silent/) · [NFC reader device and firmware context](projects/nfc-reader/spec.md) |
+| Rovi robot | [Specification](projects/rovi/spec.md) | [Workspace map](projects/rovi/project.yaml) |
