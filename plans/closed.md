@@ -2,6 +2,7 @@
 
 | Packet | Result |
 | --- | --- |
+| [Old Projects folder cleanup](2026-12/19/projects-folder-cleanup/plan.md) | [Done](2026-12/19/projects-folder-cleanup/implementation.md). Own work is in `OneDrive/Projects` with a refurbishing workflow, repositories of others in `C:\dev\public`, vendor kits in `C:\Projects\sdk`. Old SDKs deleted. |
 | [Workspace follow-ups](2026-12/19/workspace-follow-ups/plan.md) | [Done](2026-12/19/workspace-follow-ups/implementation.md). Media Library and Home Webapp on Silent run from clean checkouts, `.agents` is retired, private-documents works with evidence-engine. |
 | [Workspace architecture](2026-12/19/workspace-architecture/plan.md) | [Structure agreed](2026-12/19/workspace-architecture/implementation.md). Whale CAD source moved to model-projects and rebuilt identically. Four repositories committed and pushed. |
 | [Window contact history and emergency heating setback](2026-12/12/window-heating-protection/plan.md) | [Contact history](2026-12/12/window-heating-protection/implementation.md#closed-2026-12-18) live. Temperature-based window detection parked and turned off, with notes in the [spec](../projects/home-automation/spec.md#window-contacts-and-emergency-setback). Automatic setback not built. |

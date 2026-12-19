@@ -8,7 +8,7 @@ for d in sorted(os.listdir(P)):
     y = f'{P}/{d}/project.yaml'
     if os.path.isfile(y):
         own[d] = next(l for l in open(y, encoding='utf-8') if l.startswith('topics:')).split('[')[1].split(']')[0].split(', ')
-dev = [(f"{r[1].split('/')[0]}/{r[4] if len(r) > 4 else r[1].split('/')[1]}", r[2].split(', '), r[3]) for r in L.DEV]
+dev = [(f"{'' if r[1].split('/')[0] in ('ESP32Home', 'wassfila') else 'public/'}{r[1].split('/')[0]}/{r[4] if len(r) > 4 else r[1].split('/')[1]}", r[2].split(', '), r[3]) for r in L.DEV]
 sdk = [(r[1], r[2].split(', '), r[3]) for r in L.SDK]
 missing = [p for p in [f'C:/dev/{d[0]}' for d in dev] + [f'{C}/sdk/{s[0]}' for s in sdk] if not os.path.exists(p)]; print('missing:', missing)
 topics = defaultdict(lambda: ([], [], []))
@@ -24,7 +24,7 @@ for s, ts, _ in L.STAY:
 groups = [('Radio and protocols', ['Thread', 'Zigbee', 'Matter', 'UWB', 'sniffer', 'WebRTC']), ('Chips', ['ESP32', 'nRF52', 'nRF53', 'STM32']),
           ('Software and tools', ['Zephyr', 'Arduino', 'PlatformIO', 'MicroPython', 'J-Link', 'ROS']), ('Things', ['robot', 'gas sensing', 'sensors', 'power', 'displays', 'audio', 'PCB'])]
 assert {x for _, g in groups for x in g} == set(topics), set(topics) ^ {x for _, g in groups for x in g}
-t = ['# Find by topic', '', 'A folder has one place on disk but can appear under several topics. Repositories are in `C:\\dev`, kits in `C:\\Projects\\sdk`. `room_view_bot` is directly in `C:\\Projects`.', '']
+t = ['# Find by topic', '', 'A folder has one place on disk but can appear under several topics. Repositories are in `C:\\dev`, those of others under `public`. Kits are in `C:\\Projects\\sdk`. `room_view_bot` is directly in `C:\\Projects`.', '']
 for title, g in groups:
     t += [f'## {title}', '', '| Topic | Projects | Repositories | Kits |', '| --- | --- | --- | --- |']
     t += [f"| {x if x.startswith('nRF') else x[0].upper() + x[1:]} | " + ' | '.join('<br>'.join(c) or '–' for c in topics[x]) + ' |' for x in g] + ['']

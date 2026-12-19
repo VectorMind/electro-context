@@ -1,6 +1,6 @@
 """One table for every folder of the old C:\\Projects. relocate.py acts on it, build_guide.py describes by it.
 
-Roots: dev = C:/dev, projects = ~/OneDrive/Projects, sdk = C:/Projects/sdk
+Roots: dev = C:/dev (repositories of others were moved on to C:/dev/public), projects = ~/OneDrive/Projects, sdk = C:/Projects/sdk
 Rows run in order. A row that names a whole old folder comes after the rows that take things out of it.
 """
 # Standalone public or own repositories: (old path, owner/repository, topics, what it is[, folder name])

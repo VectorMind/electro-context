@@ -1,14 +1,14 @@
-Status: Open
+Status: Closed
 
 # Implementation
 
-Carried out on 2026-12-19. **Two steps are left:** one kit that an open VS Code window blocks, and the safety copy in Google Drive.
+Carried out on 2026-12-19.
 
 ## Result
 
 | What | Amount | Now in |
 | --- | --- | --- |
-| Standalone Git repositories | 41, 7.7 GB | `C:\dev\<owner>\<repository>` |
+| Standalone Git repositories | 41, 7.7 GB | `C:\dev\public\<owner>\<repository>`, two own ones in `C:\dev\<organization>` |
 | Own work | 120 MB | `OneDrive/Projects`, nine folders |
 | Vendor kits | 6.5 GB | `C:\Projects\sdk` |
 | Old SDKs and unpacked copies of kept zips | 24.6 GB | Deleted |
@@ -32,13 +32,17 @@ Carried out on 2026-12-19. **Two steps are left:** one kit that an open VS Code 
 - `compare_zips.py` compared every unpacked folder with the zip that stays, by size and checksum.
 - Every own file of the safety copy was found in OneDrive by SHA-256, except those of `room_view_bot`, which did not move, and `tesseract-test`, which was dropped.
 - The move, undo, clean and delete steps ran on a mock tree first, with folders held open the way VS Code does it.
-- The Wi-Fi login was removed from `matter-esp32/app/sdkconfig` before the folder reached OneDrive. The Zigbee network key stays in `C:\dev\Koenkk\zigbee2mqtt\data` only.
+- The Wi-Fi login was removed from `matter-esp32/app/sdkconfig` before the folder reached OneDrive. The Zigbee network key stays in `C:\dev\public\Koenkk\zigbee2mqtt\data` only.
 
 `--undo` is no longer possible, because the old SDKs are deleted.
 
-## Left to do
+## Follow-up the same day
 
-1. Close the VS Code window on `C:\Projects`, then run `python relocate.py --tidy` in `scripts`. It moves BME AI-Studio to `sdk/bosch` and removes four leftover folders.
-2. Decide on `My Drive/Projects/old-projects`. Before it is removed, the seven edited files and two patches of `room_view_bot` need a place, because they have no other second copy.
+- The owner's organizations were hard to find between 25 others. `C:\dev` now holds only the owner's organizations, and `C:\dev\public` holds the rest.
+- BME AI-Studio moved to `sdk/bosch` after the blocking window was closed. The leftover folders are gone.
+- `tesseract-test` was also removed from the safety copy in Google Drive.
+- The edits in `room_view_bot` were compared with Yahboom's originals. They hold nothing worth a second copy: the two ROS files are Yahboom's own and are also in `Roblibs/x3_ros2_src`, the notebooks only differ by a COM port and run output, and the changes to `torch2trt` and `lidar_muto_ros2_ws` are file modes, links and ignore rules.
+
+The safety copy in `My Drive/Projects/old-projects` has no unique content of value left. The owner decides later when it goes.
 
 `room_view_bot` still holds six repositories, two of them from Roblibs. They were left there because the owner asked to leave the Yahboom material alone.

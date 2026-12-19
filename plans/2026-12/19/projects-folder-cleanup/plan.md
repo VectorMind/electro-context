@@ -12,7 +12,8 @@ The folder holds 82 GB in 514,000 files. Most of it is vendor SDKs, firmware ima
 
 | Kind | Place |
 | --- | --- |
-| Standalone Git repository, own or public | `C:\dev\<owner>\<repository>`, without generated folders |
+| Own Git repository | `C:\dev\<organization>\<repository>` |
+| Standalone repository of someone else | `C:\dev\public\<owner>\<repository>`, without generated folders |
 | Own files without version control | `OneDrive/Projects/<project>`, with its own agent workflow for refurbishing |
 | Vendor kits and SDKs | `C:\Projects\sdk\<company>` |
 | Old SDK versions and workspaces of many repositories | Checked for own changes, then deleted. The source is recorded |
