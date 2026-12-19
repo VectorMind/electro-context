@@ -194,3 +194,5 @@
 {"op": "move", "old": "dev/sparkfun", "new": "dev/public/sparkfun", "files": 1192, "bytes": 28434214}
 {"op": "move", "old": "dev/square", "new": "dev/public/square", "files": 171, "bytes": 1530349}
 {"op": "move", "old": "dev/stm32duino", "new": "dev/public/stm32duino", "files": 6953, "bytes": 496138364}
+{"op": "delete", "path": "old/room_view_bot/yahboom-study/ROS-Driver-Board/1.Code/Factory STM32 firmware/Rosmaster_V3.5.1/ControlBoard_Rosmaster", "files": 490, "bytes": 7021409, "again": "github.com/Roblibs/ControlBoard_Rosmaster at 86acdce"}
+{"op": "delete", "path": "old/room_view_bot/yahboom-study/ROS-Driver-Board/1.Code/Rosmaster/ROS-Driver-Board_Rosmaster", "files": 4146, "bytes": 443440337, "again": "github.com/Roblibs/ROS-Driver-Board_Rosmaster at 58e7334"}

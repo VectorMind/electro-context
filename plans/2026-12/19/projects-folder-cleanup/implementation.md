@@ -45,4 +45,4 @@ Carried out on 2026-12-19.
 
 The safety copy in `My Drive/Projects/old-projects` has no unique content of value left. The owner decides later when it goes.
 
-`room_view_bot` still holds six repositories, two of them from Roblibs. They were left there because the owner asked to leave the Yahboom material alone.
+The two Roblibs repositories, `ControlBoard_Rosmaster` and `ROS-Driver-Board_Rosmaster`, were then deleted from `room_view_bot`. GitHub holds the same commits, and all their files are also in the Yahboom folders beside them. One path in `rovi_ros_ws/docs/nodes.md` now names Yahboom's copy. Four repositories of others remain in `room_view_bot`.
