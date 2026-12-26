@@ -1,0 +1,28 @@
+# Codex and Claude Code on silent
+
+Opened 2026-12-26. Start with [installation and sign-in](handoff.md). Track host checks in [implementation.md](implementation.md).
+
+Run personal investigations on [silent](../../../../projects/home-automation/silent.md) from SSH, local events and eventually chat. A crashed service or a suspect window sensor should be enough input. The caller need not know which repository, tool or procedure will explain it.
+
+## First milestone
+
+- Install both official Linux CLIs. Use ChatGPT Plus and Claude Pro through their own sign-in flows. No paid API fallback or Copilot dependency.
+- Pass a short headless job with each CLI from the intended service environment after reconnecting. Record versions, account type and results without credentials.
+- Keep the live `~/raspi` checkout and running services unchanged.
+
+## Shared implementation
+
+- Proposed owner is a standalone `VectorMind/agent-runner` repository. Keep engine adapters, workspace discovery, event intake, permissions and audit in one place. Home Automation is one target. Adding another documented repository should require no runner change.
+- Start with a thin Python subprocess wrapper over `codex exec` and `claude -p`. One process per job. Let each CLI own its reasoning loop, context and authentication. Capture structured results, timeouts, cancellation and quota failures.
+- Follow [workspace conventions](../../../../WORKSPACE.md). Start from a small Markdown index and project manifests. Follow cross-repo links into specs, guides, source and tests on demand. Keep shared rules in `AGENTS.md` and point `CLAUDE.md` there. Record durable findings in the owning project after review.
+- Prefer search, documented CLIs, HTTP APIs and Python imports in isolated scratch environments. Compose queries locally and return compact evidence. Add indexing only when search becomes a bottleneck.
+- Skills can capture repeatable procedures. Keep discovery open. Use deferred MCP or an on-demand adapter where remote access, typing or credential isolation earns it. Avoid registering every Python function or loading all schemas at startup.
+- Separate exploration from authority. Start with read-only project snapshots, scoped telemetry and writable scratch. Enforce access outside the prompt. Route restarts and device changes through separately authorized operations. Keep ordinary control and safety rules independent of model availability.
+
+## Next increments
+
+1. Expose one local job interface for manual requests, service failures, timers and filtered MQTT events. Carry request ID, origin, question, evidence references, engine and reply destination. Deduplicate bursts and bound concurrency. Keep a local run history.
+2. Test a service failure and a stale contact report. Follow the [Zigbee data flow](https://github.com/HomeSmartMesh/home-automation/blob/main/zigbee-data-flow.md) to distinguish fresh observations from cached state. Return evidence, uncertainty and a proposed action. Repeat against an unrelated repository without adding glue.
+3. Connect one owner-only chat adapter. Telegram or WhatsApp first, Home Console or another app later. Authenticate the sender, treat message content as data and return status and results by request ID. Never replay a device action automatically on retry or engine switch.
+
+Open decisions after the CLI checks include repository name, isolation mechanism, first chat channel and which actions may run unattended. Verify subscription eligibility for the chosen automation mode before enabling recurring jobs. Keep provider credentials inside the official clients.
