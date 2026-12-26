@@ -1,0 +1,40 @@
+# The development folder and a new computer
+
+All repositories sit in one development folder, sorted by GitHub organisation, such as `<dev>/VectorMind/electro-context`. The folder can have any name and place. The rules and notes use paths relative to it.
+
+## Where each topic starts
+
+Each repository has its own `AGENTS.md`. Read it before changing anything there. Most of these repositories are public.
+
+| Topic | Repository, also the path in the development folder | Start here |
+| --- | --- | --- |
+| Map of all electronics and home projects | `VectorMind/electro-context` | [README.md](README.md), current work in [plans/open.md](plans/open.md) |
+| Website with projects and photos | `HomeSmartMesh/smart-home-projects` | `AGENTS.md`, open questions in `OPEN-POINTS.md` |
+| Home App for Android | `HomeSmartMesh/home-console` | `AGENTS.md`, builds in `android/README.md` |
+| Home services | `HomeSmartMesh/home-automation` | `AGENTS.md` |
+| Home server silent | none | [silent.md](projects/home-automation/silent.md) |
+| Thread SensorTag | `HomeSmartMesh/nrf52_thread_sensortag` | [Revival plan](plans/2026-12/26/thread-sensortag-revival/plan.md) |
+| Voronoi editor | `WebSVG/voronoi` | It has its own Claude project |
+
+## Set up a new computer
+
+1. Install Git, Node.js 24 and Python. Add the computer's SSH key to GitHub, and check with `ssh -T git@github.com`.
+2. For silent, install WireGuard with its own VPN profile, and add `silent` to `~/.ssh/config`. Check with `ssh silent`.
+3. Create the development folder and clone the repositories from the table into it, each inside its organisation's folder. Clone others when a task needs them.
+4. Create `CLAUDE.md` in the development folder with this one line, so that Claude reads this page:
+
+   ```text
+   @VectorMind/electro-context/WORKSPACE.md
+   ```
+
+5. If the folder isn't `C:/dev`, or Drive is somewhere else, write the real paths to `~/.config/electro-context/host.toml`, as [config/README.md](config/README.md) describes.
+6. In the Claude app on that computer, sign in, turn on Remote Control and add the development folder to the app's folders. Then ask the Claude project to work there. The project, its instructions and its threads belong to the account, not to a computer.
+
+Nothing else has to be copied. Android builds and photo approvals happen on silent, with their keys.
+
+## Rules
+
+- Several threads can work in the folder at once. Use a git worktree when another one is working in the same repository.
+- Leave nothing on one computer only. Commit and push finished work, and keep originals in Drive.
+- Services that must keep running belong on silent.
+- Keep email content, names from emails, home network addresses, keys and visitor numbers out of public repositories.

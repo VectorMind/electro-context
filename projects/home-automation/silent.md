@@ -1,0 +1,18 @@
+# Working on silent
+
+Silent is the home server. It runs the home services, builds the Android app and holds the website's photo page. Recorded on 2026-12-26 from the running machine. Connect with `ssh silent`, from home or over the VPN. The alias is set up on the owner's computers.
+
+| What | Place on silent | Owner of the details |
+| --- | --- | --- |
+| Home services | `~/raspi`, a checkout of `home-automation` | [Service names and roles](README.md#names) |
+| Home App builds | `~/android` | [Build on silent](https://github.com/HomeSmartMesh/home-console/blob/main/android/README.md#build-on-silent) |
+| Website photo page | `~/apps/smart-home-projects` | [The page on silent](https://github.com/HomeSmartMesh/smart-home-projects/blob/main/tools/photos/README.md#the-page-on-silent) |
+| Media library | user services `media-library`, `media-library-drive` | [audio-context](https://github.com/VectorMind/audio-context) |
+
+## Rules
+
+- The services belong to one user. List them with `systemctl --user list-units --type=service`.
+- Read [Privileged host operations](../../AGENTS.md#privileged-host-operations) before any `sudo`.
+- Home services share the machine with builds. Run heavy work with low priority, as the build script does.
+- Compare a running copy with its repository before changing it, because some checkouts are live.
+- Keep `.env` files, sign-in files and the signing key on the machine. Never print or commit them.
