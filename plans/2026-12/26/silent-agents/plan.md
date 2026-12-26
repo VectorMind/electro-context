@@ -4,6 +4,15 @@ Opened 2026-12-26. Start with [installation and sign-in](handoff.md). Track host
 
 Run personal investigations on [silent](../../../../projects/home-automation/silent.md) from SSH, local events and eventually chat. A crashed service or a suspect window sensor should be enough input. The caller need not know which repository, tool or procedure will explain it.
 
+## Scope set by the owner, 2026-12-26
+
+This section wins where the text below differs.
+
+- These are chat agents with the same abilities and access as the Claude and ChatGPT desktop apps, not restricted job agents. Isolation is out of scope.
+- They discover other services and CLIs by themselves. MCP is optional.
+- Subscription limits are acceptable. A later meta harness may check them and send work to one client or the other.
+- Repositories hold no agent CLI code. The owner creates `agent-runner` when its first code is due.
+
 ## First milestone
 
 - Install both official Linux CLIs. Use ChatGPT Plus and Claude Pro through their own sign-in flows. No paid API fallback or Copilot dependency.
