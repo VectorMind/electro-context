@@ -8,7 +8,7 @@ Silent is the home server. It runs the home services, builds the Android app and
 | Home App builds | `~/android` | [Build on silent](https://github.com/HomeSmartMesh/home-console/blob/main/android/README.md#build-on-silent) |
 | Website photo page | `~/apps/smart-home-projects` | [The page on silent](https://github.com/HomeSmartMesh/smart-home-projects/blob/main/tools/photos/README.md#the-page-on-silent) |
 | Blink cameras, read over the internet | `~/.config/blink`, one private folder per home | [Blink cameras](https://github.com/HomeSmartMesh/home-automation/blob/main/py/blink/README.md) |
-| Codex and Claude Code | `~/.local/bin` | [Standing guidance](agents-on-silent.md) |
+| Codex and Claude Code | `~/.local/bin`, `~/apps/agent-runner` | [Agents on silent](agents-on-silent.md) |
 | Media library | user services `media-library`, `media-library-drive` | [audio-context](https://github.com/VectorMind/audio-context) |
 
 ## Rules

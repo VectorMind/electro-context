@@ -12,7 +12,8 @@ This section wins where the text below differs.
 - They run without approval questions. Protection is at their access surface, which is reachable over the VPN only. [Standing guidance](../../../../projects/home-automation/agents-on-silent.md) helps them judge how serious an action is.
 - They discover other services and CLIs by themselves. MCP is optional.
 - Subscription limits are acceptable. The harness is a light CLI helper with a few unified commands, such as checking the limits of both. It does not wrap everything. A chat surface for talking to either agent comes later.
-- Repositories hold no agent CLI code. The owner creates `agent-runner` when its first code is due.
+- Repositories hold no agent CLI code. It is in [agent-runner](https://github.com/VectorMind/agent-runner), created on 2026-12-26.
+- Entry points come before any queue. See `entry-points.md` there.
 
 ## First milestone
 
