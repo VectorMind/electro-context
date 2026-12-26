@@ -6,6 +6,8 @@ Status: Open
 
 2026-12-26 — The owner signed in to both. The short headless checks pass over plain SSH and from a transient user service. Both then answered one read-only question about the home services in `~/raspi`, Codex in 86 seconds and Claude Code in 110 seconds. The checkout stayed clean. A headless run cannot ask for approval, so commands that were not allowed in advance were refused. In `claude -p`, put the question before `--allowedTools`, which otherwise takes it as a tool name.
 
+2026-12-26 — The owner asked for full approval, so that the agents can act while nobody is there. Codex has `approval_policy = "never"` and `sandbox_mode = "danger-full-access"` in `~/.codex/config.toml`, tested with commands that need the network and folders outside the checkout. Claude Code still asks for approval, until the owner sets `permissions.defaultMode` to `bypassPermissions` in `~/.claude/settings.json`. Both read the [standing guidance](../../../../projects/home-automation/agents-on-silent.md) from `~/.config/agents/AGENTS.md`. A `sudo` rule for restarting the system services and rebooting is prepared in `~/.config/agents/silent-agents.sudoers`, not installed.
+
 | Check | Codex CLI | Claude Code |
 | --- | --- | --- |
 | Installed version and executable | 0.180.0, `~/.local/bin/codex` | 2.1.358, `~/.local/bin/claude` |
