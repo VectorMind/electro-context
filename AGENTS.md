@@ -8,6 +8,16 @@ Resolve machine paths using [config/README.md](config/README.md). Keep original 
 
 When a plan driven from this repository ends, commit and push every repository it changed, after running that repository's checks. Then run `uv run python -m electro_context.host_inventory --fetch`, so that other computers see the new state. The owner has authorized this for plan-driven work. Before committing code that runs on a host, compare it with the running copy. Leave other Git history changes, flashing and publication to tasks that explicitly call for them.
 
+## Independent of machine and agent
+
+Rule of the owner, 2026-12-26. Any computer and any AI agent must be able to continue the work from a fresh clone.
+
+- Knowledge, decisions and the way of working are Markdown files on GitHub. Large originals, such as photos and measurements, are in Google Drive. A chat, an agent's own memory or a single computer is never the only place.
+- Rules go into `AGENTS.md` or a file it links to. A file for one tool, such as `CLAUDE.md`, only points there.
+- Use paths relative to the repository or the development folder, not the path of one computer.
+- Only disposable, generated test files stay uncommitted, in `.cache/`.
+- Keys, sign-ins and other secrets are the exception. They stay out of git, and the documentation names where they are kept.
+
 ## Diagrams
 
 Draw diagrams as hand-written SVG files stored next to the document, and reference them as images with descriptive alt text. Do not use Mermaid. Lay out components deliberately: group them into bands or columns that follow the flow, keep connections from crossing, and leave room for labels. Use flat fills with no gradients, a light background of its own so the diagram stays readable on dark pages, and system fonts at 12 px or larger. Render the SVG to PNG and check it before committing. [The home-automation system overview](projects/home-automation/system-overview.svg) shows the house style.

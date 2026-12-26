@@ -21,7 +21,7 @@ Each repository has its own `AGENTS.md`. Read it before changing anything there.
 1. Install Git, Node.js 24 and Python. Add the computer's SSH key to GitHub, and check with `ssh -T git@github.com`.
 2. For silent, install WireGuard with its own VPN profile, and add `silent` to `~/.ssh/config`. Check with `ssh silent`.
 3. Create the development folder and clone the repositories from the table into it, each inside its organisation's folder. Clone others when a task needs them.
-4. Create `CLAUDE.md` in the development folder with this one line, so that Claude reads this page:
+4. Create `CLAUDE.md` in the development folder with this one line, so that Claude reads this page. Point any other agent to the same page:
 
    ```text
    @VectorMind/electro-context/WORKSPACE.md
