@@ -14,7 +14,9 @@ Status: Open
 
 2026-12-27 — The test page and its key are removed, since the Home App replaces them. The service sends notifications about finished answers through Firebase, from Home App 0.17.0 on. The sending key is only in `~/apps/agent-runner/private` on silent.
 
-2026-12-27 — The owner approved the triggers and asked for a daily look around on top. The timer `agent-watch` runs the [checks of the home](https://github.com/HomeSmartMesh/home-automation/blob/main/monitor/README.md) every 5 minutes. New urgent problems start an agent, others send a notification, and an agent looks around once a day from 09:00. The rules are in the README of agent-runner.
+2026-12-27 — The owner approved the triggers and asked for a daily look around on top. The timer `agent-watch` runs the [checks of the home](https://github.com/HomeSmartMesh/home-automation/blob/main/monitor/README.md) every 5 minutes. New urgent problems start an agent, others send a notification, and an agent looks around once a day. The rules are in the README of agent-runner.
+
+2026-12-27 — At the owner's request the daily look is at 17:00, and the unattended runs share one status file, a controlled memory only for them. Issues that are not urgent are logged there for a session with the owner. agent-runner saves a dated note with the usage after each run.
 
 | Check | Codex CLI | Claude Code |
 | --- | --- | --- |
