@@ -12,6 +12,8 @@ Status: Open
 
 2026-12-27 — The agent service runs on silent as the user service `agent-runner.service`, on silent itself only, port 8095. It is the single place that starts jobs, one per CLI at a time, with auto mode, conversations that can change agent, `agent ask` and a test page. Tested offline with stand-ins and with real questions to both.
 
+2026-12-27 — The test page and its key are removed, since the Home App replaces them. The service sends notifications about finished answers through Firebase, from Home App 0.17.0 on. The sending key is only in `~/apps/agent-runner/private` on silent.
+
 | Check | Codex CLI | Claude Code |
 | --- | --- | --- |
 | Installed version and executable | 0.180.0, `~/.local/bin/codex` | 2.1.358, `~/.local/bin/claude` |
