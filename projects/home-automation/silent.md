@@ -6,7 +6,8 @@ Silent is the home server. It runs the home services, builds the Android app and
 | --- | --- | --- |
 | Home services | `~/raspi`, a checkout of `home-automation` | [Service names and roles](README.md#names) |
 | Home App builds | `~/android` | [Build on silent](https://github.com/HomeSmartMesh/home-console/blob/main/android/README.md#build-on-silent) |
-| Website photo page | `~/apps/smart-home-projects` | [The page on silent](https://github.com/HomeSmartMesh/smart-home-projects/blob/main/tools/photos/README.md#the-page-on-silent) |
+| Website photo page | `~/dev/HomeSmartMesh/homesmartmesh.github.io` | [The page on silent](https://github.com/HomeSmartMesh/homesmartmesh.github.io/blob/main/tools/photos/README.md#the-page-on-silent) |
+| Classic website | `~/dev/HomeSmartMesh/classic-website` | [classic-website](https://github.com/HomeSmartMesh/classic-website) |
 | Blink cameras, read over the internet | `~/.config/blink`, one private folder per home | [Blink cameras](https://github.com/HomeSmartMesh/home-automation/blob/main/py/blink/README.md) |
 | Codex and Claude Code | `~/.local/bin`, `~/apps/agent-runner` | [Agents on silent](agents-on-silent.md) |
 | Media library | user services `media-library`, `media-library-drive` | [audio-context](https://github.com/VectorMind/audio-context) |
@@ -16,5 +17,6 @@ Silent is the home server. It runs the home services, builds the Android app and
 - The services belong to one user. List them with `systemctl --user list-units --type=service`.
 - Read [Privileged host operations](../../AGENTS.md#privileged-host-operations) before any `sudo`.
 - Home services share the machine with builds. Run heavy work with low priority, as the build script does.
+- Clone repositories to `~/dev/<GitHub organisation>/<repository>`. The older checkouts above stay where they are.
 - Compare a running copy with its repository before changing it, because some checkouts are live.
 - Keep `.env` files, sign-in files and the signing key on the machine. Never print or commit them.
