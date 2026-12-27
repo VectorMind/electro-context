@@ -15,6 +15,8 @@ This section wins where the text below differs.
 - Repositories hold no agent CLI code. It is in [agent-runner](https://github.com/VectorMind/agent-runner), created on 2026-12-26.
 - Entry points come before any queue. See `entry-points.md` there.
 - Decided on 2026-12-27: terminal chats stay outside the manager. Telegram is parked. The chat becomes an Agents section in the Home App, built against `api.md` in agent-runner. How the server notifies the app is still open.
+- A conversation stays with the agent it started with. Auto decides only at the start. Defaults are Opus 5.6 and Sol 6.2, both at medium effort.
+- One key per device for the whole Home App, not a second one for the chat. Later the key carries a role, admin or user, and only admin may use the agents. The Home App and the Home API use no key yet.
 
 ## First milestone
 
