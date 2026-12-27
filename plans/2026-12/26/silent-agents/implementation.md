@@ -18,6 +18,8 @@ Status: Open
 
 2026-12-27 — At the owner's request the daily look is at 17:00, and the unattended runs share one status file, a controlled memory only for them. Issues that are not urgent are logged there for a session with the owner. agent-runner saves a dated note with the usage after each run.
 
+2026-12-27 — At the owner's request a digest of the status file and the notes is on Google Drive, in `home-automation/agents` of `drive_projects`. It uses the rclone connection that silent already had. Tested with real uploads from the timer service.
+
 | Check | Codex CLI | Claude Code |
 | --- | --- | --- |
 | Installed version and executable | 0.180.0, `~/.local/bin/codex` | 2.1.358, `~/.local/bin/claude` |

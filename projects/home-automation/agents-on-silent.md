@@ -6,6 +6,7 @@ Codex and Claude Code run on [silent](silent.md) with full autonomy. Their helpe
 - `agent-watch.timer` runs the [checks of the home](https://github.com/HomeSmartMesh/home-automation/blob/main/monitor/README.md) every 5 minutes and starts an agent for urgent problems and once a day. `~/.config/agent-runner/config.json` holds the time.
 - `routine.md` in that checkout holds the instructions for the runs without the owner. They act on urgent problems and only log the rest.
 - `~/.local/state/agents/status.md` on silent lists what is known and what waits for a session with the owner. `notes/` beside it has one note per run by date, with its usage. Neither is in git.
+- `home-automation/agents` in `drive_projects` on Google Drive has a digest of both for agents without access to silent, and a README that links the places. `agent-watch.timer` updates it after each change. Nothing is read back from there, so changes go into `status.md` on silent.
 - `agent limits` shows what is left of both subscriptions. It also works as `ssh silent agent limits`.
 - `~/.config/agents/AGENTS.md` links to `guidance.md` in that checkout. Both CLIs read it at every start.
 - `/etc/sudoers.d/silent-agents` lets them reboot and restart the system services without a password.
