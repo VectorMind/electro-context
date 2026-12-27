@@ -17,8 +17,8 @@ This section wins where the text below differs.
 - Decided on 2026-12-27: terminal chats stay outside the manager. Telegram is parked. The chat becomes an Agents section in the Home App, built against `api.md` in agent-runner. How the server notifies the app is still open.
 - A conversation stays with the agent it started with. Auto decides only at the start. Defaults are Opus 5.6 and Sol 6.2, both at medium effort.
 - Conversations do not influence each other. The agents get no list or notes of earlier ones, and the CLIs' own memory is off.
-- Keys wait. The owner is the only user, so the chat works without a key in the app and only over the VPN. Later there is one key per device for the whole Home App with a role, admin or user, and only admin may use the agents. That comes together with a VPN inside the app.
-- Order: [the chat in the Home App](https://github.com/HomeSmartMesh/home-console/blob/main/plans/2026-12/27/agents-chat/plan.md), notifications, app updates from inside the app, then keys.
+- Keys wait. The owner is the only user, so the chat works without a key in the app and only over the VPN. Later there is one key per device for the whole Home App with a role, admin or user, and only admin may use the agents.
+- Order: [the chat in the Home App](https://github.com/HomeSmartMesh/home-console/blob/main/plans/2026-12/27/agents-chat/plan.md), device keys that also remove the need for the VPN at home, notifications, app updates from inside the app, then a VPN inside the app.
 
 ## First milestone
 
