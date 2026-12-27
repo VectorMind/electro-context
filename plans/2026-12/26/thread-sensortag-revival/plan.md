@@ -60,6 +60,6 @@ The editable model belongs to model-projects, following the [ownership table](..
 | New case printed and tried on a tag | Open |
 | Decision recorded: back in service as light sensors, or deprecated | Open |
 
-When this plan ends, update the state and next ideas on the [Thread SensorTag page](https://homesmartmesh.github.io/smart-home-projects/projects/thread-sensortag/). Its data is in `data/projects/thread-sensortag.yaml` of HomeSmartMesh/smart-home-projects.
+When this plan ends, update the state and next ideas on the [Thread SensorTag page](https://homesmartmesh.github.io/projects/thread-sensortag/). Its data is in `data/projects/thread-sensortag.yaml` of HomeSmartMesh/homesmartmesh.github.io.
 
 [Implementation evidence](implementation.md)

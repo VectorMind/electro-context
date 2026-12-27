@@ -6,7 +6,7 @@ control_board_library: {root: dev, path: Roblibs/Rosmaster_Lib, clone_url: "http
 x3_reference: {root: dev, path: Roblibs/x3_ros2_src, clone_url: "https://github.com/Roblibs/x3_ros2_src.git"}
 dashboard: {root: dev, path: MicroWebStacks/tanstack-robot-space, clone_url: "https://github.com/MicroWebStacks/tanstack-robot-space.git"}
 display_firmware: {root: dev, path: ESP32Home/robot_serial_display, clone_url: "https://github.com/ESP32Home/robot_serial_display.git"}
-article: {root: dev, path: HomeSmartMesh/homesmartmesh.github.io/content/robotics/rovi/readme.md, status: published}
+article: {root: dev, path: HomeSmartMesh/classic-website/content/robotics/rovi/readme.md, status: published}
 vendor_material: {root: old_projects, path: room_view_bot}
 models: {root: onedrive, path: Models/rovi}
 diagrams: {root: onedrive, path: design/Rovi}

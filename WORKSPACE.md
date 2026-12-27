@@ -9,7 +9,7 @@ Each repository has its own `AGENTS.md`. Read it before changing anything there.
 | Topic | Repository, also the path in the development folder | Start here |
 | --- | --- | --- |
 | Map of all electronics and home projects | `VectorMind/electro-context` | [README.md](README.md), current work in [plans/open.md](plans/open.md) |
-| Website with projects and photos | `HomeSmartMesh/smart-home-projects` | `AGENTS.md`, open questions in `OPEN-POINTS.md` |
+| Website with projects and photos | `HomeSmartMesh/homesmartmesh.github.io` | `AGENTS.md`, open questions in `OPEN-POINTS.md` |
 | Home App for Android | `HomeSmartMesh/home-console` | `AGENTS.md`, builds in `android/README.md` |
 | Home services | `HomeSmartMesh/home-automation` | `AGENTS.md` |
 | Home server silent | none | [silent.md](projects/home-automation/silent.md) |
