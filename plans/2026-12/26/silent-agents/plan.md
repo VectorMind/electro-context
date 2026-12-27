@@ -14,6 +14,7 @@ This section wins where the text below differs.
 - Subscription limits are acceptable. The harness is a light CLI helper with a few unified commands, such as checking the limits of both. It does not wrap everything. A chat surface for talking to either agent comes later.
 - Repositories hold no agent CLI code. It is in [agent-runner](https://github.com/VectorMind/agent-runner), created on 2026-12-26.
 - Entry points come before any queue. See `entry-points.md` there.
+- Decided on 2026-12-27: terminal chats stay outside the manager. Telegram is parked. The chat becomes an Agents section in the Home App, built against `api.md` in agent-runner. How the server notifies the app is still open.
 
 ## First milestone
 

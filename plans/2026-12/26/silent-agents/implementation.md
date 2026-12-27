@@ -10,6 +10,8 @@ Status: Open
 
 2026-12-26 — The owner switched on full approval for Claude Code and installed the `sudo` rule. Both are tested, without a reboot. [agent-runner](https://github.com/VectorMind/agent-runner) holds the first command, `agent limits`, the entry point map and the guidance. It is tested over SSH and from a user service.
 
+2026-12-27 — The agent service runs on silent as the user service `agent-runner.service`, on silent itself only, port 8095. It is the single place that starts jobs, one per CLI at a time, with auto mode, conversations that can change agent, `agent ask` and a test page. Tested offline with stand-ins and with real questions to both.
+
 | Check | Codex CLI | Claude Code |
 | --- | --- | --- |
 | Installed version and executable | 0.180.0, `~/.local/bin/codex` | 2.1.358, `~/.local/bin/claude` |
