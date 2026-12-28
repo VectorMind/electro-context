@@ -8,7 +8,13 @@ Run personal investigations on [silent](../../../../projects/home-automation/sil
 
 Compared with what runs on silent. The agents work from the terminal, `agent ask`, the Home App, the checks every 5 minutes, a restart and the daily run at 17:00. How that works is in [Agents on silent](../../../../projects/home-automation/agents-on-silent.md).
 
-Open: nothing in the agents themselves. What needs a new version of the app is in [its plan](https://github.com/HomeSmartMesh/home-console/blob/main/plans/2026-12/27/app-next/plan.md).
+Open:
+
+- [ ] **Before 2027-01-23:** renew the sign-in of Claude on silent. It ends on that day, and then Claude stops there while Codex goes on. The checks warn a week before. The plan is a token for one year from `claude setup-token`, which needs the owner in a browser. The service gets it as `CLAUDE_CODE_OAUTH_TOKEN` from a private file, never from git. [Documentation](https://code.claude.com/docs/en/authentication). It doesn't say whether `agent limits` works with such a token, and the check for an ending sign-in may not see its end, so test both. Otherwise `claude auth login` again gives about a month.
+- [ ] **2026-12-28, 17:00:** the daily check should bring the first real notification through `notify.py`. Confirm that it arrived.
+- [ ] **About 2027-01-04:** read the notes and the usage of the first week with the owner, and adjust `routine.md` and `use-cases.yaml`.
+- What needs a new version of the app is in [its plan](https://github.com/HomeSmartMesh/home-console/blob/main/plans/2026-12/27/app-next/plan.md).
+- The restart of silent, the first real test of the run after a restart, and an alert for when silent itself is down are in [Upkeep of silent](https://github.com/HomeSmartMesh/home-automation/blob/main/plans/2026-12/28/silent-upkeep/plan.md).
 
 Planned and never built:
 
@@ -21,7 +27,7 @@ Done on 2026-12-28: each warning is notified once, by [home-alerts](https://gith
 
 No test with a real service failure, decided by the owner on 2026-12-28. An agent might notice that it is a test, so the first real failure will show how well this works.
 
-Parked by the owner: Telegram, the backup and the restart for updates.
+Parked by the owner: Telegram, the [backup](https://github.com/HomeSmartMesh/home-automation/blob/main/plans/2026-12/27/silent-backup/plan.md#open-points) and the restart for updates.
 
 ## Scope set by the owner, 2026-12-26
 
