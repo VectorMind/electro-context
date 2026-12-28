@@ -14,7 +14,7 @@ Each repository has its own `AGENTS.md`. Read it before changing anything there.
 | Home services | `HomeSmartMesh/home-automation` | `AGENTS.md` |
 | Home server silent | none | [silent.md](projects/home-automation/silent.md) |
 | Thread SensorTag | `HomeSmartMesh/nrf52_thread_sensortag` | [Revival plan](plans/2026-12/26/thread-sensortag-revival/plan.md) |
-| Voronoi editor | `WebSVG/voronoi` | It has its own Claude project |
+| Voronoi editor | `WebSVG/voronoi-context`, with the code in `WebSVG/voronoi` | `README.md` and `AGENTS.md` in `voronoi-context`, current work in its `plans/open.md` |
 
 ## Set up a new computer
 
