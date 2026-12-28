@@ -20,7 +20,7 @@ Each repository has its own `AGENTS.md`. Read it before changing anything there.
 ## Set up a new computer
 
 1. Install Git, Node.js 24 and Python. Add the computer's SSH key to GitHub, and check with `ssh -T git@github.com`.
-2. For silent, install WireGuard with its own VPN profile, and add `silent` to `~/.ssh/config`. Add the computer's public SSH key to `~/.ssh/authorized_keys` on silent, from a computer that already has access, so do this before giving up the old one. Check with `ssh silent`.
+2. For silent, install WireGuard with its own VPN profile, which the owner makes in the home router's pages, and add `silent` to `~/.ssh/config`. Add the computer's public SSH key to `~/.ssh/authorized_keys` on silent, from a computer that already has access, so do this before giving up the old one. Check with `ssh silent`.
 3. Create the development folder and clone the repositories from the table into it, each inside its organisation's folder. Clone others when a task needs them.
 4. Create `CLAUDE.md` in the development folder with this one line, so that Claude reads this page. Point any other agent to the same page:
 
@@ -35,7 +35,7 @@ Nothing else has to be copied. Android builds and photo approvals happen on sile
 
 ## Rules
 
-- Several threads can work in the folder at once. Use a git worktree when another one is working in the same repository.
+- Several threads can work in the folder at once. Use a git worktree when another one is working in the same repository. Commit only your own files by name, never with `git add -A`.
 - Leave nothing on one computer only. Commit and push finished work, and keep originals in Drive.
 - Services that must keep running belong on silent.
 - Keep email content, names from emails, home network addresses, keys and visitor numbers out of public repositories.
