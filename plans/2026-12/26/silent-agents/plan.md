@@ -1,6 +1,6 @@
 # Codex and Claude Code on silent
 
-Opened 2026-12-26. Start with [installation and sign-in](handoff.md). Track host checks in [implementation.md](implementation.md).
+Opened 2026-12-26. **To continue the work on the agents, start with the state below.** The installation is done, see its [handoff](handoff.md) and [record](implementation.md). What was looked at before building is in [research.md](research.md).
 
 Run personal investigations on [silent](../../../../projects/home-automation/silent.md) from SSH, local events and eventually chat. A crashed service or a suspect window sensor should be enough input. The caller need not know which repository, tool or procedure will explain it.
 
@@ -11,7 +11,7 @@ Compared with what runs on silent. The agents work from the terminal, `agent ask
 Open:
 
 - [ ] **Before 2027-01-23:** renew the sign-in of Claude on silent. It ends on that day, and then Claude stops there while Codex goes on. The checks warn a week before. The plan is a token for one year from `claude setup-token`, which needs the owner in a browser. The service gets it as `CLAUDE_CODE_OAUTH_TOKEN` from a private file, never from git. [Documentation](https://code.claude.com/docs/en/authentication). It doesn't say whether `agent limits` works with such a token, and the check for an ending sign-in may not see its end, so test both. Otherwise `claude auth login` again gives about a month.
-- [ ] **2026-12-28, 17:00:** the daily check should bring the first real notification through `notify.py`. Confirm that it arrived.
+- [ ] **First real notification through `notify.py`:** the daily check of 2026-12-28 ran at 17:01 and finished, so it should have brought one. The owner confirms that it arrived.
 - [ ] **About 2027-01-04:** read the notes and the usage of the first week with the owner, and adjust `routine.md` and `use-cases.yaml`.
 - What needs a new version of the app is in [its plan](https://github.com/HomeSmartMesh/home-console/blob/main/plans/2026-12/27/app-next/plan.md).
 - The restart of silent, the first real test of the run after a restart, and an alert for when silent itself is down are in [Upkeep of silent](https://github.com/HomeSmartMesh/home-automation/blob/main/plans/2026-12/28/silent-upkeep/plan.md).

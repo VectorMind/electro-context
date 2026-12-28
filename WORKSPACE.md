@@ -12,6 +12,7 @@ Each repository has its own `AGENTS.md`. Read it before changing anything there.
 | Website with projects and photos | `HomeSmartMesh/homesmartmesh.github.io` | `AGENTS.md`, open questions in `OPEN-POINTS.md` |
 | Home App for Android | `HomeSmartMesh/home-console` | `AGENTS.md`, builds in `android/README.md` |
 | Home services | `HomeSmartMesh/home-automation` | `AGENTS.md` |
+| Agents on silent: state, open points, decisions | `VectorMind/electro-context` | [Agents plan](plans/2026-12/26/silent-agents/plan.md), then [how it fits together](projects/home-automation/agents-architecture.md) |
 | Agent service on silent, private repository | `VectorMind/agent-runner` | `README.md`, interface in `api.md` |
 | Home server silent | none | [silent.md](projects/home-automation/silent.md) |
 | Thread SensorTag | `HomeSmartMesh/nrf52_thread_sensortag` | [Revival plan](plans/2026-12/26/thread-sensortag-revival/plan.md) |
@@ -38,4 +39,5 @@ Nothing else has to be copied. Android builds and photo approvals happen on sile
 - Several threads can work in the folder at once. Use a git worktree when another one is working in the same repository. Commit only your own files by name, never with `git add -A`.
 - Leave nothing on one computer only. Commit and push finished work, and keep originals in Drive.
 - Services that must keep running belong on silent.
+- A handoff or an instruction for an agent says what is where and where to continue. The owner wants no common sense, good practices or lists of steps in it. A useful hint belongs in the Markdown files of the repository.
 - Keep email content, names from emails, home network addresses, keys and visitor numbers out of public repositories.
