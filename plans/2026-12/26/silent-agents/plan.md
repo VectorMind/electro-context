@@ -12,8 +12,7 @@ Open:
 
 - **Repeated notifications.** A value that moves around its limit counts as a new problem each time. One low battery caused 7 notifications in the night to 2026-12-28. The owner wants the same alert only once. The concept waits for the owner.
 - **A real failure.** The way from a stopped service to an agent is only tested with simulated problems.
-- **Services without a check.** The media library, the photo page, their two Drive mounts, the dashboard of silent, Grafana, Loki and Promtail. The daily run may notice them, no script does.
-- **A plain notification while the Home App is open** is not shown. This needs a change in the app.
+- **A plain notification while the Home App is open** is not shown. It is listed in the [plan of the app](https://github.com/HomeSmartMesh/home-console/blob/main/plans/2026-12/27/app-next/plan.md#small-things-left-over).
 
 Planned and never built:
 
