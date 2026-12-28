@@ -26,6 +26,8 @@ Status: Open
 
 2026-12-28 — Checks, warnings, notifications, devices and roles moved from agent-runner to home-automation, after the owner agreed to the border and widened it. The gateway sends the chat to the Home API, which checks the device and passes it on. Both test suites pass. On silent, a temporary device went through the real gateway: refused without approval and as `user`, let in as `admin`, out after its removal. Firebase accepted a notification for the phone in a check that sends nothing. The approved phone kept its key and its Firebase token. Commits: home-automation `d9514f1`, agent-runner `3deb90a`. The state before is in `~/.local/share/agent-runner-before-2026-12-28` on silent.
 
+2026-12-28 — The daily check at 17:01 brought the first real notification through `notify.py` of home-automation. The owner saw it on the phone.
+
 | Check | Codex CLI | Claude Code |
 | --- | --- | --- |
 | Installed version and executable | 0.180.0, `~/.local/bin/codex` | 2.1.358, `~/.local/bin/claude` |
