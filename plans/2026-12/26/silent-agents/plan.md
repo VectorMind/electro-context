@@ -6,19 +6,21 @@ Run personal investigations on [silent](../../../../projects/home-automation/sil
 
 ## State on 2026-12-28
 
-Compared with what runs on silent. The agents work from the terminal, `agent ask`, the Home App, the checks every 5 minutes and the daily run at 17:00. How that works is in [Agents on silent](../../../../projects/home-automation/agents-on-silent.md).
+Compared with what runs on silent. The agents work from the terminal, `agent ask`, the Home App, the checks every 5 minutes, a restart and the daily run at 17:00. How that works is in [Agents on silent](../../../../projects/home-automation/agents-on-silent.md).
 
 Open:
 
-- **Repeated notifications.** A value that moves around its limit counts as a new problem each time. One low battery caused 7 notifications in the night to 2026-12-28. The owner wants the same alert only once. The concept waits for the owner.
-- **A real failure.** The way from a stopped service to an agent is only tested with simulated problems.
+- **The border between agent-runner and home-automation.** [The proposal](../../../../projects/home-automation/agents-architecture.md#the-border-between-the-two-repositories) waits for the owner.
 - **A plain notification while the Home App is open** is not shown. It is listed in the [plan of the app](https://github.com/HomeSmartMesh/home-console/blob/main/plans/2026-12/27/app-next/plan.md#small-things-left-over).
 
 Planned and never built:
 
-- A run after silent restarts. The checks start again by themselves and report what is down, but no agent looks at the restart itself.
 - Zigbee or MQTT events that start an agent directly. The checks see silent devices instead, after hours.
 - The trial with a stale contact report, and one with a repository other than Home Automation.
+
+Done on 2026-12-28: each warning is notified once, by [home-alerts](https://github.com/HomeSmartMesh/home-automation/blob/main/alerts/README.md). An agent looks at silent 10 minutes after a restart. [use-cases.yaml](https://github.com/VectorMind/agent-runner/blob/main/use-cases.yaml) lists and switches what starts an agent.
+
+No test with a real service failure, decided by the owner on 2026-12-28. An agent might notice that it is a test, so the first real failure will show how well this works.
 
 Parked by the owner: Telegram, the backup and the restart for updates.
 

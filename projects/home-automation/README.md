@@ -62,6 +62,8 @@ Home history and Wear OS share the same test handset. Use the exclusive test lea
 
 Home MCP lets AI agents see and control the home through five tools on top of the Home API. It runs on Silent at `http://10.0.0.91:8094/mcp`. [Agentic control](agentic-control/README.md)
 
+The CLI agents on Silent, what starts them and how they connect to the services: [How the agents and the home services work together](agents-architecture.md)
+
 ## Home 3D
 
 Silent serves the Home 3D viewer at http://10.0.0.91:8093/, linked from the [Web apps dashboard](http://10.0.0.91/). The `wass` user service `home-3d.service` serves the viewer's `main` branch and forwards the state, event stream and lighting commands to the Home API on the same origin. The browser needs no Hue bridge pairing or MQTT broker. Lights show and switch through the Home API. Heaters are coloured by valve demand and floors by room temperature. [Revival plan and gaps](../../plans/2026-12/17/home-3d-revival/plan.md)

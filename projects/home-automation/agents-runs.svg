@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="640" viewBox="0 0 1040 640" role="img" aria-labelledby="t d">
+  <title id="t">From a reason to a result</title>
+  <desc id="d">Three reasons start a run without the owner: an urgent problem seen by two checks in a row, ten minutes after a restart, and every day at 17:00. The run follows routine.md: it repairs what does not work now and only logs the rest. It ends as a note, an updated status file and a digest, and only the daily run also notifies the phone. A question of the owner takes the same agent service, follows only the general guidance, and its answer goes back to where it was asked.</desc>
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto" viewBox="0 0 6 6"><path d="M1 1L5 3L1 5" fill="none" stroke="#5b6f64" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="b" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto" viewBox="0 0 6 6"><path d="M1 1L5 3L1 5" fill="none" stroke="#a15c2f" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, "Segoe UI", sans-serif; font-size: 13px; fill: #405b4c }
+    .title { font-size: 22px; font-weight: 650; fill: #182c23 }
+    .band { fill: #e1ebe0; stroke: #b6cbb9 } .bandname { font-size: 14px; font-weight: 650; fill: #31594a }
+    .box { fill: #fff; stroke: #b6cbb9 } .key { fill: #fbf1dc; stroke: #d9b56a }
+    .name { font-size: 14px; font-weight: 650; fill: #182c23 }
+    .line { fill: none; stroke: #5b6f64; stroke-width: 1.6; marker-end: url(#a) }
+    .act { fill: none; stroke: #a15c2f; stroke-width: 1.6; stroke-dasharray: 6 4; marker-end: url(#b) }
+    .end { text-anchor: end } .mid { text-anchor: middle }
+  </style>
+  <rect x="1" y="1" width="1038" height="638" rx="18" fill="#f3f5ef" stroke="#d7dfd7"/>
+  <text x="40" y="42" class="title">From a reason to a result</text>
+  <rect class="band" x="40" y="64" width="960" height="386" rx="13"/><text x="60" y="90" class="bandname">Without the owner</text>
+  <rect class="band" x="40" y="474" width="960" height="114" rx="13"/><text x="60" y="500" class="bandname">Asked by the owner</text>
+
+  <path class="line" d="M310 146H338V270H364"/><path class="line" d="M310 270H364"/><path class="line" d="M310 394H338V270H364"/>
+  <path class="line" d="M530 270H584"/>
+  <path class="line" d="M770 270H790V136H814"/><path class="line" d="M770 270H790V224H814"/><path class="line" d="M770 270H790V312H814"/><path class="line" d="M770 270H790V400H814"/>
+  <path class="line" d="M310 542H364"/><path class="line" d="M530 542H584"/><path class="line" d="M770 542H814"/>
+
+  <rect class="key" x="60" y="106" width="250" height="80" rx="9"/><text x="74" y="130" class="name">Problem</text><text x="74" y="151">urgent, seen twice in a row</text><text x="74" y="171">once for each problem</text>
+  <rect class="key" x="60" y="230" width="250" height="80" rx="9"/><text x="74" y="254" class="name">Restart</text><text x="74" y="275">10 minutes after the server started</text><text x="74" y="295">takes over problems found until then</text>
+  <rect class="key" x="60" y="354" width="250" height="80" rx="9"/><text x="74" y="378" class="name">Daily</text><text x="74" y="399">at 17:00, whatever the checks say</text><text x="74" y="419">looks for what they don't cover</text>
+
+  <rect class="box" x="370" y="214" width="160" height="112" rx="9"/><text x="384" y="238" class="name">Agent service</text><text x="384" y="259">Claude or Codex,</text><text x="384" y="279">whichever is idle</text><text x="384" y="299">and has more left</text>
+  <rect class="box" x="590" y="184" width="180" height="172" rx="9"/><text x="604" y="208" class="name">Agent</text><text x="604" y="229">follows routine.md</text>
+  <text x="604" y="261" class="name">Repairs</text><text x="604" y="281">what doesn't work now</text><text x="604" y="313" class="name">Only logs</text><text x="604" y="333">everything else</text>
+
+  <rect class="box" x="820" y="106" width="162" height="60" rx="9"/><text x="834" y="131" class="name">Dated note</text><text x="834" y="151">with its usage</text>
+  <rect class="box" x="820" y="194" width="162" height="60" rx="9"/><text x="834" y="219" class="name">status.md</text><text x="834" y="239">what is still open</text>
+  <rect class="box" x="820" y="282" width="162" height="60" rx="9"/><text x="834" y="307" class="name">Digest in Drive</text><text x="834" y="327">by the timer</text>
+  <rect class="box" x="820" y="370" width="162" height="60" rx="9"/><text x="834" y="395" class="name">Phone</text><text x="834" y="415">daily run only</text>
+
+  <rect class="box" x="60" y="512" width="250" height="60" rx="9"/><text x="74" y="537" class="name">Home App or agent ask</text><text x="74" y="557">a chat keeps its agent</text>
+  <rect class="box" x="370" y="512" width="160" height="60" rx="9"/><text x="384" y="537" class="name">Agent service</text><text x="384" y="557">the same one</text>
+  <rect class="box" x="590" y="512" width="180" height="60" rx="9"/><text x="604" y="537" class="name">Agent</text><text x="604" y="557">does what was asked</text>
+  <rect class="box" x="820" y="512" width="162" height="60" rx="9"/><text x="834" y="537" class="name">Answer</text><text x="834" y="557">where it was asked</text>
+  <text x="40" y="616">Yellow: switched in use-cases.yaml. Problem and restart together start at most 4 runs in 24 hours.</text>
+</svg>

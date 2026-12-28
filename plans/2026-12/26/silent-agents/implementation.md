@@ -22,6 +22,8 @@ Status: Open
 
 2026-12-28 — Plans compared with what runs on silent. The open points are in the [plan](plan.md#state-on-2026-12-28).
 
+2026-12-28 — `use-cases.yaml` in agent-runner lists what starts an agent and controls the runs without the owner. New is a run 10 minutes after silent restarted. Unit tests pass, and one pass with a pretended restart sent the right job to a stand-in for the service. A real restart has not happened since. [Agents and services with diagrams](../../../../projects/home-automation/agents-architecture.md) also holds the proposal for the border to home-automation. agent-runner commit `8b6036a`.
+
 | Check | Codex CLI | Claude Code |
 | --- | --- | --- |
 | Installed version and executable | 0.180.0, `~/.local/bin/codex` | 2.1.358, `~/.local/bin/claude` |
