@@ -12,6 +12,7 @@ Each repository has its own `AGENTS.md`. Read it before changing anything there.
 | Website with projects and photos | `HomeSmartMesh/homesmartmesh.github.io` | `AGENTS.md`, open questions in `OPEN-POINTS.md` |
 | Home App for Android | `HomeSmartMesh/home-console` | `AGENTS.md`, builds in `android/README.md` |
 | Home services | `HomeSmartMesh/home-automation` | `AGENTS.md` |
+| Agent service on silent, private repository | `VectorMind/agent-runner` | `README.md`, interface in `api.md` |
 | Home server silent | none | [silent.md](projects/home-automation/silent.md) |
 | Thread SensorTag | `HomeSmartMesh/nrf52_thread_sensortag` | [Revival plan](plans/2026-12/26/thread-sensortag-revival/plan.md) |
 | Voronoi editor | `WebSVG/voronoi-context`, with the code in `WebSVG/voronoi` | `README.md` and `AGENTS.md` in `voronoi-context`, current work in its `plans/open.md` |
@@ -19,7 +20,7 @@ Each repository has its own `AGENTS.md`. Read it before changing anything there.
 ## Set up a new computer
 
 1. Install Git, Node.js 24 and Python. Add the computer's SSH key to GitHub, and check with `ssh -T git@github.com`.
-2. For silent, install WireGuard with its own VPN profile, and add `silent` to `~/.ssh/config`. Check with `ssh silent`.
+2. For silent, install WireGuard with its own VPN profile, and add `silent` to `~/.ssh/config`. Add the computer's public SSH key to `~/.ssh/authorized_keys` on silent, from a computer that already has access, so do this before giving up the old one. Check with `ssh silent`.
 3. Create the development folder and clone the repositories from the table into it, each inside its organisation's folder. Clone others when a task needs them.
 4. Create `CLAUDE.md` in the development folder with this one line, so that Claude reads this page. Point any other agent to the same page:
 
