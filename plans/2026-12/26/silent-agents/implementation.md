@@ -24,6 +24,8 @@ Status: Open
 
 2026-12-28 — `use-cases.yaml` in agent-runner lists what starts an agent and controls the runs without the owner. New is a run 10 minutes after silent restarted. Unit tests pass, and one pass with a pretended restart sent the right job to a stand-in for the service. A real restart has not happened since. [Agents and services with diagrams](../../../../projects/home-automation/agents-architecture.md) also holds the proposal for the border to home-automation. agent-runner commit `8b6036a`.
 
+2026-12-28 — Checks, warnings, notifications, devices and roles moved from agent-runner to home-automation, after the owner agreed to the border and widened it. The gateway sends the chat to the Home API, which checks the device and passes it on. Both test suites pass. On silent, a temporary device went through the real gateway: refused without approval and as `user`, let in as `admin`, out after its removal. Firebase accepted a notification for the phone in a check that sends nothing. The approved phone kept its key and its Firebase token. Commits: home-automation `d9514f1`, agent-runner `3deb90a`. The state before is in `~/.local/share/agent-runner-before-2026-12-28` on silent.
+
 | Check | Codex CLI | Claude Code |
 | --- | --- | --- |
 | Installed version and executable | 0.180.0, `~/.local/bin/codex` | 2.1.358, `~/.local/bin/claude` |

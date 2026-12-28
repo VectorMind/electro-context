@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="720" viewBox="0 0 1040 720" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="880" viewBox="0 0 1040 880" role="img" aria-labelledby="t d">
   <title id="t">Agents and services on the home server</title>
-  <desc id="d">The owner reaches the agent service from the Home App or with agent ask, and the two CLIs directly from a terminal. The timer agent-watch runs the checks and starts jobs. The service runs Claude and Codex, which look at the home services and repair them, and write notes. A digest of the notes goes to Google Drive. Separately, the timer home-alerts runs the same checks and sends each warning once to the phone.</desc>
+  <desc id="d">The Home App talks only to the Home API, which knows devices and roles and passes the chat of admins to agent-runner. home-alerts runs the checks and keeps the warnings. New warnings and answers of agents reach the phone through notify.py. agent-watch reads the open warnings and starts agents, which look at the home services and repair them. Over SSH the owner uses agent ask or the two CLIs directly. A digest of the notes goes to Google Drive.</desc>
   <defs>
     <marker id="a" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto" viewBox="0 0 6 6"><path d="M1 1L5 3L1 5" fill="none" stroke="#5b6f64" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></marker>
     <marker id="b" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto" viewBox="0 0 6 6"><path d="M1 1L5 3L1 5" fill="none" stroke="#a15c2f" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></marker>
@@ -15,42 +15,53 @@
     .act { fill: none; stroke: #a15c2f; stroke-width: 1.6; stroke-dasharray: 6 4; marker-end: url(#b) }
     .end { text-anchor: end } .mid { text-anchor: middle }
   </style>
-  <rect x="1" y="1" width="1038" height="718" rx="18" fill="#f3f5ef" stroke="#d7dfd7"/>
+  <rect x="1" y="1" width="1038" height="878" rx="18" fill="#f3f5ef" stroke="#d7dfd7"/>
   <text x="48" y="42" class="title">Agents and services on the home server</text>
-  <path class="line" d="M640 37H676"/><text x="684" y="41">Calls and data</text>
-  <path class="act" d="M800 37H836"/><text x="844" y="41">Looks at and repairs</text>
-
-  <rect class="band" x="48" y="64" width="944" height="106" rx="13"/><text x="66" y="88" class="bandname">Owner and other computers</text>
-  <rect class="band" x="48" y="248" width="944" height="206" rx="13"/><text x="66" y="272" class="bandname">agent-runner</text>
-  <rect class="band" x="48" y="528" width="944" height="116" rx="13"/><text x="66" y="552" class="bandname">home-automation</text>
-
-  <path class="line" d="M200 284V164"/><path class="line" d="M330 313H296"/><text x="190" y="214" class="end">notifications</text>
-  <path class="line" d="M270 158V200H400V284"/><text x="280" y="193">chat, over HTTPS</text>
-  <path class="line" d="M470 158V284"/><text x="480" y="214">agent ask</text>
-  <path class="line" d="M620 130H705V284"/><text x="715" y="214">claude, codex</text>
-  <path class="line" d="M900 284V164"/><text x="910" y="214">digest</text>
-  <path class="line" d="M560 313H614"/>
-  <path class="line" d="M790 313H824"/>
-  <path class="line" d="M445 382V348"/><text x="455" y="370">starts jobs</text>
-  <path class="line" d="M445 440V558"/><text x="455" y="494">runs every 5 minutes</text>
-  <path class="line" d="M230 564V348"/><text x="220" class="end" y="494">sends each warning once</text>
-  <path class="line" d="M290 593H324"/>
-  <path class="line" d="M560 593H614"/>
-  <path class="act" d="M705 342V558"/><text x="715" y="494">with full rights, judged by guidance.md</text>
-  <path class="line" d="M66 130H26V676H805V628"/><text x="66" y="668">readings, controls and the list of warnings</text>
-
-  <rect class="box" x="66" y="102" width="224" height="56" rx="9"/><text x="80" y="125" class="name">Home App</text><text x="80" y="145">on an approved phone</text>
-  <rect class="box" x="330" y="102" width="290" height="56" rx="9"/><text x="344" y="125" class="name">Terminal and scripts</text><text x="344" y="145">over SSH</text>
-  <rect class="box" x="794" y="102" width="180" height="56" rx="9"/><text x="808" y="125" class="name">Google Drive</text><text x="808" y="145">for agents elsewhere</text>
-
-  <rect class="box" x="66" y="284" width="224" height="58" rx="9"/><text x="80" y="308" class="name">agent notify</text><text x="80" y="328">approved phones, Firebase</text>
-  <rect class="box" x="330" y="284" width="230" height="58" rx="9"/><text x="344" y="308" class="name">agent-runner.service</text><text x="344" y="328">one job per CLI at a time</text>
-  <rect class="box" x="620" y="284" width="170" height="58" rx="9"/><text x="634" y="308" class="name">Claude and Codex</text><text x="634" y="328">the agents</text>
-  <rect class="box" x="830" y="284" width="144" height="58" rx="9"/><text x="844" y="308" class="name">Notes</text><text x="844" y="328">and status.md</text>
-  <rect class="key" x="330" y="382" width="230" height="58" rx="9"/><text x="344" y="406" class="name">agent-watch.timer</text><text x="344" y="426">reads use-cases.yaml</text>
-
-  <rect class="box" x="66" y="564" width="224" height="58" rx="9"/><text x="80" y="588" class="name">home-alerts.timer</text><text x="80" y="608">keeps the table of warnings</text>
-  <rect class="box" x="330" y="564" width="230" height="58" rx="9"/><text x="344" y="588" class="name">monitor/check.py</text><text x="344" y="608">what is wrong right now</text>
-  <rect class="box" x="620" y="564" width="354" height="58" rx="9"/><text x="634" y="588" class="name">Home services</text><text x="634" y="608">Home API, Zigbee2MQTT, MQTT, heating, history</text>
-  <text x="48" y="702">Yellow: decides when an agent starts without the owner.</text>
+  <path class="line" d="M640 37H676"/>
+  <text x="684" y="41">Calls and data</text>
+  <path class="act" d="M800 37H836"/>
+  <text x="844" y="41">Looks at and repairs</text>
+  <rect class="band" x="48" y="64" width="944" height="106" rx="13"/><text x="66" y="88" class="bandname">In the hand</text>
+  <rect class="band" x="48" y="248" width="944" height="206" rx="13"/><text x="66" y="272" class="bandname">home-automation</text>
+  <rect class="band" x="48" y="528" width="944" height="150" rx="13"/><text x="66" y="552" class="bandname">agent-runner</text>
+  <rect class="band" x="48" y="746" width="944" height="92" rx="13"/><text x="66" y="770" class="bandname">Over SSH and for others</text>
+  <path class="line" d="M205 158V278"/>
+  <text x="215" y="214">chat, readings, controls</text>
+  <path class="line" d="M445 284V130H296"/>
+  <text x="455" y="214">notifications</text>
+  <path class="line" d="M445 382V348"/>
+  <text x="455" y="370">new warnings</text>
+  <path class="line" d="M560 411H614"/>
+  <path class="line" d="M705 382V348"/>
+  <path class="line" d="M205 342V558"/>
+  <text x="195" y="494" class="end">chat of admins</text>
+  <path class="line" d="M265 564V500H310V313H324"/>
+  <text x="302" y="420" class="end">answers</text>
+  <path class="line" d="M445 564V446"/>
+  <text x="455" y="494">reads the open warnings</text>
+  <path class="line" d="M330 593H296"/>
+  <path class="line" d="M270 622V654H690V628"/>
+  <text x="330" y="646">one job per CLI at a time</text>
+  <path class="act" d="M790 580H810V348"/>
+  <text x="820" y="494">with full rights</text>
+  <path class="line" d="M790 606H824"/>
+  <path class="line" d="M240 782V628"/>
+  <text x="250" y="716">agent ask</text>
+  <path class="line" d="M745 782V628"/>
+  <text x="755" y="716">claude, codex</text>
+  <path class="line" d="M900 622V776"/>
+  <text x="910" y="716">digest</text>
+  <rect class="box" x="66" y="102" width="224" height="58" rx="9"/><text x="80" y="126" class="name">Home App</text><text x="80" y="146">with a key of its own</text>
+  <rect class="box" x="66" y="284" width="224" height="58" rx="9"/><text x="80" y="308" class="name">Home API</text><text x="80" y="328">devices, roles, state of the home</text>
+  <rect class="box" x="330" y="284" width="230" height="58" rx="9"/><text x="344" y="308" class="name">notify.py</text><text x="344" y="328">admin phones, 9:00 to 21:00</text>
+  <rect class="box" x="620" y="284" width="354" height="58" rx="9"/><text x="634" y="308" class="name">Home services</text><text x="634" y="328">Zigbee2MQTT, MQTT, heating, history and more</text>
+  <rect class="box" x="330" y="382" width="230" height="58" rx="9"/><text x="344" y="406" class="name">home-alerts.timer</text><text x="344" y="426">the one memory of problems</text>
+  <rect class="box" x="620" y="382" width="170" height="58" rx="9"/><text x="634" y="406" class="name">monitor/check.py</text><text x="634" y="426">what is wrong now</text>
+  <rect class="box" x="66" y="564" width="224" height="58" rx="9"/><text x="80" y="588" class="name">agent-runner.service</text><text x="80" y="608">jobs, chats, usage</text>
+  <rect class="key" x="330" y="564" width="230" height="58" rx="9"/><text x="344" y="588" class="name">agent-watch.timer</text><text x="344" y="608">reads use-cases.yaml</text>
+  <rect class="box" x="620" y="564" width="170" height="58" rx="9"/><text x="634" y="588" class="name">Claude and Codex</text><text x="634" y="608">the agents</text>
+  <rect class="box" x="830" y="564" width="144" height="58" rx="9"/><text x="844" y="588" class="name">Notes</text><text x="844" y="608">and status.md</text>
+  <rect class="box" x="66" y="782" width="724" height="42" rx="9"/><text x="80" y="808" class="name">Owner in a terminal, and scripts</text>
+  <rect class="box" x="830" y="782" width="144" height="42" rx="9"/><text x="844" y="808" class="name">Google Drive</text>
+  <text x="48" y="862">Yellow: decides when an agent starts without the owner.</text>
 </svg>

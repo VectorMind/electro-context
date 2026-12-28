@@ -2,17 +2,18 @@
 
 Claude Code and Codex run on the home server as trusted agents. This page shows what starts them, what they do, and which repository owns which part. Paths and daily use are in [Agents on silent](agents-on-silent.md). State of 2026-12-28.
 
-![The owner reaches the agents through the Home App, scripts and a terminal. A timer runs the checks of the home and starts agents. The agents look at the home services, repair them and write notes. A second timer sends each warning once to the phone.](agents-overview.svg)
+![The Home App talks only to the Home API, which knows devices and roles and passes the chat of admins on to the agents. One timer runs the checks and keeps the warnings, another reads them and starts agents. The agents look at the home services and repair them. Warnings and answers reach the phone through one program.](agents-overview.svg)
 
 | Part | Repository | Does |
 | --- | --- | --- |
+| [Home API](https://github.com/HomeSmartMesh/home-automation/blob/main/home-api/README.md#devices-and-notifications) | home-automation | Knows the devices with their keys and roles, and passes the chat of admins on |
+| [notify.py](https://github.com/HomeSmartMesh/home-automation/blob/main/home-api/README.md#devices-and-notifications) | home-automation | The only way to the owner's phone, for warnings and for answers of agents |
 | [monitor/check.py](https://github.com/HomeSmartMesh/home-automation/blob/main/monitor/README.md) | home-automation | Says what is wrong right now. Changes nothing |
-| [home-alerts](https://github.com/HomeSmartMesh/home-automation/blob/main/alerts/README.md) | home-automation | Remembers the warnings, and notifies each one once |
-| [agent-watch](https://github.com/VectorMind/agent-runner#runs-that-the-server-starts) | agent-runner | Decides whether an agent starts without the owner |
+| [home-alerts](https://github.com/HomeSmartMesh/home-automation/blob/main/alerts/README.md) | home-automation | Runs the checks, remembers the warnings, and notifies each one once |
+| [agent-watch](https://github.com/VectorMind/agent-runner#runs-that-the-server-starts) | agent-runner | Reads the open warnings, and decides whether an agent starts without the owner |
 | [agent-runner.service](https://github.com/VectorMind/agent-runner#how-it-works) | agent-runner | Runs every job, one per CLI at a time, and keeps chats, notes and usage |
-| `agent notify` | agent-runner | Sends notifications to the approved phones |
 
-A warning reaches the phone without any agent. An agent starts from the same checks, on its own path.
+Agents are used from the Home App or from the command line. A warning reaches the phone without any agent.
 
 ## What the agents do
 
@@ -23,25 +24,16 @@ A warning reaches the phone without any agent. An agent starts from the same che
 
 ## The border between the two repositories
 
-A proposal, not decided by the owner. No code has moved.
-
-Both sides are scripts and timers, so the kind of code does not tell them apart. Two questions do:
+Decided by the owner on 2026-12-28, and live since then. Both sides are scripts and timers, so two questions tell them apart:
 
 - Would the home still need it without any agent? Then it belongs to **home-automation**.
 - Would it be the same for another server with other services? Then it belongs to **agent-runner**.
 
-The code crosses this border in two places today.
+![home-automation owns devices, checks, warnings and notifications. agent-runner owns the jobs, the decision when an agent starts, and the answers. The chat of admins, the open warnings, the text of answers and the problems of agent-runner cross the border.](agents-border.svg)
 
-![Now, both timers run the same checks, and home-alerts needs agent-runner to reach a phone. Proposed, home-alerts alone runs the checks and agent-watch reads its warnings, and phones and notifications belong to home-automation.](agents-border.svg)
+- **Checks:** all scripted checks are in home-automation. agent-runner only reads what is open.
+- **Feedback to the owner:** agents have no way of their own to the phone.
+- **Security:** devices, keys and roles are only a matter of the app and the Home API. SSH on the server allows everything and is out of scope.
+- **Chat:** it is split. The page is in the Home App, the Home API decides who may use it, and agent-runner keeps the chats, because an answer belongs to a running CLI and its session. The Home API stores nothing of it.
 
-1. **One memory of problems.** Both timers run the same checks every 5 minutes, and each remembers for itself what is new. `agent-watch` would read the warnings of `home-alerts` instead. It keeps only which of them already started an agent, and reports a problem itself when the warnings are older than 15 minutes. The checks then run half as often, and the app, the phone and the agents see the same list.
-2. **Phones and notifications move to home-automation.** A warning needs them also without agents, and the [plan for keys in the whole Home App](https://github.com/HomeSmartMesh/home-console/blob/main/plans/2026-12/27/app-next/plan.md#device-keys-and-roles-for-the-whole-app) needs one list of devices anyway. agent-runner would call a command named in its `config.json` to announce an answer, so it stays usable without this home.
-
-`agent problems` stays in agent-runner, because only it knows its sign-ins. home-alerts already reads it like any other check.
-
-The first step is small and can be done alone. The second changes how phones sign in, so it fits best together with the keys for the whole app.
-
-Other ways, not recommended:
-
-- **Everything in home-automation.** One repository less, but agent code would be mixed into the home, against the decision that the repositories stay free of it.
-- **All checks and warnings in agent-runner.** Then the warnings of the home would depend on the agents.
+The Home API can be down while an agent has to repair it. So `agent-watch` and `notify.py` don't need it to run, only the app does.

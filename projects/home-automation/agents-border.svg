@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="700" viewBox="0 0 1040 700" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="494" viewBox="0 0 1040 494" role="img" aria-labelledby="t d">
   <title id="t">The border between home-automation and agent-runner</title>
-  <desc id="d">Now, both timers run the same checks, and home-alerts needs agent-runner to reach a phone. Proposed, home-alerts alone runs the checks and agent-watch reads the resulting warnings, while phones and notifications belong to home-automation and agent-runner uses them for its answers.</desc>
+  <desc id="d">home-automation owns devices, keys, roles, all checks and warnings, and notifications. agent-runner owns the agent service, the decision when an agent starts, and the answers. Four things cross the border: the chat of admins, the open warnings, the text of answers for a notification, and the problems of agent-runner itself.</desc>
   <defs>
     <marker id="a" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto" viewBox="0 0 6 6"><path d="M1 1L5 3L1 5" fill="none" stroke="#5b6f64" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></marker>
     <marker id="b" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto" viewBox="0 0 6 6"><path d="M1 1L5 3L1 5" fill="none" stroke="#a15c2f" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></marker>
@@ -15,33 +15,25 @@
     .act { fill: none; stroke: #a15c2f; stroke-width: 1.6; stroke-dasharray: 6 4; marker-end: url(#b) }
     .end { text-anchor: end } .mid { text-anchor: middle }
   </style>
-  <rect x="1" y="1" width="1038" height="698" rx="18" fill="#f3f5ef" stroke="#d7dfd7"/>
+  <rect x="1" y="1" width="1038" height="492" rx="18" fill="#f3f5ef" stroke="#d7dfd7"/>
   <text x="40" y="42" class="title">The border between home-automation and agent-runner</text>
-
-  <text x="40" y="82" class="name">Now</text>
-  <rect class="band" x="40" y="94" width="430" height="240" rx="13"/><text x="60" y="119" class="bandname">home-automation</text>
-  <rect class="band" x="570" y="94" width="430" height="240" rx="13"/><text x="590" y="119" class="bandname">agent-runner</text>
-  <path class="line" d="M255 196V224"/><text x="265" y="215">runs</text>
-  <path class="line" d="M590 253H456"/><text x="520" y="245" class="mid">runs again</text>
-  <path class="line" d="M450 165H584"/><text x="520" y="157" class="mid">needs</text>
-  <rect class="box" x="60" y="136" width="390" height="60" rx="9"/><text x="74" y="161" class="name">home-alerts</text><text x="74" y="181">table of warnings, each notified once</text>
-  <rect class="box" x="60" y="230" width="390" height="60" rx="9"/><text x="74" y="255" class="name">monitor/check.py</text><text x="74" y="275">what is wrong right now</text>
-  <rect class="key" x="590" y="136" width="390" height="60" rx="9"/><text x="604" y="161" class="name">Phones and notifications</text><text x="604" y="181">approved keys, Firebase</text>
-  <rect class="box" x="590" y="230" width="390" height="60" rx="9"/><text x="604" y="255" class="name">agent-watch</text><text x="604" y="275">confirms and remembers problems a second time</text>
-  <text x="590" y="317">Agent service, use cases, routine, notes</text>
-
-  <text x="40" y="376" class="name">Proposed</text>
-  <rect class="band" x="40" y="388" width="430" height="264" rx="13"/><text x="60" y="413" class="bandname">home-automation: true without any agent</text>
-  <rect class="band" x="570" y="388" width="430" height="264" rx="13"/><text x="590" y="413" class="bandname">agent-runner: the same for any server</text>
-  <path class="line" d="M255 516V490"/><text x="265" y="508">sends</text>
-  <path class="line" d="M255 576V602" /><text x="265" y="594">runs, the only one</text>
-  <path class="line" d="M590 546H456"/><text x="520" y="538" class="mid">reads</text>
-  <path class="line" d="M590 455H456"/><text x="520" y="447" class="mid">sends</text>
-  <rect class="key" x="60" y="426" width="390" height="58" rx="9"/><text x="74" y="450" class="name">Phones and notifications</text><text x="74" y="470">one list of devices for the whole Home App</text>
-  <rect class="box" x="60" y="516" width="390" height="60" rx="9"/><text x="74" y="541" class="name">home-alerts</text><text x="74" y="561">the one memory of problems</text>
-  <rect class="box" x="60" y="608" width="390" height="34" rx="9"/><text x="74" y="630" class="name">monitor/check.py</text>
-  <rect class="box" x="590" y="426" width="390" height="58" rx="9"/><text x="604" y="450" class="name">Agent service</text><text x="604" y="470">jobs, chats, notes, usage</text>
-  <rect class="box" x="590" y="516" width="390" height="60" rx="9"/><text x="604" y="541" class="name">agent-watch</text><text x="604" y="561">only decides whether an agent starts</text>
-  <text x="590" y="630">Use cases, routine, guidance</text>
-  <text x="40" y="680">Yellow: would move to the other repository.</text>
+  <rect class="band" x="40" y="64" width="410" height="372" rx="13"/><text x="60" y="90" class="bandname">home-automation: needed without any agent</text>
+  <rect class="band" x="590" y="64" width="410" height="372" rx="13"/><text x="610" y="90" class="bandname">agent-runner: the same for any server</text>
+  <path class="line" d="M430 139H604"/>
+  <text x="520" y="131" class="mid">chat of admins</text>
+  <rect class="box" x="60" y="106" width="370" height="66" rx="9"/><text x="74" y="130" class="name">Home API</text><text x="74" y="150">devices, keys, roles</text>
+  <rect class="box" x="610" y="106" width="370" height="66" rx="9"/><text x="624" y="130" class="name">Agent service</text><text x="624" y="150">jobs, chats, limits, usage</text>
+  <path class="line" d="M430 221H604"/>
+  <text x="520" y="213" class="mid">open warnings</text>
+  <rect class="box" x="60" y="188" width="370" height="66" rx="9"/><text x="74" y="212" class="name">home-alerts and monitor</text><text x="74" y="232">all checks, all warnings</text>
+  <rect class="box" x="610" y="188" width="370" height="66" rx="9"/><text x="624" y="212" class="name">agent-watch</text><text x="624" y="232">whether an agent starts</text>
+  <path class="line" d="M610 303H436"/>
+  <text x="520" y="295" class="mid">title and text</text>
+  <rect class="box" x="60" y="270" width="370" height="66" rx="9"/><text x="74" y="294" class="name">notify.py</text><text x="74" y="314">who hears it, and when</text>
+  <rect class="box" x="610" y="270" width="370" height="66" rx="9"/><text x="624" y="294" class="name">Answers</text><text x="624" y="314">what an agent found</text>
+  <path class="line" d="M610 385H436"/>
+  <text x="520" y="377" class="mid">own problems</text>
+  <rect class="box" x="60" y="352" width="370" height="66" rx="9"/><text x="74" y="376" class="name">home-alerts and monitor</text><text x="74" y="396">takes it like any other check</text>
+  <rect class="box" x="610" y="352" width="370" height="66" rx="9"/><text x="624" y="376" class="name">agent problems</text><text x="624" y="396">ending sign-ins, wrong use cases</text>
+  <text x="40" y="470">agent-runner reaches the home only through commands named in its config.json. The Home API knows only its port and key.</text>
 </svg>

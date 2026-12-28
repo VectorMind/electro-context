@@ -8,15 +8,14 @@ Run personal investigations on [silent](../../../../projects/home-automation/sil
 
 Compared with what runs on silent. The agents work from the terminal, `agent ask`, the Home App, the checks every 5 minutes, a restart and the daily run at 17:00. How that works is in [Agents on silent](../../../../projects/home-automation/agents-on-silent.md).
 
-Open:
-
-- **The border between agent-runner and home-automation.** [The proposal](../../../../projects/home-automation/agents-architecture.md#the-border-between-the-two-repositories) waits for the owner.
-- **A plain notification while the Home App is open** is not shown. It is listed in the [plan of the app](https://github.com/HomeSmartMesh/home-console/blob/main/plans/2026-12/27/app-next/plan.md#small-things-left-over).
+Open: nothing in the agents themselves. What needs a new version of the app is in [its plan](https://github.com/HomeSmartMesh/home-console/blob/main/plans/2026-12/27/app-next/plan.md).
 
 Planned and never built:
 
 - Zigbee or MQTT events that start an agent directly. The checks see silent devices instead, after hours.
 - The trial with a stale contact report, and one with a repository other than Home Automation.
+
+Decided and done on 2026-12-28: checks, warnings, notifications, devices and roles belong to home-automation, and agent-runner only runs the agents. [The border](../../../../projects/home-automation/agents-architecture.md#the-border-between-the-two-repositories). Agents are used from the app and the command line only, no longer from the Claude app.
 
 Done on 2026-12-28: each warning is notified once, by [home-alerts](https://github.com/HomeSmartMesh/home-automation/blob/main/alerts/README.md). An agent looks at silent 10 minutes after a restart. [use-cases.yaml](https://github.com/VectorMind/agent-runner/blob/main/use-cases.yaml) lists and switches what starts an agent.
 
@@ -29,7 +28,7 @@ Parked by the owner: Telegram, the backup and the restart for updates.
 With the decisions of 2026-12-27. This section wins where the text below differs.
 
 - These are chat agents with the same abilities and access as the Claude and ChatGPT desktop apps, not restricted job agents. Isolation is out of scope.
-- They run without approval questions. Protection is at their access surface, which is SSH, the VPN and the approved phones. [Standing guidance](../../../../projects/home-automation/agents-on-silent.md) helps them judge how serious an action is.
+- They run without approval questions. Protection is in the app, by approved devices with a role. SSH allows everything and is out of scope, decided on 2026-12-28. [Standing guidance](../../../../projects/home-automation/agents-on-silent.md) helps them judge how serious an action is.
 - They discover other services and CLIs by themselves. MCP is optional.
 - Subscription limits are acceptable. The harness is a light CLI helper with a few unified commands, such as checking the limits of both. It does not wrap everything. The chat is in the Home App.
 - Repositories hold no agent CLI code. It is in [agent-runner](https://github.com/VectorMind/agent-runner), created on 2026-12-26.
