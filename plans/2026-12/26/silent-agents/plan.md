@@ -4,29 +4,50 @@ Opened 2026-12-26. Start with [installation and sign-in](handoff.md). Track host
 
 Run personal investigations on [silent](../../../../projects/home-automation/silent.md) from SSH, local events and eventually chat. A crashed service or a suspect window sensor should be enough input. The caller need not know which repository, tool or procedure will explain it.
 
+## State on 2026-12-28
+
+Compared with what runs on silent. The agents work from the terminal, `agent ask`, the Home App, the checks every 5 minutes and the daily run at 17:00. How that works is in [Agents on silent](../../../../projects/home-automation/agents-on-silent.md).
+
+Open:
+
+- **Repeated notifications.** A value that moves around its limit counts as a new problem each time. One low battery caused 7 notifications in the night to 2026-12-28. The owner wants the same alert only once. The concept waits for the owner.
+- **A real failure.** The way from a stopped service to an agent is only tested with simulated problems.
+- **Services without a check.** The media library, the photo page, their two Drive mounts, the dashboard of silent, Grafana, Loki and Promtail. The daily run may notice them, no script does.
+- **A plain notification while the Home App is open** is not shown. This needs a change in the app.
+
+Planned and never built:
+
+- A run after silent restarts. The checks start again by themselves and report what is down, but no agent looks at the restart itself.
+- Zigbee or MQTT events that start an agent directly. The checks see silent devices instead, after hours.
+- The trial with a stale contact report, and one with a repository other than Home Automation.
+
+Parked by the owner: Telegram, the backup and the restart for updates.
+
 ## Scope set by the owner, 2026-12-26
 
-This section wins where the text below differs.
+With the decisions of 2026-12-27. This section wins where the text below differs.
 
 - These are chat agents with the same abilities and access as the Claude and ChatGPT desktop apps, not restricted job agents. Isolation is out of scope.
-- They run without approval questions. Protection is at their access surface, which is reachable over the VPN only. [Standing guidance](../../../../projects/home-automation/agents-on-silent.md) helps them judge how serious an action is.
+- They run without approval questions. Protection is at their access surface, which is SSH, the VPN and the approved phones. [Standing guidance](../../../../projects/home-automation/agents-on-silent.md) helps them judge how serious an action is.
 - They discover other services and CLIs by themselves. MCP is optional.
-- Subscription limits are acceptable. The harness is a light CLI helper with a few unified commands, such as checking the limits of both. It does not wrap everything. A chat surface for talking to either agent comes later.
+- Subscription limits are acceptable. The harness is a light CLI helper with a few unified commands, such as checking the limits of both. It does not wrap everything. The chat is in the Home App.
 - Repositories hold no agent CLI code. It is in [agent-runner](https://github.com/VectorMind/agent-runner), created on 2026-12-26.
 - Entry points come before any queue. See `entry-points.md` there.
-- Decided on 2026-12-27: terminal chats stay outside the manager. Telegram is parked. The chat becomes an Agents section in the Home App, built against `api.md` in agent-runner. How the server notifies the app is still open.
+- Decided on 2026-12-27: terminal chats stay outside the manager. Telegram is parked. The chat becomes an Agents section in the Home App, built against `api.md` in agent-runner. The server notifies the app through Firebase.
 - A conversation stays with the agent it started with. Auto decides only at the start. Defaults are Opus 5.6 and Sol 6.2, both at medium effort.
-- Conversations do not influence each other. The agents get no list or notes of earlier ones, and the CLIs' own memory is off.
-- Keys wait. The owner is the only user, so the chat works without a key in the app and only over the VPN. Later there is one key per device for the whole Home App with a role, admin or user, and only admin may use the agents.
-- Order: [the chat in the Home App](https://github.com/HomeSmartMesh/home-console/blob/main/plans/2026-12/27/agents-chat/plan.md), device keys that also remove the need for the VPN at home, notifications, app updates from inside the app, then a VPN inside the app.
+- Conversations do not influence each other. The agents get no list or notes of earlier ones, and the CLIs' own memory is off. Only the runs without the owner share a status file and dated notes.
+- Each phone has its own key with a role, and only admin may use the agents. This covers the Agents tab. Keys for the whole Home App are in [its plan](https://github.com/HomeSmartMesh/home-console/blob/main/plans/2026-12/27/app-next/plan.md).
+- [The chat in the Home App](https://github.com/HomeSmartMesh/home-console/blob/main/plans/2026-12/27/agents-chat/plan.md), device keys and notifications work. App updates and a VPN inside the app belong to the app's own plans.
 
-## First milestone
+## First milestone, done on 2026-12-26
 
 - Install both official Linux CLIs. Use ChatGPT Plus and Claude Pro through their own sign-in flows. No paid API fallback or Copilot dependency.
 - Pass a short headless job with each CLI from the intended service environment after reconnecting. Record versions, account type and results without credentials.
 - Keep the live `~/raspi` checkout and running services unchanged.
 
-## Shared implementation
+## Shared implementation, the first proposal
+
+Built as agent-runner in a simpler form. Its README describes what exists.
 
 - Proposed owner is a standalone `VectorMind/agent-runner` repository. Keep engine adapters, workspace discovery, event intake, permissions and audit in one place. Home Automation is one target. Adding another documented repository should require no runner change.
 - Start with a thin Python subprocess wrapper over `codex exec` and `claude -p`. One process per job. Let each CLI own its reasoning loop, context and authentication. Capture structured results, timeouts, cancellation and quota failures.
@@ -35,10 +56,12 @@ This section wins where the text below differs.
 - Skills can capture repeatable procedures. Keep discovery open. Use deferred MCP or an on-demand adapter where remote access, typing or credential isolation earns it. Avoid registering every Python function or loading all schemas at startup.
 - Separate exploration from authority. Start with read-only project snapshots, scoped telemetry and writable scratch. Enforce access outside the prompt. Route restarts and device changes through separately authorized operations. Keep ordinary control and safety rules independent of model availability.
 
-## Next increments
+## Next increments, the first proposal
+
+The first and third are built, except for MQTT events. What is left of the second is listed under the state above.
 
 1. Expose one local job interface for manual requests, service failures, timers and filtered MQTT events. Carry request ID, origin, question, evidence references, engine and reply destination. Deduplicate bursts and bound concurrency. Keep a local run history.
 2. Test a service failure and a stale contact report. Follow the [Zigbee data flow](https://github.com/HomeSmartMesh/home-automation/blob/main/zigbee-data-flow.md) to distinguish fresh observations from cached state. Return evidence, uncertainty and a proposed action. Repeat against an unrelated repository without adding glue.
 3. Connect one owner-only chat adapter. Telegram or WhatsApp first, Home Console or another app later. Authenticate the sender, treat message content as data and return status and results by request ID. Never replay a device action automatically on retry or engine switch.
 
-Open decisions after the CLI checks include repository name, isolation mechanism, first chat channel and which actions may run unattended. Verify subscription eligibility for the chosen automation mode before enabling recurring jobs. Keep provider credentials inside the official clients.
+The decisions that were open here are made, see the scope above. Verify subscription eligibility for the chosen automation mode before enabling recurring jobs. Keep provider credentials inside the official clients.

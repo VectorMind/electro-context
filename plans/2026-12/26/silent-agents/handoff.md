@@ -1,5 +1,7 @@
 # First session on silent
 
+Done on 2026-12-26. Kept as a record.
+
 Read the [host notes](../../../../projects/home-automation/silent.md) and [privileged operation rules](../../../../AGENTS.md#privileged-host-operations). Use `ssh silent`. Work outside `~/raspi`.
 
 1. Check the intended Unix user, architecture, shell and user-service PATH. Inventory existing `codex` and `claude` binaries and versions. Check for API billing overrides by variable name only.

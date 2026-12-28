@@ -20,6 +20,8 @@ Status: Open
 
 2026-12-27 — At the owner's request a digest of the status file and the notes is on Google Drive, in `home-automation/agents` of `drive_projects`. It uses the rclone connection that silent already had. Tested with real uploads from the timer service.
 
+2026-12-28 — Plans compared with what runs on silent. The open points are in the [plan](plan.md#state-on-2026-12-28).
+
 | Check | Codex CLI | Claude Code |
 | --- | --- | --- |
 | Installed version and executable | 0.180.0, `~/.local/bin/codex` | 2.1.358, `~/.local/bin/claude` |
