@@ -11,18 +11,18 @@
   <rect x="40" y="66" width="590" height="104" rx="13" fill="#e1ebe0" stroke="#b6cbb9"/>
   <text x="58" y="90" font-size="14" font-weight="650" fill="#31594a">Thread network</text>
   <rect x="60" y="100" width="250" height="54" rx="9" fill="#ffffff" stroke="#b6cbb9"/>
-  <text x="185" y="123.5" font-size="14" font-weight="650" fill="#182c23" text-anchor="middle">IKEA battery sensors</text>
-  <text x="185" y="140.5" font-size="12" fill="#405b4c" text-anchor="middle">TIMMERFLOTTE, MYGGBETT, …</text>
+  <text x="185" y="123.5" font-size="14" font-weight="650" fill="#182c23" text-anchor="middle">Sleepy sensors</text>
+  <text x="185" y="140.5" font-size="12" fill="#405b4c" text-anchor="middle">Our dongles, later IKEA</text>
   <rect x="360" y="100" width="250" height="54" rx="9" fill="#ffffff" stroke="#b6cbb9"/>
-  <text x="485" y="123.5" font-size="14" font-weight="650" fill="#182c23" text-anchor="middle">GRILLPLATS plug</text>
-  <text x="485" y="140.5" font-size="12" fill="#405b4c" text-anchor="middle">Thread router, extends the range</text>
+  <text x="485" y="123.5" font-size="14" font-weight="650" fill="#182c23" text-anchor="middle">Mains powered devices</text>
+  <text x="485" y="140.5" font-size="12" fill="#405b4c" text-anchor="middle">Thread routers, extend the range</text>
   <rect x="660" y="66" width="300" height="104" rx="13" fill="#e1ebe0" stroke="#b6cbb9"/>
   <text x="678" y="90" font-size="14" font-weight="650" fill="#31594a">Zigbee network</text>
   <rect x="680" y="100" width="260" height="54" rx="9" fill="#ffffff" stroke="#b6cbb9"/>
   <text x="810" y="123.5" font-size="14" font-weight="650" fill="#182c23" text-anchor="middle">Existing devices</text>
   <text x="810" y="140.5" font-size="12" fill="#405b4c" text-anchor="middle">Window contacts stay here</text>
   <rect x="40" y="220" width="590" height="262" rx="13" fill="#e1ebe0" stroke="#b6cbb9"/>
-  <text x="58" y="244" font-size="14" font-weight="650" fill="#31594a">Trial computer</text>
+  <text x="58" y="244" font-size="14" font-weight="650" fill="#31594a">Silent, new</text>
   <rect x="60" y="256" width="250" height="56" rx="9" fill="#ffffff" stroke="#b6cbb9"/>
   <text x="185" y="280.5" font-size="14" font-weight="650" fill="#182c23" text-anchor="middle">OpenThread Border Router</text>
   <text x="185" y="297.5" font-size="12" fill="#405b4c" text-anchor="middle">Nordic nRF52840 dongle</text>

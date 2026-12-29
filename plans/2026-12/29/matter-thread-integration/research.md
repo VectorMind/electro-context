@@ -59,12 +59,24 @@ Read from its published packages:
 
 - `commission_with_code` takes the code from the device and `set_thread_dataset` the Thread credentials. Commissioning a new device needs Bluetooth near it, by a local adapter or a Bluetooth proxy.
 - `start_listening` returns all nodes with their attributes, then sends `attribute_updated` as `[node, "endpoint/cluster/attribute", value]` and `node_event` for buttons.
-- `attribute_updated` carries no time and is raised from changes in the server's state. Whether a report with an unchanged value raises it was not verified. If it does not, an unchanged temperature looks the same as a silent sensor, and the bridge must use availability for freshness. Test this first with a real device.
+- `attribute_updated` carries no time and is raised from changes in the server's state. A steady value therefore produces no message, and availability is the sign of life, not the age of a value.
+- A contact also sends a `StateChange` event with the time of the device, if it supports that. In the test with a simulated device, a quick open and close showed only there.
 - `node_event` carries a time and an event number, so a button press can be checked for duplicates.
 - Availability follows the connection state without a grace period since 1.5.0.
 - It also gives Thread topology, usable later in the Health view.
 
 [Network requirements](https://github.com/matter-js/matterjs-server/blob/main/docs/os_requirements.md): one network without VLANs between the parts, IPv6, processed router advertisements, host networking in Docker.
+
+## Who implements a Matter controller
+
+| Language | Project | State | For us |
+| --- | --- | --- | --- |
+| C++ | [connectedhomeip](https://github.com/project-chip/connectedhomeip) | The official SDK of the standard. Has a command line controller, `chip-tool`, and no home server | Source of the dongle firmware, and a second opinion when pairing fails |
+| Python | [python-matter-server](https://github.com/matter-js/python-matter-server) | Wrapped the C++ SDK for Home Assistant. Archived on 2026-06-23, final version 8.1.2 | Not for new work |
+| Rust | [rs-matter](https://github.com/project-chip/rs-matter) | Official project too. Can be a controller, but states that its API is not stable | Worth another look later |
+| Node.js | [matter.js](https://github.com/matter-js/matter.js) and [Matter Server](https://github.com/matter-js/matterjs-server) | Independent implementation. Its README says it is certified. Successor of the Python server in Home Assistant | Used |
+
+Zigbee2MQTT: in the [issue about matter.js](https://github.com/Koenkk/zigbee2mqtt/issues/17167) its maintainer welcomed in 2023 a bridge that shows Zigbee devices to Matter. That is the opposite direction. No plan to control Matter devices was found.
 
 ## Radio
 

@@ -45,7 +45,7 @@ The editable model belongs to model-projects, following the [ownership table](..
 | Decision | Options | Proposal |
 | --- | --- | --- |
 | Receiver | The Home Assistant integration, or a small bridge from the new packet format to MQTT | The bridge, because the home system already works with MQTT. It can start from the test receiver |
-| Where the test router runs | Silent, or a separate machine | A separate machine, so a dongle crash can't disturb Zigbee |
+| Where the test router runs | Silent, or a separate machine | Silent, decided by the owner on 2026-12-29 for the [Matter plan](../../29/matter-thread-integration/plan.md), which builds the same router. The first proposal was a separate machine |
 | Test length for the dongle | The crash came after a few months | Six months |
 
 ## Exit checks
