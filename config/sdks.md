@@ -9,6 +9,8 @@ Rule of the owner, 2026-12-30: **SDKs are in Linux, Windows only flashes.** It h
 | Flashing tools | `C:\Projects\sdk\<vendor>` on Windows, below the root `old_projects` of [the path configuration](README.md) |
 | Older vendor kits of stored projects | `C:\Projects\sdk` on ryzen, unchanged |
 
+Smart App Control stays on in Windows. On omni it blocks Nordic's compiler, the `matter-ble-proxy` launcher and some Python environments. Run such a tool in WSL instead of switching it off.
+
 **Before installing an SDK**, look into `SDKS.md` in `drive_projects`. It shows version and disk space of every vendor SDK on every computer. Reuse what is there. A new SDK goes into the same folders, not into a repository or the vendor's default folder.
 
 Each vendor folder holds an `sdk.json` with its versions, such as `{"ESP-IDF": "v5.5.7"}`. Whoever installs, updates or removes an SDK keeps that file right and runs the [inventory](README.md#what-each-computer-has) again. On Windows the inventory also looks into WSL.

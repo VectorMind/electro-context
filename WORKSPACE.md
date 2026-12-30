@@ -29,6 +29,8 @@ Each repository has its own `AGENTS.md`. Read it before changing anything there.
    @VectorMind/electro-context/WORKSPACE.md
    ```
 
+   Also set `"autoMemoryEnabled": false` in `~/.claude/settings.json`, so that Claude keeps no notes of its own outside the repositories.
+
 5. If the folder isn't `C:/dev`, or Drive is somewhere else, write the real paths to `~/.config/electro-context/host.toml`, as [config/README.md](config/README.md) describes.
 6. In the Claude app on that computer, sign in, turn on Remote Control and add the development folder to the app's folders. Then ask the Claude project to work there. The project, its instructions and its threads belong to the account, not to a computer.
 

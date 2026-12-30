@@ -6,6 +6,7 @@ Silent is the home server. It runs the home services, builds the Android app and
 | --- | --- | --- |
 | Home services | `~/raspi`, a checkout of `home-automation` | [Service names and roles](README.md#names) |
 | Home App builds | `~/android` | [Build on silent](https://github.com/HomeSmartMesh/home-console/blob/main/android/README.md#build-on-silent) |
+| Matter and Thread, since 2026-12-30 | Container `otbr`, user services `matter-server` and `matter-bridge`. The two services use the Node.js 22 in `~/.local/opt`. Pairing a device over Bluetooth still needs a USB adapter, and none is paired yet | [Matter to MQTT bridge](https://github.com/HomeSmartMesh/home-automation/blob/main/matter/bridge/README.md) |
 | Website photo page | `~/dev/HomeSmartMesh/homesmartmesh.github.io` | [The page on silent](https://github.com/HomeSmartMesh/homesmartmesh.github.io/blob/main/tools/photos/README.md#the-page-on-silent) |
 | Classic website | `~/dev/HomeSmartMesh/classic-website` | [classic-website](https://github.com/HomeSmartMesh/classic-website) |
 | Blink cameras, read over the internet | `~/.config/blink`, one private folder per home | [Blink cameras](https://github.com/HomeSmartMesh/home-automation/blob/main/py/blink/README.md) |
