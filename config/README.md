@@ -6,11 +6,11 @@ Copy host.example.toml to the user config location to customize a machine. This 
 
 ## What each computer has
 
-`uv run python -m electro_context.host_inventory --fetch` writes the repositories, their commits and the local downloads of the computer it runs on to `hosts/<name>.md` and `.json` in `drive_projects`. It also writes `PROJECT-MAP.md` there, which shows every place of each project that has a manifest. It needs uv. Read those files to learn what another computer has, and check their date first.
+`uv run python -m electro_context.host_inventory --fetch` writes the repositories, their commits and the local downloads of the computer it runs on to `hosts/<name>.md` and `.json` in `drive_projects`. It also writes `PROJECT-MAP.md` there, which shows every place of each project that has a manifest. `SDKS.md` there shows version and disk space of the vendor SDKs of all computers, see [sdks.md](sdks.md). It needs uv. Read those files to learn what another computer has, and check their date first.
 
 ## Checking dependencies
 
-Installed SDKs and toolchains are listed in [sdks.md](sdks.md).
+Vendor SDKs are in Linux or WSL, not on Windows. The rule and the places are in [sdks.md](sdks.md).
 
 The Windows defaults are `C:/dev`, `~/My Drive/Projects`, `~/OneDrive` and `C:/Projects` for vendor kits and the Rovi robot material. The owner's old projects are in `onedrive` under `Projects`. See [host.example.toml](host.example.toml) for the format to use when a root differs on your machine.
 
