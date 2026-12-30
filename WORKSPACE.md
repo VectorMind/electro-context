@@ -15,6 +15,7 @@ Each repository has its own `AGENTS.md`. Read it before changing anything there.
 | Agents on silent: state, open points, decisions | `VectorMind/electro-context` | [Agents plan](plans/2026-12/26/silent-agents/plan.md), then [how it fits together](projects/home-automation/agents-architecture.md) |
 | Agent service on silent, private repository | `VectorMind/agent-runner` | `README.md`, interface in `api.md` |
 | Home server silent | none | [silent.md](projects/home-automation/silent.md) |
+| Which agent keeps a memory of its own, on which computer | none, changes too often | `hosts/AGENT-MEMORY.md` in the Google Drive projects folder. Update it after every check or change |
 | Thread SensorTag | `HomeSmartMesh/nrf52_thread_sensortag` | [Revival plan](plans/2026-12/26/thread-sensortag-revival/plan.md) |
 | Voronoi editor | `WebSVG/voronoi-context`, with the code in `WebSVG/voronoi` | `README.md` and `AGENTS.md` in `voronoi-context`, current work in its `plans/open.md` |
 
@@ -23,13 +24,9 @@ Each repository has its own `AGENTS.md`. Read it before changing anything there.
 1. Install Git, Node.js 24 and Python. Add the computer's SSH key to GitHub, and check with `ssh -T git@github.com`.
 2. For silent, install WireGuard with its own VPN profile, which the owner makes in the home router's pages, and add `silent` to `~/.ssh/config`. Add the computer's public SSH key to `~/.ssh/authorized_keys` on silent, from a computer that already has access, so do this before giving up the old one. Check with `ssh silent`.
 3. Create the development folder and clone the repositories from the table into it, each inside its organisation's folder. Clone others when a task needs them.
-4. Create `CLAUDE.md` in the development folder with this one line, so that Claude reads this page. Point any other agent to the same page:
+4. Copy `AGENTS.md` and `CLAUDE.md` from `hosts/dev-folder` in the Google Drive projects folder into the development folder. The first has the rules for repositories without their own `AGENTS.md`. The second makes Claude read it and this page. In `~/.codex/AGENTS.md`, point Codex to the first one.
 
-   ```text
-   @VectorMind/electro-context/WORKSPACE.md
-   ```
-
-   Also set `"autoMemoryEnabled": false` in `~/.claude/settings.json`, so that Claude keeps no notes of its own outside the repositories.
+   Switch off each agent's own memory as `hosts/AGENT-MEMORY.md` there describes, and add the computer to its table.
 
 5. If the folder isn't `C:/dev`, or Drive is somewhere else, write the real paths to `~/.config/electro-context/host.toml`, as [config/README.md](config/README.md) describes.
 6. In the Claude app on that computer, sign in, turn on Remote Control and add the development folder to the app's folders. Then ask the Claude project to work there. The project, its instructions and its threads belong to the account, not to a computer.
