@@ -20,6 +20,10 @@ The bridge stays small because Matter defines the units and the meaning of each 
 
 Everything up to MQTT is Node.js. The server and its client library are pinned npm dependencies of the bridge, and run as two processes, so a restart of the bridge does not cut the connections to sleeping sensors.
 
+### Independent of the device
+
+Rule of the owner, 2026-12-30: the server side must not know whether a device was bought or built. The bridge and the services decide by Matter clusters and by what a device says about itself, never by vendor, model or our own firmware. IKEA devices and our dongles are only test cases. Accepting test certificates is a setting of the Matter Server for pairing any uncertified device.
+
 ## Why not something ready-made
 
 | Option | Assessment |
@@ -58,7 +62,7 @@ Rules carried over from the [Zigbee data flow](https://github.com/HomeSmartMesh/
 | --- | --- | --- |
 | Home API, room temperature and humidity | Set `ambient_topic` to `matter/<name>` | Configuration |
 | Influx writer | Subscribe to `matter/#` and add a route. Without the route, `construct_generic` would name the measurement after the topic. Tag the group `matter`, which room history already derives from the topic | Small |
-| Home API batteries | Accept the transport `matter` and add IKEA cell profiles. Automatic detection of battery changes reads only the group `lzig` | Small |
+| Home API batteries | Accept the transport `matter`. Take the cells from `matter/bridge/devices`, where each device states them, not from a profile per model. Automatic detection of battery changes reads only the group `lzig` | Small |
 | Home API Health and the monitor | Both know only the Zigbee registry. Until they read `matter/bridge/devices`, a silent Matter sensor would only be noticed by its battery entry, after 7 days | Medium |
 | Heat Cut | Topics and apertures are configuration. It has no rule for a stale contact | Configuration, plus a safety rule |
 | Home API window state | The contact topic is built from `zigbee_base_topic` in `home-api/state.py`. It needs a topic per contact | Small |
@@ -111,6 +115,7 @@ Zigbee2MQTT and the Thread router share nothing but the USB bus, the 2.4 GHz ban
 
 | Decision | Result |
 | --- | --- |
+| Bought or built devices | The server side treats them alike. Owner, 2026-12-30 |
 | Where the router, server and bridge run | On Silent, in parallel to Zigbee2MQTT. Owner, 2026-12-29. The first proposal was a separate computer |
 | Radio and first devices | The nRF52840 dongles the owner has. Shop devices later. Owner, 2026-12-29 |
 | Language | Node.js up to MQTT. Owner, 2026-12-29 |

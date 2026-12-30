@@ -6,7 +6,7 @@ No installation or bench work yet. On 2026-12-29 the plan was written from the t
 
 ## Bridge, 2026-12-29
 
-Written in [home-automation/matter/bridge](https://github.com/HomeSmartMesh/home-automation/tree/main/matter/bridge), on the branch of its pull request until that is merged. 30 tests pass. The last one runs the real Matter Server 1.6.2, the bridge, a broker and a device simulated with matter.js 0.18.2:
+Written in [home-automation/matter/bridge](https://github.com/HomeSmartMesh/home-automation/tree/main/matter/bridge), on the branch of its pull request until that is merged. 33 tests pass. The last one runs the real Matter Server 1.6.2, the bridge, a broker and a device simulated with matter.js 0.18.2:
 
 - pairing by code, name, removal
 - temperature, humidity, battery, contact, plug switched from MQTT, double and long press
