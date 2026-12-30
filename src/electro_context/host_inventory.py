@@ -3,7 +3,8 @@
 uv run python -m electro_context.host_inventory            use what Git already knows
 uv run python -m electro_context.host_inventory --fetch    ask the remotes of the own repositories first
 
-Writes hosts/<name>.md, hosts/<name>.json and PROJECT-MAP.md below the root drive_projects.
+Writes hosts/<name>.md, hosts/<name>.json, PROJECT-MAP.md and SDKS.md below the root drive_projects.
+SDKS.md shows version and disk space of the vendor SDKs of all computers, see sdks.py.
 Only reads repositories, apart from the fetch. Paths come from the roots in config/README.md.
 """
 import argparse
@@ -16,6 +17,9 @@ import tomllib
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
+
+from electro_context import sdks
+from electro_context.sdks import disk_size
 
 HERE = Path(__file__).resolve().parents[2]
 ENV = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_SSH_COMMAND": "ssh -o BatchMode=yes -o ConnectTimeout=10"}
@@ -87,25 +91,13 @@ def state(r):
     return ", ".join(s) or "clean"
 
 
-def size(path):
-    total = 0
-    prefix = "\\\\?\\" if os.name == "nt" else ""
-    for d, _, files in os.walk(prefix + str(path.resolve())):
-        for f in files:
-            try:
-                total += os.lstat(os.path.join(d, f)).st_size
-            except OSError:
-                pass
-    return total
-
-
 def local_projects(root):
     if not root.is_dir():
         return []
     rows = []
     for a in sorted(c for c in root.iterdir() if c.is_dir()):
         children = sorted(c.name for c in a.iterdir() if c.is_dir())
-        rows.append({"path": a.name, "gb": round(size(a) / 1e9, 1), "folders": children})
+        rows.append({"path": a.name, "gb": round(disk_size(a) / 1e9, 1), "folders": children})
     return rows
 
 
@@ -159,10 +151,11 @@ def main():
     with ThreadPoolExecutor(6) as ex:
         repos = list(ex.map(lambda n: describe(dev, n, fetch), names))
     local = local_projects(roots["old_projects"])
+    places = sdks.places(roots["old_projects"] / "sdk", str(roots.get("sdk", "~/sdk")))
     out = drive / "hosts"
     out.mkdir(exist_ok=True)
     data = {"host": host, "written": when.isoformat(timespec="minutes"), "remotes_checked": fetch, "roots": {k: str(v) for k, v in roots.items()},
-            "repositories": repos, "not_repositories": other, "local_projects": local}
+            "repositories": repos, "not_repositories": other, "local_projects": local, "sdks": places}
     (out / f"{host}.json").write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
     own, public = [r for r in repos if r["own"]], [r for r in repos if not r["own"]]
@@ -177,6 +170,7 @@ def main():
         t += ["", "## Folders in dev that are not repositories", ""] + [f"- `{o}`" for o in other]
     t += ["", f"## Local downloads in `{roots['old_projects']}`", ""]
     t += ["| Folder | Size | Contains |", "| --- | ---: | --- |"] + [f"| `{r['path']}` | {r['gb']} GB | {', '.join(r['folders'])} |" for r in local] if local else ["None."]
+    t += ["", "## Vendor SDKs", "", *sdks.index([data]), "", "All computers together are in [SDKS.md](../SDKS.md)."]
     (out / f"{host}.md").write_text("\n".join(t) + "\n", encoding="utf-8", newline="\n")
 
     cell = lambda v: "<br>".join(f"`{x}`" for x in v) or "–"
@@ -185,6 +179,9 @@ def main():
     for name, p in sorted(project_map(roots).items(), key=lambda kv: (kv[1]["state"] != "active", kv[0])):
         m.append(f"| **{name}** | {p['state']} | {p['led_from']} | " + " | ".join(cell(p["places"][k]) for k in ROOT_NAMES) + " |")
     (drive / "PROJECT-MAP.md").write_text("\n".join(m) + "\n", encoding="utf-8", newline="\n")
+    everyone = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(out.glob("*.json"))]
+    k = ["# Installed SDKs", "", "Version and disk space of the vendor SDKs on each computer. Written by a script on " + f"{when:%Y-%m-%d at %H:%M}. Do not edit. The rules are in `config/sdks.md` of electro-context.", "", *sdks.index(everyone)]
+    (drive / "SDKS.md").write_text("\n".join(k) + "\n", encoding="utf-8", newline="\n")
     print(f"{host}: {len(own)} own, {len(public)} public, {len(attention)} need attention -> {out}")
 
 
