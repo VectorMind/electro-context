@@ -90,7 +90,8 @@ def state(r):
 def size(path):
     total = 0
     prefix = "\\\\?\\" if os.name == "nt" else ""
-    for d, _, files in os.walk(prefix + str(path.resolve())):
+    for d, folders, files in os.walk(prefix + str(path.resolve())):
+        folders[:] = [f for f in folders if not os.path.isjunction(os.path.join(d, f))]  # one can point to its own parent
         for f in files:
             try:
                 total += os.lstat(os.path.join(d, f)).st_size
