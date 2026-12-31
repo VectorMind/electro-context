@@ -68,6 +68,25 @@ Rules carried over from the [Zigbee data flow](https://github.com/HomeSmartMesh/
 | Home API window state | The contact topic is built from `zigbee_base_topic` in `home-api/state.py`. It needs a topic per contact | Small |
 | Hue service, PC control, bathroom | Buttons are matched by name or full topic, and need the bridge to publish the expected `action` words | Per button |
 
+## Names, rooms and a page for Matter devices
+
+Proposed on 2026-12-31 after a question of the owner. Building it is not decided.
+
+| Topic | Today |
+| --- | --- |
+| Names | The bridge keeps them in `devices.json` and renames over MQTT. There is no page for it. The label that the Matter Server page can set is not used by the bridge |
+| Rooms | Zigbee2MQTT has none. The Home API configuration names one climate sensor per room, the battery inventory has its own room field, and the Influx writer mostly guesses the room from the name |
+| Replaced sensor | Room history asks Influx for the group and name of the current sensor. The same name on Zigbee continues the history. A new name, or a move from `lzig` to `matter`, hides the older data from the room |
+
+Proposal:
+
+1. **Room list in the Home API.** Each entry says which device served which room, in which role, from when to when. It holds the transport and the permanent device ID. Replacing a sensor ends one entry and starts the next.
+2. **History joined by room.** The Home API combines the periods of all sensors of a room. Influx data is never rewritten.
+3. **Matter readings carry the permanent ID** in Influx from the first day, beside the name, so a rename does not split the history.
+4. **A small page for Matter devices:** name, room, battery, availability and last seen, with rename, assign room and replace. The Home API serves it only on the localhost of Silent, reached over SSH like the Matter Server page. The gateway must not pass it on. The Android app gets no new screens.
+
+Pairing, removal, firmware updates, the network map and device details stay on the Matter Server page. Zigbee devices can join the room list later, because each entry has its transport.
+
 ## Risks that shape the plan
 
 1. **Late contact reports.** An [open issue](https://github.com/matter-js/matterjs-server/issues/1296) describes MYGGBETT contacts whose state stays stale for up to 30 minutes after a long idle time, on firmware 1.1.4 and 1.1.6. The last report we could read, of 2026-11-27, says it persisted with server 1.6.1. That setup used Apple border routers, so it may not happen here. In Heat Cut, a missed opening heats an open room, and a missed closing leaves the room cold.
