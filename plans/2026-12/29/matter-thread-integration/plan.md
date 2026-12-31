@@ -70,17 +70,17 @@ Rules carried over from the [Zigbee data flow](https://github.com/HomeSmartMesh/
 
 ## Names and rooms
 
-The bridge keeps the names in `devices.json` and renames over MQTT. The label that the Matter Server page can set is not used by the bridge. Matter readings carry the permanent device ID in Influx from the first day, beside the name, so that a rename does not split the history.
+The name of a device is the label stored on it, see [below](#managing-the-devices-in-a-browser). Matter readings carry the permanent device ID in Influx from the first day, beside the name, so that a rename does not split the history.
 
 Rooms, replaced sensors and joined history cover all devices and have [their own plan](../../31/rooms-and-history/plan.md), which the owner parked on 2026-12-31.
 
 ## Managing the devices in a browser
 
-Proposed on 2026-12-31, not decided and not built. Checked with Matter Server 1.6.2 and five simulated devices.
+Checked on 2026-12-31 with Matter Server 1.6.2 and five simulated devices.
 
 ![Three phone screenshots of the Matter Server page as it is today: the list of nodes, one node with its actions and endpoints, and the pairing dialog.](server-page-today.png)
 
-The server's page covers pairing, removal, firmware, sharing, raw values and the network map. It is made for debugging. It does not know our MQTT names, topics, readable values or last seen.
+The server's page covers pairing, removal, firmware, sharing, raw values and the network map. It is made for debugging. It does not know our MQTT topics, readable values or last seen.
 
 | Way to join both | Checked | Upkeep |
 | --- | --- | --- |
@@ -91,12 +91,9 @@ The server's page covers pairing, removal, firmware, sharing, raw values and the
 
 ![Mockup of the unified page on a phone: our device list, our page for one device, and the expert view with the server's own page inside.](unified-page-mockup.png)
 
-**Recommendation:** one page, served by the bridge as Zigbee2MQTT serves its own. Everyday tasks are ours and use the API. Expert tasks and the network map are the embedded server page. No fork.
+**Decision of the owner, 2026-12-31:** no page of our own for now. Management happens on the server's page, which already pairs, names, removes and updates. Daily use of Matter devices belongs in the Home Console, together with all others. The unified page stays an option: served by the bridge, with the API for everyday tasks and the server's page embedded for the rest. It would have to stay on Silent's localhost, because it passes on full control without a sign-in.
 
-- **One name.** Matter devices can store a label. The bridge should take it as the friendly name and write it when a device is renamed, so a name set on either page counts on both. The label is limited to 32 bytes, and a device may not support it.
-- **Access.** The proxy passes on full control without a sign-in, so the page listens on Silent's localhost only and is reached over SSH, like the server's page today.
-- **Without a page of our own,** the label alone already gives one name everywhere. That is the smallest first step.
-- Found on the way: the bridge lists cluster 101, Groupcast, as not translated. It is a utility cluster and should be left out.
+**One name.** The label stored on the device is its only name. The bridge follows it and writes it when a device is renamed over MQTT. [Rules and special cases](https://github.com/HomeSmartMesh/home-automation/blob/main/matter/bridge/README.md#names).
 
 ## Risks that shape the plan
 
