@@ -68,24 +68,11 @@ Rules carried over from the [Zigbee data flow](https://github.com/HomeSmartMesh/
 | Home API window state | The contact topic is built from `zigbee_base_topic` in `home-api/state.py`. It needs a topic per contact | Small |
 | Hue service, PC control, bathroom | Buttons are matched by name or full topic, and need the bridge to publish the expected `action` words | Per button |
 
-## Names, rooms and a page for Matter devices
+## Names and rooms
 
-Proposed on 2026-12-31 after a question of the owner. Building it is not decided.
+The bridge keeps the names in `devices.json` and renames over MQTT. The label that the Matter Server page can set is not used by the bridge. Matter readings carry the permanent device ID in Influx from the first day, beside the name, so that a rename does not split the history.
 
-| Topic | Today |
-| --- | --- |
-| Names | The bridge keeps them in `devices.json` and renames over MQTT. There is no page for it. The label that the Matter Server page can set is not used by the bridge |
-| Rooms | Zigbee2MQTT has none. The Home API configuration names one climate sensor per room, the battery inventory has its own room field, and the Influx writer mostly guesses the room from the name |
-| Replaced sensor | Room history asks Influx for the group and name of the current sensor. The same name on Zigbee continues the history. A new name, or a move from `lzig` to `matter`, hides the older data from the room |
-
-Proposal:
-
-1. **Room list in the Home API.** Each entry says which device served which room, in which role, from when to when. It holds the transport and the permanent device ID. Replacing a sensor ends one entry and starts the next.
-2. **History joined by room.** The Home API combines the periods of all sensors of a room. Influx data is never rewritten.
-3. **Matter readings carry the permanent ID** in Influx from the first day, beside the name, so a rename does not split the history.
-4. **A small page for Matter devices:** name, room, battery, availability and last seen, with rename, assign room and replace. The Home API serves it only on the localhost of Silent, reached over SSH like the Matter Server page. The gateway must not pass it on. The Android app gets no new screens.
-
-Pairing, removal, firmware updates, the network map and device details stay on the Matter Server page. Zigbee devices can join the room list later, because each entry has its transport.
+Rooms, replaced sensors and joined history cover all devices and have [their own plan](../../31/rooms-and-history/plan.md), which the owner parked on 2026-12-31.
 
 ## Risks that shape the plan
 
