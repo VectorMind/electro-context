@@ -74,6 +74,30 @@ The bridge keeps the names in `devices.json` and renames over MQTT. The label th
 
 Rooms, replaced sensors and joined history cover all devices and have [their own plan](../../31/rooms-and-history/plan.md), which the owner parked on 2026-12-31.
 
+## Managing the devices in a browser
+
+Proposed on 2026-12-31, not decided and not built. Checked with Matter Server 1.6.2 and five simulated devices.
+
+![Three phone screenshots of the Matter Server page as it is today: the list of nodes, one node with its actions and endpoints, and the pairing dialog.](server-page-today.png)
+
+The server's page covers pairing, removal, firmware, sharing, raw values and the network map. It is made for debugging. It does not know our MQTT names, topics, readable values or last seen.
+
+| Way to join both | Checked | Upkeep |
+| --- | --- | --- |
+| Link from our page to the device on the server's page | Works, each device has an address such as `#node/3` | Almost none |
+| Embed the unchanged page through a proxy, under one address | Works, including its WebSocket and our color. Needs the server's option `--production-mode` | Small. A look after each server update |
+| Our own page calls the server's API | The bridge does this already for pairing, renaming, removal and interview | Small, the API is versioned |
+| Change or fork the server's page | Possible, Apache 2.0 licence. It has no plugins | High. There were eight releases between 2026-10-21 and 2026-12-17 |
+
+![Mockup of the unified page on a phone: our device list, our page for one device, and the expert view with the server's own page inside.](unified-page-mockup.png)
+
+**Recommendation:** one page, served by the bridge as Zigbee2MQTT serves its own. Everyday tasks are ours and use the API. Expert tasks and the network map are the embedded server page. No fork.
+
+- **One name.** Matter devices can store a label. The bridge should take it as the friendly name and write it when a device is renamed, so a name set on either page counts on both. The label is limited to 32 bytes, and a device may not support it.
+- **Access.** The proxy passes on full control without a sign-in, so the page listens on Silent's localhost only and is reached over SSH, like the server's page today.
+- **Without a page of our own,** the label alone already gives one name everywhere. That is the smallest first step.
+- Found on the way: the bridge lists cluster 101, Groupcast, as not translated. It is a utility cluster and should be left out.
+
 ## Risks that shape the plan
 
 1. **Late contact reports.** An [open issue](https://github.com/matter-js/matterjs-server/issues/1296) describes MYGGBETT contacts whose state stays stale for up to 30 minutes after a long idle time, on firmware 1.1.4 and 1.1.6. The last report we could read, of 2026-11-27, says it persisted with server 1.6.1. That setup used Apple border routers, so it may not happen here. In Heat Cut, a missed opening heats an open room, and a missed closing leaves the room cold.
