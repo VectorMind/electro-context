@@ -13,7 +13,7 @@ Home Console is the Android entry point. Silent runs the Home Automation service
 | **Media Library** | Audio catalogue and NFC tags, http://10.0.0.91:4322 | `media-library` | `audio-context` |
 | **Silent start page** | Links to everything above, http://10.0.0.91 | `silent-dashboard` | none |
 
-The **Home Webapp**, the browser page on port 4000, was [retired on 2027-01-01](https://github.com/HomeSmartMesh/home-automation/tree/main/archive/home-web). Web pages of the home become part of `home-automation`.
+The **Home Webapp**, the browser page on port 4000, was [retired on 2027-01-01](https://github.com/HomeSmartMesh/home-automation/blob/main/doc/history/heating-web-pages.md#home-webapp-until-2027-01-01). Web pages of the home become part of `home-automation`.
 
 Repositories keep their names. Records from before 2026-12-18 call the Home App "Home Console", the Home Webapp "Astro" or "Home Control", and the API service `home-automation-api`. Its folders on Silent keep that name.
 
@@ -43,8 +43,8 @@ The API and Zigbee2MQTT are separate services. A working Android-to-Silent conne
 | Android screens, platform, integration contract | [Home Console specification](https://github.com/HomeSmartMesh/home-console/tree/main/specification) · [Android source](https://github.com/HomeSmartMesh/home-console/tree/main/android) · [Home Console plans](https://github.com/HomeSmartMesh/home-console/blob/main/plans/open.md) |
 | Silent services and dashboard links | [Home Automation](https://github.com/HomeSmartMesh/home-automation) · [Service inventory](https://github.com/HomeSmartMesh/home-automation/blob/main/services.yaml) · [Web app inventory](https://github.com/HomeSmartMesh/home-automation/blob/main/webapps.yaml) |
 | API, Caddy ingress, state and command tracking | [Home Automation API and deployment](https://github.com/HomeSmartMesh/home-automation/tree/main/home-api) |
-| Retired web pages for heating | [Astro Home Control](https://github.com/MicroWebStacks/astro-home-control) · [Previous Next.js heating implementation](https://github.com/HomeSmartMesh/home-automation/blob/main/archive/home-next/pages/heat.js) |
-| Zigbee and service diagnostics | [Zigbee data flow](https://github.com/HomeSmartMesh/home-automation/blob/main/zigbee-data-flow.md) · [Zigbee investigation workflow](zigbee-investigations.md) · [Reporting inventory](zigbee-reporting-inventory.md) · [Zigbee tooling](https://github.com/HomeSmartMesh/home-automation/tree/main/zigbee2mqtt) · [Thread dormancy and reactivation](spec.md#bathroom-weather-and-thread-dormancy) |
+| Retired web pages for heating | [Astro Home Control](https://github.com/MicroWebStacks/astro-home-control) · [Previous Next.js heating implementation](https://github.com/HomeSmartMesh/home-automation/blob/e276979/archive/home-next/pages/heat.js) |
+| Zigbee and service diagnostics | [Zigbee data flow](https://github.com/HomeSmartMesh/home-automation/blob/main/doc/zigbee-data-flow.md) · [Zigbee investigation workflow](zigbee-investigations.md) · [Reporting inventory](zigbee-reporting-inventory.md) · [Zigbee tooling](https://github.com/HomeSmartMesh/home-automation/tree/main/zigbee2mqtt) · [Thread dormancy and reactivation](spec.md#bathroom-weather-and-thread-dormancy) |
 | Device models: behaviour, control, lessons | [Device knowledge base](devices/README.md) |
 | Real issues, candidates for the website | [Full list with sources and status](real-issues.md) |
 | Power sockets and meter history | [Socket inventory](socket-inventory.md) · [Socket statistics plan](../../plans/2026-12/10/socket-power-stats/plan.md) |

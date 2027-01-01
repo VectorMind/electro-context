@@ -49,7 +49,7 @@ The base topic is `matter`. It is not `lzig`, because Zigbee2MQTT owns the regis
 | `matter/bridge/event` | no | Joined, left, command failed |
 | `matter/bridge/request/…`, `…/response/…` | no | Commission, remove, rename, interview, each with a `transaction` |
 
-Rules carried over from the [Zigbee data flow](https://github.com/HomeSmartMesh/home-automation/blob/main/zigbee-data-flow.md#rules-for-new-consumers):
+Rules carried over from the [Zigbee data flow](https://github.com/HomeSmartMesh/home-automation/blob/main/doc/zigbee-data-flow.md#rules-for-new-consumers):
 
 - A value read from the server's cache at start goes only into the merged state, never into an observation.
 - The bridge marks a device unavailable when the server does. An old contact value must not look current.

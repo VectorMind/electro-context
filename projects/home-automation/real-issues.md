@@ -24,7 +24,7 @@ Collected on 2026-12-19 from plans, fixes and device notes. This is the source f
 | 10 | A device loses its reporting settings | The server still believes they are set, so it never sends them again by itself | [Troubleshooting](https://github.com/HomeSmartMesh/home-automation/blob/main/zigbee2mqtt/troubleshooting.md) | Short mention on the Android page |
 | | **Sockets and power** | | | |
 | 11 | The PC was switched off right after it was switched on | The rule counted messages, not time, and old "0 W" messages counted too | [PC button](../../plans/2026-12/16/pc-button/implementation.md#automatic-cutoff-review) | Open |
-| 12 | A plug reports 0 W about a minute late | The converter held a zero back, 61 s for power. A steady zero current never arrived | [Zigbee data flow](https://github.com/HomeSmartMesh/home-automation/blob/main/zigbee-data-flow.md#converter-behaviour) | Open |
+| 12 | A plug reports 0 W about a minute late | The converter held a zero back, 61 s for power. A steady zero current never arrived | [Zigbee data flow](https://github.com/HomeSmartMesh/home-automation/blob/main/doc/zigbee-data-flow.md#converter-behaviour) | Open |
 | 13 | One TV socket filled the database | 97 million values since May 2024, reduced to 359 thousand without losing the hourly peaks | [TV history cleanup](../../plans/2026-12/13/zigbee-reporting/tv-history-cleanup.md) | Open |
 | 14 | A smart socket powers the Wi-Fi mesh | Switching it off could cut off the network it is controlled with. Agents can see sockets but not switch them | [Agentic control](agentic-control/README.md) | Open |
 | | **Server** | | | |
