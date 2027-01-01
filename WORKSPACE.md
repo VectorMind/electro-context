@@ -38,5 +38,6 @@ Nothing else has to be copied. Android builds and photo approvals happen on sile
 - Several threads can work in the folder at once. Use a git worktree when another one is working in the same repository. Commit only your own files by name, never with `git add -A`.
 - Leave nothing on one computer only. Commit and push finished work, and keep originals in Drive.
 - Services that must keep running belong on silent.
+- Assess every security advisory against how the software is really used before updating. Attacks and overload from the home network are out of scope for services that are only reachable there. The focus is on code the owner publishes on GitHub. Rule of the owner, 2027-01-01. Results for silent are in [accepted-risks.md](https://github.com/HomeSmartMesh/home-automation/blob/main/doc/accepted-risks.md).
 - A handoff or an instruction for an agent says what is where and where to continue. The owner wants no common sense, good practices or lists of steps in it. A useful hint belongs in the Markdown files of the repository.
 - Keep email content, names from emails, home network addresses, keys and visitor numbers out of public repositories.
