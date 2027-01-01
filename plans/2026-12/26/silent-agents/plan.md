@@ -66,7 +66,7 @@ Built as agent-runner in a simpler form. Its README describes what exists.
 The first and third are built, except for MQTT events. What is left of the second is listed under the state above.
 
 1. Expose one local job interface for manual requests, service failures, timers and filtered MQTT events. Carry request ID, origin, question, evidence references, engine and reply destination. Deduplicate bursts and bound concurrency. Keep a local run history.
-2. Test a service failure and a stale contact report. Follow the [Zigbee data flow](https://github.com/HomeSmartMesh/home-automation/blob/main/zigbee-data-flow.md) to distinguish fresh observations from cached state. Return evidence, uncertainty and a proposed action. Repeat against an unrelated repository without adding glue.
+2. Test a service failure and a stale contact report. Follow the [Zigbee data flow](https://github.com/HomeSmartMesh/home-automation/blob/main/doc/zigbee-data-flow.md) to distinguish fresh observations from cached state. Return evidence, uncertainty and a proposed action. Repeat against an unrelated repository without adding glue.
 3. Connect one owner-only chat adapter. Telegram or WhatsApp first, Home Console or another app later. Authenticate the sender, treat message content as data and return status and results by request ID. Never replay a device action automatically on retry or engine switch.
 
 The decisions that were open here are made, see the scope above. Verify subscription eligibility for the chosen automation mode before enabling recurring jobs. Keep provider credentials inside the official clients.
